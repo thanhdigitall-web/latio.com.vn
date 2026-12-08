@@ -58,8 +58,8 @@ export function Navbar() {
     <header
       className={`sticky top-0 z-50 w-full transition-all duration-300 ${
         scrolled
-          ? "border-b border-[#E2E4E9] bg-white/95 shadow-xs backdrop-blur-xl"
-          : "border-b border-[#E2E4E9] bg-[#F6F6F3]/95 backdrop-blur-md"
+          ? "border-b border-[#E2E4E9] bg-white/98 shadow-sm backdrop-blur-xl"
+          : "border-b border-[#E2E4E9] bg-white"
       }`}
     >
       {/* Clean Editorial Top Utility Bar */}

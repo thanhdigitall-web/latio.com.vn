@@ -12,7 +12,7 @@ import {
 import { EditorialHero } from "@/components/EditorialHero";
 import { ServiceDirectory } from "@/components/ServiceDirectory";
 import { Reveal } from "@/components/MotionPrimitives";
-import { StudioBackground } from "@/components/StudioBackground";
+import { LatioHeroBackground } from "@/components/LatioHeroBackground";
 
 const WORKFLOW_STEPS = [
   {
@@ -219,9 +219,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. MATTE CHARCOAL ARCHITECTURAL BAND — COLLABORATIVE WORKFLOW */}
-      <section className="relative overflow-hidden bg-[#111317] py-20 text-white sm:py-28">
-        <StudioBackground variant="charcoal" interactive />
+      {/* 5. DEEP ROYAL SAPPHIRE ARCHITECTURAL BAND — COLLABORATIVE WORKFLOW */}
+      <section className="relative overflow-hidden bg-[#030817] py-20 text-white sm:py-28">
+        <LatioHeroBackground density={36} />
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6">
           <Reveal className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div className="max-w-2xl">
@@ -423,8 +423,8 @@ export default function HomePage() {
       {/* 8. CLEAN ARCHITECTURAL CONTACT CTA */}
       <section className="bg-[#F6F6F3] py-16 sm:py-22">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="relative overflow-hidden rounded-2xl bg-[#111317] px-6 py-12 text-white sm:px-12 sm:py-16">
-            <StudioBackground variant="charcoal" interactive={false} />
+          <div className="relative overflow-hidden rounded-2xl bg-[#030817] px-6 py-12 text-white shadow-2xl sm:px-12 sm:py-16">
+            <LatioHeroBackground density={28} />
             <div className="relative z-10 flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
               <div className="max-w-2xl">
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#60A5FA]">
