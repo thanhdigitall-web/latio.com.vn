@@ -4,29 +4,28 @@ import React, { useEffect, useRef } from "react";
 
 interface LatioHeroBackgroundProps {
   className?: string;
-  density?: number;
+  subtle?: boolean;
 }
 
-interface DepthNode {
+interface StarPoint {
   x: number;
   y: number;
   vx: number;
   vy: number;
-  z: number; // 0.35 (far) to 1.0 (near) for parallax & optical depth
-  radius: number;
-  alpha: number;
+  z: number;
+  r: number;
 }
 
 /**
- * Elevated luxury evolution of LATIO.vn's signature dark sapphire constellation background:
- * - Deep Royal Midnight Sapphire base (#03091A -> #061331)
- * - Layered volumetric sapphire & ice-cobalt studio light depth (no harsh neon)
- * - Multi-depth optical particle constellation with silky mouse proximity refraction
- * - Subtle precision horizon meridian arcs & fine architectural sheen
+ * Cinema-grade Luxury Sapphire Background — elevated flagship evolution of LATIO.vn:
+ * - Deep obsidian-sapphire canvas (#020612 -> #071942)
+ * - Smooth 60fps flowing silk-light sapphire waves (architectural volumetric ribbons)
+ * - Ultra-fine multi-depth optical constellation reacting gently to cursor gravity
+ * - Zero harsh neon, zero cluttered grid lines
  */
 export function LatioHeroBackground({
   className = "",
-  density = 62,
+  subtle = false,
 }: LatioHeroBackgroundProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -43,8 +42,9 @@ export function LatioHeroBackground({
     let animId = 0;
     let width = 0;
     let height = 0;
-    const mouse = { x: -1000, y: -1000, active: false };
-    let nodes: DepthNode[] = [];
+    let time = 0;
+    const mouse = { x: -1000, y: -1000, tx: -1000, ty: -1000, active: false };
+    let stars: StarPoint[] = [];
 
     const resize = () => {
       const parent = canvas.parentElement;
@@ -57,69 +57,156 @@ export function LatioHeroBackground({
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const targetCount = Math.min(
-        density,
-        Math.max(28, Math.floor((width * height) / 19000))
-      );
-
-      nodes = Array.from({ length: targetCount }, () => {
+      const count = subtle ? 26 : Math.min(48, Math.max(24, Math.floor((width * height) / 26000)));
+      stars = Array.from({ length: count }, () => {
         const z = 0.35 + Math.random() * 0.65;
         return {
           x: Math.random() * width,
           y: Math.random() * height,
-          vx: (Math.random() - 0.5) * 0.34 * z,
-          vy: (Math.random() - 0.5) * 0.34 * z,
+          vx: (Math.random() - 0.5) * 0.24 * z,
+          vy: (Math.random() - 0.5) * 0.24 * z,
           z,
-          radius: 0.7 + z * 1.45,
-          alpha: 0.22 + z * 0.58,
+          r: 0.6 + z * 1.15,
         };
       });
     };
 
-    const onMouseMove = (e: MouseEvent) => {
+    const onMove = (e: MouseEvent) => {
       const rect = canvas.getBoundingClientRect();
-      mouse.x = e.clientX - rect.left;
-      mouse.y = e.clientY - rect.top;
-      mouse.active =
-        mouse.x >= 0 &&
-        mouse.x <= width &&
-        mouse.y >= 0 &&
-        mouse.y <= height;
-    };
-
-    const onMouseLeave = () => {
-      mouse.active = false;
-      mouse.x = -1000;
-      mouse.y = -1000;
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      if (x >= 0 && x <= width && y >= 0 && y <= height) {
+        mouse.tx = x;
+        mouse.ty = y;
+        if (!mouse.active) {
+          mouse.x = x;
+          mouse.y = y;
+        }
+        mouse.active = true;
+      } else {
+        mouse.active = false;
+      }
     };
 
     resize();
     window.addEventListener("resize", resize);
-    window.addEventListener("mousemove", onMouseMove, { passive: true });
-    canvas.parentElement?.addEventListener("mouseleave", onMouseLeave);
+    window.addEventListener("mousemove", onMove, { passive: true });
+
+    const drawSilkWave = (
+      yBaseRatio: number,
+      amp: number,
+      freq: number,
+      speed: number,
+      phase: number,
+      strokeStart: string,
+      strokeMid: string,
+      strokeEnd: string,
+      lineWidth: number,
+      fillAlpha: number
+    ) => {
+      const yBase = height * yBaseRatio;
+      const grad = ctx.createLinearGradient(0, yBase - amp, width, yBase + amp);
+      grad.addColorStop(0, strokeStart);
+      grad.addColorStop(0.55, strokeMid);
+      grad.addColorStop(1, strokeEnd);
+
+      ctx.beginPath();
+      const step = Math.max(24, Math.floor(width / 42));
+      for (let x = 0; x <= width + step; x += step) {
+        const nx = x / width;
+        const y =
+          yBase +
+          Math.sin(nx * freq + time * speed + phase) * amp +
+          Math.cos(nx * (freq * 0.62) - time * (speed * 0.7) + phase) *
+            (amp * 0.45);
+        if (x === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = lineWidth;
+      ctx.stroke();
+
+      if (fillAlpha > 0) {
+        ctx.lineTo(width + step, height);
+        ctx.lineTo(0, height);
+        ctx.closePath();
+        const fillGrad = ctx.createLinearGradient(0, yBase - amp, 0, height);
+        fillGrad.addColorStop(0, `rgba(29, 109, 255, ${fillAlpha})`);
+        fillGrad.addColorStop(0.6, `rgba(10, 35, 92, ${(fillAlpha * 0.4).toFixed(3)})`);
+        fillGrad.addColorStop(1, "rgba(2, 6, 18, 0)");
+        ctx.fillStyle = fillGrad;
+        ctx.fill();
+      }
+    };
 
     const render = () => {
       ctx.clearRect(0, 0, width, height);
 
-      // Soft cursor optical spotlight directly on canvas for butter-smooth depth
+      if (!prefersReduced) {
+        time += 0.008;
+      }
+
+      // Smooth cursor interpolation
       if (mouse.active) {
-        const grad = ctx.createRadialGradient(
+        mouse.x += (mouse.tx - mouse.x) * 0.08;
+        mouse.y += (mouse.ty - mouse.y) * 0.08;
+        const glow = ctx.createRadialGradient(
           mouse.x,
           mouse.y,
           0,
           mouse.x,
           mouse.y,
-          260
+          300
         );
-        grad.addColorStop(0, "rgba(56, 189, 248, 0.12)");
-        grad.addColorStop(0.45, "rgba(29, 109, 255, 0.055)");
-        grad.addColorStop(1, "rgba(29, 109, 255, 0)");
-        ctx.fillStyle = grad;
+        glow.addColorStop(0, "rgba(65, 188, 255, 0.11)");
+        glow.addColorStop(0.45, "rgba(29, 109, 255, 0.045)");
+        glow.addColorStop(1, "rgba(2, 6, 18, 0)");
+        ctx.fillStyle = glow;
         ctx.fillRect(0, 0, width, height);
       }
 
-      for (let i = 0; i < nodes.length; i++) {
-        const p = nodes[i];
+      // Sculptural flowing liquid-sapphire silk ribbons
+      drawSilkWave(
+        0.64,
+        54,
+        3.2,
+        0.65,
+        0.4,
+        "rgba(29, 109, 255, 0.02)",
+        "rgba(65, 188, 255, 0.24)",
+        "rgba(29, 109, 255, 0.03)",
+        1.25,
+        0.065
+      );
+      drawSilkWave(
+        0.72,
+        42,
+        2.6,
+        0.48,
+        2.1,
+        "rgba(65, 188, 255, 0.02)",
+        "rgba(147, 197, 253, 0.18)",
+        "rgba(59, 130, 246, 0.02)",
+        1,
+        0.045
+      );
+      drawSilkWave(
+        0.54,
+        68,
+        2.2,
+        0.38,
+        4.0,
+        "rgba(29, 109, 255, 0)",
+        "rgba(56, 189, 248, 0.14)",
+        "rgba(29, 109, 255, 0)",
+        0.9,
+        0
+      );
+
+      // Refined optical constellation points & whisper-thin links
+      for (let i = 0; i < stars.length; i++) {
+        const p = stars[i];
         if (!prefersReduced) {
           p.x += p.vx;
           p.y += p.vy;
@@ -129,48 +216,37 @@ export function LatioHeroBackground({
           if (p.y > height + 10) p.y = -10;
         }
 
-        // Constellation geometric links between nearby depth-compatible nodes
-        for (let j = i + 1; j < nodes.length; j++) {
-          const q = nodes[j];
-          const dx = p.x - q.x;
-          const dy = p.y - q.y;
-          const dist = Math.hypot(dx, dy);
-          const maxDist = 135 * ((p.z + q.z) * 0.55);
-
+        for (let j = i + 1; j < stars.length; j++) {
+          const q = stars[j];
+          const dist = Math.hypot(p.x - q.x, p.y - q.y);
+          const maxDist = 140 * ((p.z + q.z) * 0.5);
           if (dist < maxDist) {
-            const strength = (1 - dist / maxDist) * 0.22 * Math.min(p.z, q.z);
+            const a = (1 - dist / maxDist) * 0.15 * Math.min(p.z, q.z);
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(q.x, q.y);
-            ctx.strokeStyle = `rgba(125, 195, 255, ${strength.toFixed(3)})`;
-            ctx.lineWidth = 0.75;
+            ctx.strokeStyle = `rgba(148, 197, 255, ${a.toFixed(3)})`;
+            ctx.lineWidth = 0.65;
             ctx.stroke();
           }
         }
 
-        // Cursor light links
         if (mouse.active) {
-          const mdx = p.x - mouse.x;
-          const mdy = p.y - mouse.y;
-          const mdist = Math.hypot(mdx, mdy);
-          if (mdist < 185) {
-            const mStrength = (1 - mdist / 185) * 0.38 * p.z;
+          const md = Math.hypot(p.x - mouse.x, p.y - mouse.y);
+          if (md < 180) {
+            const ma = (1 - md / 180) * 0.28 * p.z;
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(mouse.x, mouse.y);
-            ctx.strokeStyle = `rgba(65, 188, 255, ${mStrength.toFixed(3)})`;
-            ctx.lineWidth = 0.9;
+            ctx.strokeStyle = `rgba(125, 211, 252, ${ma.toFixed(3)})`;
+            ctx.lineWidth = 0.8;
             ctx.stroke();
           }
         }
 
-        // Draw crisp glowing sapphire-white node
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.fillStyle =
-          p.z > 0.75
-            ? `rgba(186, 230, 253, ${p.alpha.toFixed(2)})`
-            : `rgba(96, 165, 250, ${(p.alpha * 0.75).toFixed(2)})`;
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(219, 234, 254, ${(0.22 + p.z * 0.45).toFixed(2)})`;
         ctx.fill();
       }
 
@@ -184,53 +260,27 @@ export function LatioHeroBackground({
     return () => {
       cancelAnimationFrame(animId);
       window.removeEventListener("resize", resize);
-      window.removeEventListener("mousemove", onMouseMove);
-      canvas.parentElement?.removeEventListener("mouseleave", onMouseLeave);
+      window.removeEventListener("mousemove", onMove);
     };
-  }, [density]);
+  }, [subtle]);
 
   return (
     <div
       aria-hidden="true"
       className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`}
     >
-      {/* 1. Deep Royal Midnight Sapphire Architectural Base */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_90%_85%_at_72%_46%,#0A235C_0%,#05102B_48%,#030817_100%)]" />
+      {/* 1. Deep Obsidian-Sapphire Studio Base */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_85%_80%_at_70%_48%,#0B245E_0%,#051029_50%,#020612_100%)]" />
 
-      {/* 2. Volumetric Studio Light Blobs (elevated, silky, zero harsh neon) */}
-      <div className="animate-silk-a absolute -right-24 top-1/2 h-[640px] w-[640px] -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(29,109,255,0.34)_0%,rgba(65,188,255,0.12)_42%,transparent_72%)] blur-3xl" />
-      <div className="animate-silk-b absolute -bottom-44 -left-32 h-[540px] w-[620px] rounded-full bg-[radial-gradient(circle,rgba(37,99,235,0.22)_0%,rgba(79,70,229,0.12)_48%,transparent_74%)] blur-3xl" />
-      <div
-        className="animate-silk-a absolute left-1/3 -top-36 h-[380px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(56,189,248,0.12)_0%,transparent_70%)] blur-3xl"
-        style={{ animationDelay: "-7s" }}
-      />
+      {/* 2. Sculptural Atmospheric Light Depth */}
+      <div className="animate-silk-a absolute right-[6%] top-1/2 h-[580px] w-[580px] -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(29,109,255,0.28)_0%,rgba(65,188,255,0.08)_45%,transparent_72%)] blur-3xl" />
+      <div className="animate-silk-b absolute -bottom-44 -left-32 h-[480px] w-[560px] rounded-full bg-[radial-gradient(circle,rgba(15,48,128,0.35)_0%,transparent_70%)] blur-3xl" />
 
-      {/* 3. Ultra-fine Architectural Perspective Hairlines & Horizon Sweep */}
-      <div
-        className="absolute inset-0 opacity-[0.14]"
-        style={{
-          backgroundImage:
-            "linear-gradient(to right, rgba(148, 197, 255, 0.14) 1px, transparent 1px), linear-gradient(to bottom, rgba(148, 197, 255, 0.14) 1px, transparent 1px)",
-          backgroundSize: "72px 72px",
-          maskImage:
-            "radial-gradient(ellipse 85% 75% at 62% 50%, black 25%, transparent 85%)",
-          WebkitMaskImage:
-            "radial-gradient(ellipse 85% 75% at 62% 50%, black 25%, transparent 85%)",
-        }}
-      />
-
-      {/* 4. Subtle Traveling Sapphire Light Beams */}
-      <div className="animate-draft-x absolute left-0 top-[216px] h-px w-72 bg-gradient-to-r from-transparent via-[#41BCFF]/60 to-transparent" />
-      <div
-        className="animate-draft-x absolute left-0 bottom-[144px] h-px w-60 bg-gradient-to-r from-transparent via-[#1D6DFF]/50 to-transparent"
-        style={{ animationDelay: "-5.5s", animationDuration: "13s" }}
-      />
-
-      {/* 5. Multi-Depth Optical Constellation Canvas */}
+      {/* 3. Fluid Silk Waves + Optical Constellation Canvas */}
       <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
 
-      {/* 6. Subtle Top/Bottom Architectural Vignette Edge */}
-      <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#030817]/80 to-transparent" />
+      {/* 4. Subtle Vignette Finish */}
+      <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#020612] to-transparent" />
     </div>
   );
 }

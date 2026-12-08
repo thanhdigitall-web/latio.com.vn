@@ -1,452 +1,256 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, Clock, Compass, MapPin } from "lucide-react";
-import { DIVISIONS } from "@/data/ecosystem";
+import { motion } from "framer-motion";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { LatioHeroBackground } from "./LatioHeroBackground";
 
-const ORBIT_NODES = [
+const ORBIT_UNITS = [
   {
-    slug: "latio-agency",
-    label: "LATIO Agency",
-    sub: "latio.vn",
-    dotColor: "#38BDF8",
-    // Outer ring positions (percent around 460x460 stage)
+    code: "01",
+    name: "LATIO Agency",
+    domain: "latio.vn",
+    href: "/he-sinh-thai/latio-agency",
     x: 50,
     y: 6,
   },
   {
-    slug: "latio-academy",
-    label: "LATIO Academy",
-    sub: "latioacademy.com",
-    dotColor: "#FACC15",
-    x: 89,
+    code: "02",
+    name: "LATIO Academy",
+    domain: "latioacademy.com",
+    href: "/he-sinh-thai/latio-academy",
+    x: 91,
     y: 28,
   },
   {
-    slug: "latio-event",
-    label: "LATIO Event",
-    sub: "Sự kiện & Activation",
-    dotColor: "#34D399",
-    x: 88,
-    y: 73,
+    code: "03",
+    name: "LATIO Event",
+    domain: "Sự kiện",
+    href: "/he-sinh-thai/latio-event",
+    x: 91,
+    y: 72,
   },
   {
-    slug: "latio-tech-ai",
-    label: "LATIO Tech & AI",
-    sub: "Web & Tự động hóa",
-    dotColor: "#818CF8",
+    code: "04",
+    name: "LATIO Tech",
+    domain: "Công nghệ",
+    href: "/he-sinh-thai/latio-tech-ai",
     x: 50,
     y: 94,
   },
   {
-    slug: "latio-media",
-    label: "LATIO Media",
-    sub: "TVC & Studio",
-    dotColor: "#F472B6",
-    x: 12,
-    y: 73,
+    code: "05",
+    name: "LATIO Media",
+    domain: "Sản xuất",
+    href: "/he-sinh-thai/latio-media",
+    x: 9,
+    y: 72,
   },
   {
-    slug: "latio-branding",
-    label: "LATIO Branding",
-    sub: "Nhận diện & Thiết kế",
-    dotColor: "#FB923C",
-    x: 11,
+    code: "06",
+    name: "LATIO Branding",
+    domain: "Thương hiệu",
+    href: "/he-sinh-thai/latio-branding",
+    x: 9,
     y: 28,
   },
 ];
 
-function LiveVietnamClock() {
-  const [timeStr, setTimeStr] = useState<string>("--:--:--");
-
-  useEffect(() => {
-    const update = () => {
-      const now = new Date();
-      const formatted = new Intl.DateTimeFormat("vi-VN", {
-        timeZone: "Asia/Ho_Chi_Minh",
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-        hour12: false,
-      }).format(now);
-      setTimeStr(formatted);
-    };
-    update();
-    const id = setInterval(update, 1000);
-    return () => clearInterval(id);
-  }, []);
-
-  return (
-    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold tracking-wider text-white tabular-nums">
-      <Clock className="h-3 w-3 text-[#41BCFF]" />
-      {timeStr} <span className="text-slate-400">GMT+7</span>
-    </span>
-  );
-}
-
 export function EditorialHero() {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
-
-  useEffect(() => {
-    if (paused) return;
-    const timer = setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % ORBIT_NODES.length);
-    }, 4400);
-    return () => clearInterval(timer);
-  }, [paused]);
-
-  const currentNode = ORBIT_NODES[activeIndex];
-  const currentDivision =
-    DIVISIONS.find((d) => d.slug === currentNode.slug) ?? DIVISIONS[0];
+  const [hoveredSlug, setHoveredSlug] = useState<string | null>(null);
 
   return (
-    <section className="relative overflow-hidden border-b border-white/10 bg-[#030817] text-white">
-      <LatioHeroBackground density={64} />
+    <section className="relative flex min-h-[calc(100vh-76px)] items-center overflow-hidden bg-[#020612] text-white">
+      <LatioHeroBackground />
 
-      <div className="relative z-10 mx-auto max-w-7xl px-4 pb-18 pt-9 sm:px-6 sm:pb-24 sm:pt-12 lg:pb-26 lg:pt-14">
-        {/* Top Precision Telemetry Strip */}
-        <motion.div
-          initial={{ opacity: 0, y: -8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45 }}
-          className="mb-10 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4"
-        >
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-slate-300">
-            <span className="inline-flex items-center gap-2 text-white">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#41BCFF] opacity-70" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#41BCFF]" />
-              </span>
-              LATIO ECOSYSTEM
-            </span>
-            <span className="text-white/20">/</span>
-            <span className="inline-flex items-center gap-1 text-slate-300">
-              <MapPin className="h-3 w-3 text-[#41BCFF]" />
-              ĐÀ NẴNG, VN · 16.05°N 108.20°E
-            </span>
-          </div>
-
-          <div className="flex items-center gap-4">
-            <span className="hidden items-center gap-1.5 font-mono text-[11px] font-medium text-slate-400 sm:inline-flex">
-              <Compass className="h-3 w-3 text-[#41BCFF]" />
-              06 MẢNG DỊCH VỤ
-            </span>
-            <span className="hidden h-3 w-px bg-white/15 sm:inline-block" />
-            <LiveVietnamClock />
-          </div>
-        </motion.div>
-
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
-          {/* Left Executive Typography Column */}
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 lg:py-20">
+        <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-10">
+          {/* Left Column — Pure Luxury Minimalism (Zero Clutter) */}
           <div className="lg:col-span-6">
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
+            <motion.p
+              initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-              className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-slate-100 backdrop-blur-md"
+              transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+              className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#7DD3FC]"
             >
-              <span className="rounded-full bg-[#1D6DFF] px-2 py-0.5 text-[10px] font-extrabold text-white">
-                LATIO
-              </span>
-              <span>Công ty TNHH Truyền thông & Công nghệ</span>
-            </motion.div>
+              Công ty TNHH Truyền thông & Công nghệ LATIO
+            </motion.p>
 
             <motion.h1
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{
-                duration: 0.62,
-                delay: 0.06,
+                duration: 0.72,
+                delay: 0.08,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className="mt-6 font-display text-4xl font-extrabold leading-[1.08] tracking-[-0.03em] text-white sm:text-5xl lg:text-[56px]"
+              className="mt-6 font-display text-4xl font-extrabold leading-[1.06] tracking-[-0.035em] text-white sm:text-5xl lg:text-[62px]"
             >
-              Hệ sinh thái đa dịch vụ{" "}
-              <span className="bg-gradient-to-r from-[#41BCFF] via-[#60A5FA] to-[#93C5FD] bg-clip-text text-transparent">
-                hiện đại & thực chiến
-              </span>{" "}
-              cho doanh nghiệp.
+              Hệ sinh thái dịch vụ{" "}
+              <span className="bg-gradient-to-r from-[#7DD3FC] via-[#38BDF8] to-[#93C5FD] bg-clip-text text-transparent">
+                chuẩn mực & khác biệt.
+              </span>
             </motion.h1>
 
             <motion.p
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.6,
-                delay: 0.14,
-                ease: [0.16, 1, 0.3, 1],
-              }}
-              className="mt-6 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg"
-            >
-              Hội tụ mũi nhọn Digital Marketing tại{" "}
-              <strong className="font-semibold text-white">latio.vn</strong>,
-              học viện{" "}
-              <strong className="font-semibold text-white">
-                LATIO Academy
-              </strong>
-              , tổ chức sự kiện{" "}
-              <strong className="font-semibold text-white">LATIO Event</strong>{" "}
-              cùng Công nghệ, Media và Thương hiệu — vận hành đồng bộ trong một
-              hệ thống duy nhất.
-            </motion.p>
-
-            {/* Flagship CTAs */}
-            <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{
-                duration: 0.58,
-                delay: 0.22,
+                duration: 0.68,
+                delay: 0.16,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className="mt-9 flex flex-wrap items-center gap-3.5"
+              className="mt-7 max-w-lg text-base font-normal leading-relaxed text-slate-300/90 sm:text-lg"
+            >
+              Kết nối Marketing tại <span className="text-white">latio.vn</span>
+              , Đào tạo, Sự kiện, Công nghệ, Media và Thương hiệu trong một tầm
+              nhìn thống nhất.
+            </motion.p>
+
+            {/* Just 2 Sculptural Actions */}
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: 0.64,
+                delay: 0.24,
+                ease: [0.16, 1, 0.3, 1],
+              }}
+              className="mt-10 flex flex-wrap items-center gap-4"
             >
               <a
                 href="#he-sinh-thai"
-                className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#1D6DFF] to-[#41BCFF] px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-[#1D6DFF]/35 transition-all hover:scale-[1.02] hover:brightness-110"
+                className="group inline-flex items-center gap-2.5 rounded-full bg-white px-7 py-3.5 text-sm font-bold text-[#050C1F] shadow-xl shadow-black/25 transition-all hover:bg-[#E0F2FE]"
               >
-                Khám phá 6 mảng dịch vụ
+                Khám phá hệ sinh thái
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
               </a>
               <Link
                 href="/du-an"
-                className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.06] px-6 py-3.5 text-sm font-bold text-white backdrop-blur-md transition-all hover:border-[#41BCFF]/60 hover:bg-white/12"
+                className="inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:border-white/50 hover:bg-white/[0.06]"
               >
-                Xem dự án thực tế
+                Dự án thực hiện
+                <ArrowUpRight className="h-4 w-4 text-[#7DD3FC]" />
               </Link>
-            </motion.div>
-
-            {/* Quick Access Portals */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-              className="mt-10 border-t border-white/10 pt-6"
-            >
-              <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400">
-                Cổng dịch vụ trực thuộc / Quick Access
-              </p>
-              <div className="mt-3 flex flex-wrap items-center gap-2">
-                <a
-                  href="https://latio.vn"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#41BCFF]/35 bg-[#1D6DFF]/15 px-3.5 py-1.5 text-xs font-bold text-white transition-all hover:border-[#41BCFF] hover:bg-[#1D6DFF]/30"
-                >
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#41BCFF]" />
-                  latio.vn
-                  <ArrowUpRight className="h-3.5 w-3.5 text-[#41BCFF]" />
-                </a>
-                <a
-                  href="https://latioacademy.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.05] px-3.5 py-1.5 text-xs font-bold text-slate-200 transition-all hover:border-[#41BCFF]/60 hover:text-white"
-                >
-                  latioacademy.com
-                  <ArrowUpRight className="h-3.5 w-3.5 text-[#41BCFF]" />
-                </a>
-                <Link
-                  href="/he-sinh-thai/latio-event"
-                  className="rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-xs font-semibold text-slate-300 transition-colors hover:border-white/30 hover:text-white"
-                >
-                  LATIO Event
-                </Link>
-                <Link
-                  href="/he-sinh-thai/latio-tech-ai"
-                  className="rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-xs font-semibold text-slate-300 transition-colors hover:border-white/30 hover:text-white"
-                >
-                  LATIO Tech
-                </Link>
-                <Link
-                  href="/he-sinh-thai/latio-media"
-                  className="rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-xs font-semibold text-slate-300 transition-colors hover:border-white/30 hover:text-white"
-                >
-                  LATIO Media
-                </Link>
-              </div>
             </motion.div>
           </div>
 
-          {/* Right Signature LATIO Orbital Ecosystem Stage (Elevated Evolution of latio.vn) */}
+          {/* Right Column — Monumental 3D LATIO Emblem + Monochrome Luxury Orbit */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.96 }}
+            initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.75, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
-            onMouseEnter={() => setPaused(true)}
-            onMouseLeave={() => setPaused(false)}
-            className="flex flex-col items-center lg:col-span-6"
+            transition={{ duration: 0.85, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+            className="flex items-center justify-center lg:col-span-6"
           >
-            {/* Interactive Orbital Ring Visualization */}
-            <div className="relative flex h-[340px] w-full max-w-[490px] items-center justify-center sm:h-[420px]">
-              {/* Soft Sapphire Center Aura */}
+            <div className="relative flex h-[360px] w-full max-w-[520px] items-center justify-center sm:h-[460px]">
+              {/* Deep Sculptural Halo behind Official Emblem */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(29,109,255,0.45)_0%,rgba(65,188,255,0.14)_48%,transparent_72%)] blur-2xl"
+                className="pointer-events-none absolute h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(29,109,255,0.42)_0%,rgba(65,188,255,0.12)_48%,transparent_72%)] blur-2xl"
               />
 
-              {/* Concentric Machined Orbit Rings */}
+              {/* Swiss-Timepiece Concentric Precision Rings */}
               <svg
-                viewBox="0 0 460 460"
+                viewBox="0 0 480 480"
                 fill="none"
                 aria-hidden="true"
-                className="pointer-events-none absolute h-[320px] w-[320px] sm:h-[400px] sm:w-[400px]"
+                className="pointer-events-none absolute h-[340px] w-[340px] sm:h-[440px] sm:w-[440px]"
               >
-                {/* Outer orbit ring */}
                 <circle
-                  cx="230"
-                  cy="230"
-                  r="196"
-                  stroke="rgba(148, 197, 255, 0.22)"
-                  strokeWidth="1"
-                  strokeDasharray="4 7"
-                />
-                {/* Middle precision orbit ring */}
-                <circle
-                  cx="230"
-                  cy="230"
-                  r="142"
-                  stroke="rgba(65, 188, 255, 0.28)"
-                  strokeWidth="1"
-                />
-                {/* Inner halo ring */}
-                <circle
-                  cx="230"
-                  cy="230"
-                  r="88"
+                  cx="240"
+                  cy="240"
+                  r="208"
                   stroke="rgba(255, 255, 255, 0.12)"
                   strokeWidth="1"
-                  strokeDasharray="2 5"
                 />
-                {/* Rotating subtle radar arc */}
-                <g className="origin-center animate-[spin_28s_linear_infinite]">
+                <circle
+                  cx="240"
+                  cy="240"
+                  r="156"
+                  stroke="rgba(125, 211, 252, 0.18)"
+                  strokeWidth="1"
+                  strokeDasharray="2 8"
+                />
+                <circle
+                  cx="240"
+                  cy="240"
+                  r="106"
+                  stroke="rgba(255, 255, 255, 0.14)"
+                  strokeWidth="1"
+                />
+                {/* Slow graceful luminous meridian arc */}
+                <g className="origin-center animate-[spin_36s_linear_infinite]">
                   <path
-                    d="M 230 34 A 196 196 0 0 1 398 130"
-                    stroke="url(#latioArcGrad)"
-                    strokeWidth="2"
+                    d="M 240 32 A 208 208 0 0 1 420 136"
+                    stroke="url(#prestigeArc)"
+                    strokeWidth="1.75"
                     strokeLinecap="round"
                   />
-                  <circle cx="398" cy="130" r="3" fill="#41BCFF" />
                 </g>
                 <defs>
                   <linearGradient
-                    id="latioArcGrad"
-                    x1="230"
-                    y1="34"
-                    x2="398"
-                    y2="130"
+                    id="prestigeArc"
+                    x1="240"
+                    y1="32"
+                    x2="420"
+                    y2="136"
                     gradientUnits="userSpaceOnUse"
                   >
-                    <stop offset="0%" stopColor="#41BCFF" stopOpacity="0" />
-                    <stop offset="100%" stopColor="#41BCFF" stopOpacity="0.95" />
+                    <stop offset="0%" stopColor="#7DD3FC" stopOpacity="0" />
+                    <stop offset="100%" stopColor="#7DD3FC" stopOpacity="0.85" />
                   </linearGradient>
                 </defs>
               </svg>
 
-              {/* Center Official 3D LATIO Hexagon Emblem */}
+              {/* Monumental Floating 3D LATIO Hexagon Emblem */}
               <motion.div
-                animate={{ y: [0, -6, 0] }}
-                transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}
-                className="relative z-10 flex h-28 w-28 items-center justify-center rounded-full border border-white/15 bg-[#071535]/75 shadow-2xl shadow-[#1D6DFF]/40 backdrop-blur-xl sm:h-34 sm:w-34"
+                animate={{ y: [0, -7, 0] }}
+                transition={{
+                  duration: 6,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+                className="relative z-10 flex h-36 w-36 items-center justify-center rounded-full border border-white/15 bg-white/[0.03] shadow-2xl shadow-[#1D6DFF]/35 backdrop-blur-xl sm:h-44 sm:w-44"
               >
                 <img
                   src="/images/latio-logo-mark.png"
-                  alt="Biểu tượng Hệ sinh thái LATIO"
-                  className="h-20 w-20 object-contain drop-shadow-[0_0_24px_rgba(65,188,255,0.55)] sm:h-24 sm:w-24"
+                  alt="Biểu tượng Công ty LATIO"
+                  className="h-26 w-26 object-contain drop-shadow-[0_12px_32px_rgba(29,109,255,0.6)] sm:h-32 sm:w-32"
                 />
               </motion.div>
 
-              {/* 6 Interactive Frosted-Glass Orbiting Division Nodes */}
-              {ORBIT_NODES.map((node, idx) => {
-                const isSelected = idx === activeIndex;
+              {/* 6 Monochrome Frosted Luxury Satellite Nodes (Direct Click to Service) */}
+              {ORBIT_UNITS.map((unit) => {
+                const isHover = hoveredSlug === unit.href;
                 return (
-                  <button
-                    key={node.slug}
-                    type="button"
-                    onMouseEnter={() => setActiveIndex(idx)}
-                    onClick={() => setActiveIndex(idx)}
-                    style={{
-                      left: `${node.x}%`,
-                      top: `${node.y}%`,
-                    }}
-                    className={`absolute z-20 -translate-x-1/2 -translate-y-1/2 rounded-full border px-3 py-1.5 text-left transition-all duration-300 backdrop-blur-xl sm:px-3.5 sm:py-2 ${
-                      isSelected
-                        ? "scale-105 border-[#41BCFF]/80 bg-[#0B1E4A]/95 shadow-lg shadow-[#1D6DFF]/35"
-                        : "border-white/15 bg-[#07132E]/85 hover:border-white/40 hover:bg-[#0B1E4A]/90"
+                  <Link
+                    key={unit.code}
+                    href={unit.href}
+                    onMouseEnter={() => setHoveredSlug(unit.href)}
+                    onMouseLeave={() => setHoveredSlug(null)}
+                    style={{ left: `${unit.x}%`, top: `${unit.y}%` }}
+                    className={`group absolute z-20 -translate-x-1/2 -translate-y-1/2 rounded-full border px-3.5 py-2 backdrop-blur-xl transition-all duration-300 ${
+                      isHover
+                        ? "scale-105 border-[#7DD3FC]/80 bg-white text-[#050C1F] shadow-xl shadow-[#1D6DFF]/30"
+                        : "border-white/15 bg-[#051029]/80 text-white hover:border-white/40"
                     }`}
                   >
                     <span className="flex items-center gap-2 whitespace-nowrap">
                       <span
-                        className="h-2 w-2 shrink-0 rounded-full shadow-sm"
-                        style={{
-                          backgroundColor: node.dotColor,
-                          boxShadow: `0 0 8px ${node.dotColor}`,
-                        }}
-                      />
-                      <span className="font-display text-[11px] font-bold text-white sm:text-xs">
-                        {node.label}
+                        className={`font-mono text-[10px] font-bold ${
+                          isHover ? "text-[#0057FF]" : "text-[#7DD3FC]"
+                        }`}
+                      >
+                        {unit.code}
+                      </span>
+                      <span className="font-display text-xs font-bold tracking-tight">
+                        {unit.name}
                       </span>
                     </span>
-                  </button>
+                  </Link>
                 );
               })}
-            </div>
-
-            {/* Sleek Live Division Readout Dock right below the Orbit */}
-            <div className="mt-5 w-full max-w-[490px] rounded-2xl border border-white/12 bg-white/[0.045] p-4 backdrop-blur-xl sm:p-5">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={currentDivision.slug}
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -6 }}
-                  transition={{ duration: 0.24 }}
-                  className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center"
-                >
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-2">
-                      <span className="font-mono text-[11px] font-bold text-[#41BCFF]">
-                        {currentDivision.code} / 06
-                      </span>
-                      <span className="text-white/25">•</span>
-                      <span className="truncate text-xs font-semibold text-slate-300">
-                        {currentDivision.domainLabel}
-                      </span>
-                    </div>
-                    <p className="mt-1 font-display text-sm font-extrabold text-white sm:text-base">
-                      {currentDivision.name} — {currentDivision.category}
-                    </p>
-                    <p className="mt-0.5 line-clamp-1 text-xs text-slate-400">
-                      {currentDivision.tagline}
-                    </p>
-                  </div>
-
-                  <div className="flex shrink-0 items-center gap-2">
-                    <Link
-                      href={`/he-sinh-thai/${currentDivision.slug}`}
-                      className="inline-flex items-center gap-1 rounded-lg bg-white px-3.5 py-2 text-xs font-bold text-[#050E24] transition-colors hover:bg-[#E0F2FE]"
-                    >
-                      Chi tiết
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </Link>
-                    {currentDivision.externalUrl && (
-                      <a
-                        href={currentDivision.externalUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center rounded-lg border border-white/20 bg-white/5 p-2 text-white transition-colors hover:border-[#41BCFF] hover:text-[#41BCFF]"
-                        aria-label={`Truy cập ${currentDivision.domainLabel}`}
-                      >
-                        <ArrowUpRight className="h-4 w-4" />
-                      </a>
-                    )}
-                  </div>
-                </motion.div>
-              </AnimatePresence>
             </div>
           </motion.div>
         </div>
