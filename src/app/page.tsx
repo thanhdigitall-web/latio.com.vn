@@ -54,7 +54,7 @@ export default function HomePage() {
       <section id="he-sinh-thai" className="bg-[#F8F8F6] py-24 sm:py-32">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <Reveal className="mb-14 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-            <div className="max-w-xl">
+            <div className="max-w-3xl">
               <p className="font-mono text-[0.8125rem] font-bold uppercase tracking-[0.22em] text-[#0057FF]">
                 Hệ sinh thái LATIO
               </p>
@@ -79,7 +79,7 @@ export default function HomePage() {
       <section className="border-t border-[#ECEEF2] bg-white py-24 sm:py-32">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <Reveal className="mb-14 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-            <div className="max-w-xl">
+            <div className="max-w-3xl">
               <p className="font-mono text-[0.8125rem] font-bold uppercase tracking-[0.22em] text-[#0057FF]">
                 Dự án tiêu biểu
               </p>
