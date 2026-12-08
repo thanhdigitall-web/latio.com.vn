@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <defs>
+    <linearGradient id="bg-media" x1="0" y1="0" x2="1200" y2="675" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#070B14"/>
+      <stop offset="50%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#0B132B"/>
+    </linearGradient>
+    <radialGradient id="lens-glow" cx="50%" cy="48%" r="42%">
+      <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.45"/>
+      <stop offset="50%" stop-color="#6366F1" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#070B14" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ring" x1="360" y1="120" x2="840" y2="560" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#C084FC"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg-media)"/>
+  <rect width="1200" height="675" fill="url(#lens-glow)"/>
+  <!-- Cinema Viewfinder Frame Guides -->
+  <g stroke="#334155" stroke-width="1.5">
+    <path d="M120 150 V95 H190"/>
+    <path d="M1080 150 V95 H1010"/>
+    <path d="M120 525 V580 H190"/>
+    <path d="M1080 525 V580 H1010"/>
+  </g>
+  <!-- Anamorphic Cinema Lens Concentric Rings -->
+  <circle cx="600" cy="338" r="215" stroke="#1E293B" stroke-width="22"/>
+  <circle cx="600" cy="338" r="190" stroke="url(#ring)" stroke-width="2.5" opacity="0.85"/>
+  <circle cx="600" cy="338" r="145" fill="#0B132B" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1.5"/>
+  <circle cx="600" cy="338" r="95" fill="#0F172A" stroke="#818CF8" stroke-opacity="0.6" stroke-width="2"/>
+  <circle cx="600" cy="338" r="52" fill="url(#ring)" opacity="0.28"/>
+  <!-- Anamorphic Horizontal Lens Flare -->
+  <rect x="110" y="335" width="980" height="6" rx="3" fill="url(#ring)" opacity="0.55"/>
+  <rect x="260" y="336.5" width="680" height="3" rx="1.5" fill="#E0F2FE" opacity="0.85"/>
+  <!-- Play / Cinema Prism Center -->
+  <polygon points="586,310 634,338 586,366" fill="#FFFFFF" opacity="0.92"/>
+  <!-- Audio / Timeline Bars at bottom -->
+  <g fill="#38BDF8" opacity="0.45">
+    <rect x="240" y="545" width="8" height="24" rx="4"/>
+    <rect x="262" y="532" width="8" height="37" rx="4"/>
+    <rect x="284" y="540" width="8" height="29" rx="4"/>
+    <rect x="306" y="524" width="8" height="45" rx="4"/>
+    <rect x="328" y="538" width="8" height="31" rx="4"/>
+    <rect x="864" y="538" width="8" height="31" rx="4"/>
+    <rect x="886" y="524" width="8" height="45" rx="4"/>
+    <rect x="908" y="540" width="8" height="29" rx="4"/>
+    <rect x="930" y="532" width="8" height="37" rx="4"/>
+    <rect x="952" y="545" width="8" height="24" rx="4"/>
+  </g>
+</svg>
