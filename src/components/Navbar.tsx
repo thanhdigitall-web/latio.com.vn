@@ -98,7 +98,7 @@ export function Navbar() {
                 >
                   <div className="overflow-hidden rounded-2xl border border-[#E2E4E9] bg-white shadow-2xl shadow-black/10">
                     <div className="flex items-center justify-between border-b border-[#F0F1F4] px-6 py-3.5">
-                      <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#0057FF]">
+                      <span className="text-[0.8125rem] font-bold uppercase tracking-[0.18em] text-[#0057FF]">
                         Hệ sinh thái Công ty LATIO
                       </span>
                       <Link
@@ -125,7 +125,7 @@ export function Navbar() {
                               <p className="font-display text-sm font-bold text-[#111317] group-hover:text-[#0057FF]">
                                 {division.name}
                               </p>
-                              <span className="text-[11px] font-medium text-[#6B7280]">
+                              <span className="text-[0.8125rem] font-medium text-[#6B7280]">
                                 {division.domainLabel}
                               </span>
                             </div>
@@ -216,7 +216,7 @@ export function Navbar() {
                       </span>
                       {division.name}
                     </span>
-                    <span className="text-[11px] text-[#6B7280]">
+                    <span className="text-[0.8125rem] text-[#6B7280]">
                       {division.domainLabel}
                     </span>
                   </Link>

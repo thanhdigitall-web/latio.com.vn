@@ -101,7 +101,7 @@ export function ServiceDirectory() {
               </div>
 
               <div className="p-7 sm:p-8">
-                <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#0057FF]">
+                <p className="font-mono text-[0.8125rem] font-bold uppercase tracking-[0.18em] text-[#0057FF]">
                   {current.code} · {current.domainLabel}
                 </p>
                 <h3 className="mt-2 font-display text-2xl font-extrabold tracking-tight text-[#111317]">

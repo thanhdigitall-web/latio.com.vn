@@ -10,6 +10,7 @@ import { EditorialHero } from "@/components/EditorialHero";
 import { ServiceDirectory } from "@/components/ServiceDirectory";
 import { Reveal } from "@/components/MotionPrimitives";
 import { LatioHeroBackground } from "@/components/LatioHeroBackground";
+import { ChronoFloor, Tilt3D } from "@/components/ChronoDepth";
 
 export default function HomePage() {
   const featuredWorks = CASE_STUDIES.slice(0, 4);
@@ -22,7 +23,7 @@ export default function HomePage() {
       {/* 2. QUIET REAL CLIENT TRUST STRIP */}
       <section className="border-b border-[#ECEEF2] bg-white py-9">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <p className="mb-6 text-center font-mono text-[10px] font-semibold uppercase tracking-[0.24em] text-[#9CA3AF]">
+          <p className="mb-6 text-center font-mono text-xs font-semibold uppercase tracking-[0.24em] text-[#9CA3AF]">
             Đồng hành cùng doanh nghiệp
           </p>
         </div>
@@ -54,10 +55,10 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <Reveal className="mb-14 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
             <div className="max-w-xl">
-              <p className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-[#0057FF]">
+              <p className="font-mono text-[0.8125rem] font-bold uppercase tracking-[0.22em] text-[#0057FF]">
                 Hệ sinh thái LATIO
               </p>
-              <h2 className="mt-3 font-display text-3xl font-extrabold tracking-[-0.03em] text-[#111317] sm:text-4xl">
+              <h2 className="mt-3 font-display text-4xl font-extrabold tracking-[-0.03em] text-[#111317] sm:text-5xl">
                 6 mảng dịch vụ chuyên sâu.
               </h2>
             </div>
@@ -79,10 +80,10 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <Reveal className="mb-14 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
             <div className="max-w-xl">
-              <p className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-[#0057FF]">
+              <p className="font-mono text-[0.8125rem] font-bold uppercase tracking-[0.22em] text-[#0057FF]">
                 Dự án tiêu biểu
               </p>
-              <h2 className="mt-3 font-display text-3xl font-extrabold tracking-[-0.03em] text-[#111317] sm:text-4xl">
+              <h2 className="mt-3 font-display text-4xl font-extrabold tracking-[-0.03em] text-[#111317] sm:text-5xl">
                 Sản phẩm đã triển khai thực tế.
               </h2>
             </div>
@@ -98,6 +99,7 @@ export default function HomePage() {
           <div className="grid grid-cols-1 gap-10 md:grid-cols-2">
             {featuredWorks.map((project, idx) => (
               <Reveal key={project.id} delay={idx * 0.06}>
+                <Tilt3D>
                 <Link
                   href={`/du-an/${project.slug}`}
                   className="group block"
@@ -116,7 +118,7 @@ export default function HomePage() {
                       <p className="text-xs font-semibold text-[#6B7280]">
                         {project.client} · {project.industry}
                       </p>
-                      <h3 className="mt-1 font-display text-lg font-extrabold tracking-tight text-[#111317] transition-colors group-hover:text-[#0057FF]">
+                      <h3 className="mt-1 font-display text-xl font-extrabold tracking-tight text-[#111317] transition-colors group-hover:text-[#0057FF]">
                         {project.title}
                       </h3>
                     </div>
@@ -125,6 +127,7 @@ export default function HomePage() {
                     </span>
                   </div>
                 </Link>
+                </Tilt3D>
               </Reveal>
             ))}
           </div>
@@ -134,15 +137,16 @@ export default function HomePage() {
       {/* 5. MINIMALIST PRESTIGE CLOSING CTA */}
       <section className="relative overflow-hidden bg-[#020510] py-24 text-white sm:py-28">
         <LatioHeroBackground subtle />
+        <ChronoFloor className="opacity-70" />
         <div className="relative z-10 mx-auto max-w-4xl px-4 text-center sm:px-6">
           <Reveal>
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.26em] text-[#F2D591]">
+            <p className="font-mono text-[0.8125rem] font-semibold uppercase tracking-[0.26em] text-[#F2D591]">
               Công ty LATIO · Đà Nẵng
             </p>
-            <h2 className="mt-4 font-display text-3xl font-extrabold tracking-[-0.03em] text-white sm:text-5xl">
+            <h2 className="mt-4 font-display text-4xl font-extrabold tracking-[-0.03em] text-white sm:text-6xl">
               Cùng tạo nên giá trị khác biệt.
             </h2>
-            <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-slate-300 sm:text-base">
+            <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
               Trao đổi trực tiếp cùng đội ngũ LATIO cho dự án tiếp theo của
               doanh nghiệp bạn.
             </p>

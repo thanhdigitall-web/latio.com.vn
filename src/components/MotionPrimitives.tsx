@@ -35,11 +35,12 @@ export function Reveal({
 }: RevealProps) {
   return (
     <motion.div
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, y, rotateX: 14, scale: 0.97 }}
+      whileInView={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
+      style={{ transformPerspective: 1100, transformOrigin: "50% 100%" }}
       viewport={{ once: true, margin: "-50px" }}
       transition={{
-        duration: 0.58,
+        duration: 0.8,
         delay,
         ease: [0.16, 1, 0.3, 1],
       }}
@@ -84,7 +85,7 @@ export function PageHeroShell({
                   {eyebrow}
                 </p>
               )}
-              <h1 className="mt-4 font-display text-4xl font-extrabold leading-[1.08] tracking-[-0.03em] text-[#111317] sm:text-5xl lg:text-[56px]">
+              <h1 className="mt-4 font-display text-4xl font-extrabold leading-[1.08] tracking-[-0.03em] text-[#111317] sm:text-5xl lg:text-[3.5rem] xl:text-[3.9rem]">
                 {title}
               </h1>
               {description && (
