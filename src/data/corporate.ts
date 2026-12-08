@@ -6,7 +6,7 @@ export const COMPANY_INFO = {
   tagline: "Hệ sinh thái Đa dịch vụ Truyền thông, Công nghệ & Trải nghiệm Thương hiệu",
   headquarters: "86 Đoàn Văn Cừ, Phường Hòa Khánh, Thành phố Đà Nẵng, Việt Nam",
   hotlines: ["0868 651 224", "0899 180 086"],
-  email: "latiodigital@gmail.com",
+  email: "latiogroup@gmail.com",
   corporateEmail: "contact@latio.com.vn",
   workingHours: "Thứ 2 – Thứ 7: 08:00 – 17:30",
   foundedYear: 2020,

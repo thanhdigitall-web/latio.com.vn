@@ -1,7 +1,13 @@
 "use client";
 
 import React, { useState } from "react";
-import { CheckCircle2, Send } from "lucide-react";
+import {
+  AlertCircle,
+  CheckCircle2,
+  Loader2,
+  Mail,
+  Send,
+} from "lucide-react";
 import { DIVISIONS } from "@/data/ecosystem";
 import { COMPANY_INFO } from "@/data/corporate";
 
@@ -23,6 +29,9 @@ export function ContactForm({
   const [email, setEmail] = useState("");
   const [budget, setBudget] = useState("Cần tư vấn đề xuất phù hợp");
   const [message, setMessage] = useState("");
+  const [website, setWebsite] = useState(""); // Hidden honeypot anti-spam
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
 
   const toggleDivision = (slug: string) => {
@@ -31,10 +40,54 @@ export function ContactForm({
     );
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    setSubmitting(true);
+    setErrorMsg(null);
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          fullName,
+          phone,
+          email,
+          company,
+          budget: compact ? undefined : budget,
+          message,
+          divisions: selectedDivisions,
+          sourceUrl:
+            typeof window !== "undefined" ? window.location.href : "latio.com.vn",
+          website,
+        }),
+      });
+
+      const data = (await res.json()) as { ok?: boolean; error?: string };
+
+      if (!res.ok || !data.ok) {
+        setErrorMsg(
+          data.error ||
+            "Chưa thể gửi yêu cầu lúc này. Vui lòng thử lại hoặc gửi trực tiếp qua email latiogroup@gmail.com."
+        );
+        return;
+      }
+
+      setSubmitted(true);
+    } catch {
+      setErrorMsg(
+        "Không thể kết nối máy chủ gửi mail. Vui lòng thử lại hoặc liên hệ trực tiếp qua hotline/email."
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
+
+  const mailtoFallbackHref = `mailto:${COMPANY_INFO.email}?subject=${encodeURIComponent(
+    `[Tư vấn LATIO] ${fullName || "Khách hàng"}`
+  )}&body=${encodeURIComponent(
+    `Họ tên: ${fullName}\nSĐT: ${phone}\nEmail: ${email}\nDoanh nghiệp: ${company}\nNội dung: ${message}`
+  )}`;
 
   if (submitted) {
     return (
@@ -43,11 +96,15 @@ export function ContactForm({
           <CheckCircle2 className="h-6 w-6" />
         </div>
         <h3 className="mt-4 font-display text-xl font-extrabold text-[#111317]">
-          Đã ghi nhận yêu cầu hợp tác!
+          Đã gửi yêu cầu tư vấn thành công!
         </h3>
         <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[#555B66]">
           Cảm ơn <span className="font-semibold text-[#111317]">{fullName}</span>.
-          Bộ phận Kinh doanh Công ty LATIO sẽ liên hệ qua số{" "}
+          Thông tin của bạn đã được chuyển trực tiếp tới{" "}
+          <span className="font-semibold text-[#111317]">
+            {COMPANY_INFO.email}
+          </span>
+          . Đội ngũ LATIO sẽ liên hệ qua số{" "}
           <span className="font-semibold text-[#111317]">{phone}</span> trong
           vòng 2 giờ làm việc.
         </p>
@@ -67,6 +124,7 @@ export function ContactForm({
               setPhone("");
               setEmail("");
               setMessage("");
+              setErrorMsg(null);
             }}
             className="rounded-lg border border-[#D4D7DF] bg-white px-5 py-2.5 text-xs font-bold text-[#111317] hover:bg-[#F6F6F3]"
           >
@@ -79,6 +137,18 @@ export function ContactForm({
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
+      {/* Hidden Honeypot Anti-Spam Input */}
+      <input
+        type="text"
+        name="website"
+        value={website}
+        onChange={(e) => setWebsite(e.target.value)}
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="hidden"
+      />
+
       <div>
         <label className="block text-xs font-bold uppercase tracking-wider text-[#555B66]">
           Mảng dịch vụ bạn quan tâm (chọn một hoặc nhiều)
@@ -205,12 +275,40 @@ export function ContactForm({
         />
       </div>
 
+      {errorMsg && (
+        <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs text-amber-950">
+          <div className="flex items-start gap-2.5">
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
+            <div className="space-y-2">
+              <p className="font-semibold leading-relaxed">{errorMsg}</p>
+              <a
+                href={mailtoFallbackHref}
+                className="inline-flex items-center gap-1.5 font-bold text-[#0057FF] hover:underline"
+              >
+                <Mail className="h-3.5 w-3.5" />
+                Mở email gửi trực tiếp tới {COMPANY_INFO.email}
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
+
       <button
         type="submit"
-        className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#111317] px-6 py-3.5 text-sm font-bold text-white transition-colors hover:bg-[#0057FF]"
+        disabled={submitting}
+        className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#111317] px-6 py-3.5 text-sm font-bold text-white transition-colors hover:bg-[#0057FF] disabled:cursor-not-allowed disabled:opacity-65"
       >
-        <Send className="h-4 w-4" />
-        Gửi yêu cầu tư vấn
+        {submitting ? (
+          <>
+            <Loader2 className="h-4 w-4 animate-spin" />
+            Đang gửi yêu cầu...
+          </>
+        ) : (
+          <>
+            <Send className="h-4 w-4" />
+            Gửi yêu cầu tư vấn
+          </>
+        )}
       </button>
     </form>
   );
