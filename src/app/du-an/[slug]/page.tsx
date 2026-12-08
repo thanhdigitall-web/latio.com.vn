@@ -81,13 +81,13 @@ export default async function ProjectDetailPage({ params }: ProjectDetailProps) 
                 </div>
               </div>
 
-              <h1 className="mt-5 font-display text-3xl font-extrabold leading-tight tracking-[-0.025em] text-[#111317] sm:text-4xl lg:text-[44px]">
+              <h1 className="mt-5 font-display text-3xl font-extrabold leading-tight tracking-[-0.025em] text-[#111317] sm:text-4xl lg:text-[2.9rem]">
                 {project.title}
               </h1>
             </div>
 
             <div className="lg:col-span-4 lg:text-right">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-[#6B7280]">
+              <p className="text-[0.8125rem] font-bold uppercase tracking-wider text-[#6B7280]">
                 Bộ phận phối hợp
               </p>
               <div className="mt-2 flex flex-wrap gap-1.5 lg:justify-end">
@@ -247,7 +247,7 @@ export default async function ProjectDetailPage({ params }: ProjectDetailProps) 
                     />
                   </div>
                   <div className="p-5">
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#0057FF]">
+                    <p className="text-[0.8125rem] font-bold uppercase tracking-wider text-[#0057FF]">
                       {item.client}
                     </p>
                     <h3 className="mt-1.5 line-clamp-2 font-display text-base font-bold text-[#111317] group-hover:text-[#0057FF]">

@@ -100,7 +100,7 @@ export function ProjectsGrid() {
                 <button
                   type="button"
                   onClick={() => setPreviewProject(featuredProject)}
-                  className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-lg bg-[#111317]/85 px-3 py-1.5 text-[11px] font-semibold text-white opacity-95 backdrop-blur-sm transition-colors hover:bg-[#0057FF]"
+                  className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-lg bg-[#111317]/85 px-3 py-1.5 text-[0.8125rem] font-semibold text-white opacity-95 backdrop-blur-sm transition-colors hover:bg-[#0057FF]"
                 >
                   <Maximize2 className="h-3.5 w-3.5" />
                   Phóng to
@@ -112,7 +112,7 @@ export function ProjectsGrid() {
             <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-5">
               <div>
                 <div className="flex items-center justify-between gap-3">
-                  <span className="rounded bg-[#EEF4FF] px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-[#0057FF]">
+                  <span className="rounded bg-[#EEF4FF] px-2.5 py-1 text-[0.8125rem] font-bold uppercase tracking-wider text-[#0057FF]">
                     Dự án nổi bật
                   </span>
                   <span className="inline-flex items-center gap-1 text-xs font-medium text-[#6B7280]">
@@ -153,7 +153,7 @@ export function ProjectsGrid() {
                   {featuredProject.divisionNames.map((name) => (
                     <span
                       key={name}
-                      className="rounded-md border border-[#E2E4E9] bg-[#F6F6F3] px-2.5 py-1 text-[11px] font-semibold text-[#111317]"
+                      className="rounded-md border border-[#E2E4E9] bg-[#F6F6F3] px-2.5 py-1 text-[0.8125rem] font-semibold text-[#111317]"
                     >
                       {name}
                     </span>
@@ -207,7 +207,7 @@ export function ProjectsGrid() {
                   <button
                     type="button"
                     onClick={() => setPreviewProject(project)}
-                    className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-md bg-[#111317]/85 px-2.5 py-1.5 text-[11px] font-semibold text-white opacity-0 backdrop-blur-sm transition-all group-hover:opacity-100 hover:bg-[#0057FF]"
+                    className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-md bg-[#111317]/85 px-2.5 py-1.5 text-[0.8125rem] font-semibold text-white opacity-0 backdrop-blur-sm transition-all group-hover:opacity-100 hover:bg-[#0057FF]"
                     aria-label={`Phóng to dự án ${project.client}`}
                   >
                     <Maximize2 className="h-3 w-3" />
@@ -250,7 +250,7 @@ export function ProjectsGrid() {
                   {project.divisionNames.map((name) => (
                     <span
                       key={name}
-                      className="rounded-md bg-[#F6F6F3] px-2.5 py-1 text-[11px] font-semibold text-[#111317]"
+                      className="rounded-md bg-[#F6F6F3] px-2.5 py-1 text-[0.8125rem] font-semibold text-[#111317]"
                     >
                       {name}
                     </span>

@@ -27,7 +27,7 @@ export function LatioLogo({
           LATIO
         </span>
         <span
-          className={`mt-0.5 text-[10px] font-semibold uppercase tracking-[0.18em] ${
+          className={`mt-0.5 text-xs font-semibold uppercase tracking-[0.18em] ${
             isLightText ? "text-neutral-400" : "text-[#6B7280]"
           }`}
         >

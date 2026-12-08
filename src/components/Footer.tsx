@@ -97,7 +97,7 @@ export function Footer() {
                       <ArrowUpRight className="h-3 w-3" />
                     </a>
                   ) : (
-                    <span className="text-[11px] text-neutral-500">
+                    <span className="text-[0.8125rem] text-neutral-500">
                       {division.domainLabel}
                     </span>
                   )}

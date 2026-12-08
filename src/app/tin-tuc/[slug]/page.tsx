@@ -124,7 +124,7 @@ export default async function NewsDetailPage({ params }: NewsDetailProps) {
                   href={`/tin-tuc/${item.slug}`}
                   className="rounded-xl border border-[#E2E4E9] bg-white p-5 transition-all hover:border-[#0057FF]"
                 >
-                  <span className="text-[11px] font-bold text-[#0057FF]">
+                  <span className="text-[0.8125rem] font-bold text-[#0057FF]">
                     {item.category}
                   </span>
                   <h4 className="mt-2 font-display text-base font-bold text-[#111317] hover:text-[#0057FF]">

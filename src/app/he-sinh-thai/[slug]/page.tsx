@@ -155,7 +155,7 @@ export default async function DivisionDetailPage({ params }: DivisionPageProps) 
                   {service.description}
                 </p>
                 <div className="mt-6 border-t border-[#E2E4E9] pt-5">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#6B7280]">
+                  <p className="text-[0.8125rem] font-bold uppercase tracking-wider text-[#6B7280]">
                     Hạng mục bàn giao
                   </p>
                   <ul className="mt-3 space-y-2">
@@ -255,7 +255,7 @@ export default async function DivisionDetailPage({ params }: DivisionPageProps) 
                     />
                   </div>
                   <div className="p-5">
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#0057FF]">
+                    <p className="text-[0.8125rem] font-bold uppercase tracking-wider text-[#0057FF]">
                       {project.client}
                     </p>
                     <h3 className="mt-1.5 font-display text-base font-bold text-[#111317] group-hover:text-[#0057FF]">
@@ -315,7 +315,7 @@ export default async function DivisionDetailPage({ params }: DivisionPageProps) 
                 <p className="mt-1 font-display text-sm font-bold text-[#111317] group-hover:text-[#0057FF]">
                   {d.name}
                 </p>
-                <p className="mt-0.5 text-[11px] text-[#6B7280]">
+                <p className="mt-0.5 text-[0.8125rem] text-[#6B7280]">
                   {d.domainLabel}
                 </p>
               </Link>

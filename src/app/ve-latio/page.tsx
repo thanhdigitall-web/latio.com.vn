@@ -95,7 +95,7 @@ export default function AboutPage() {
                   <span className="inline-block rounded bg-[#111317] px-2.5 py-1 font-mono text-xs font-bold text-white">
                     {item.year}
                   </span>
-                  <span className="font-mono text-[11px] font-bold text-[#9CA3AF]">
+                  <span className="font-mono text-[0.8125rem] font-bold text-[#9CA3AF]">
                     0{idx + 1}
                   </span>
                 </div>
