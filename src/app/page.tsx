@@ -132,11 +132,11 @@ export default function HomePage() {
       </section>
 
       {/* 5. MINIMALIST PRESTIGE CLOSING CTA */}
-      <section className="relative overflow-hidden bg-[#020612] py-24 text-white sm:py-28">
+      <section className="relative overflow-hidden bg-[#020510] py-24 text-white sm:py-28">
         <LatioHeroBackground subtle />
         <div className="relative z-10 mx-auto max-w-4xl px-4 text-center sm:px-6">
           <Reveal>
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.26em] text-[#7DD3FC]">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.26em] text-[#F2D591]">
               Công ty LATIO · Đà Nẵng
             </p>
             <h2 className="mt-4 font-display text-3xl font-extrabold tracking-[-0.03em] text-white sm:text-5xl">
@@ -149,16 +149,16 @@ export default function HomePage() {
             <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
               <Link
                 href="/lien-he"
-                className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-bold text-[#050C1F] transition-colors hover:bg-[#E0F2FE]"
+                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#FFF5DA] via-[#F2D591] to-[#E2BA63] px-7 py-3.5 text-sm font-bold text-[#091124] shadow-lg shadow-[#E8C67A]/20 transition-all hover:brightness-105"
               >
                 Liên hệ hợp tác
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <a
                 href={`tel:${COMPANY_INFO.hotlines[0].replace(/\s/g, "")}`}
-                className="inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:border-white/50 hover:bg-white/[0.06]"
+                className="inline-flex items-center gap-2 rounded-full border border-[#E8C67A]/35 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:border-[#F2D591] hover:bg-white/[0.06]"
               >
-                <Phone className="h-4 w-4 text-[#7DD3FC]" />
+                <Phone className="h-4 w-4 text-[#F2D591]" />
                 {COMPANY_INFO.hotlines[0]}
               </a>
             </div>

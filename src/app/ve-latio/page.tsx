@@ -84,17 +84,22 @@ export default function AboutPage() {
             </h2>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-5">
             {MILESTONES.map((item, idx) => (
               <Reveal
                 key={item.year}
                 delay={idx * 0.06}
-                className="rounded-2xl border border-[#E2E4E9] bg-white p-6"
+                className="relative flex flex-col rounded-2xl border border-[#E2E4E9] bg-white p-6 transition-all hover:-translate-y-0.5 hover:border-[#0057FF]/40 hover:shadow-md"
               >
-                <span className="inline-block rounded bg-[#111317] px-2.5 py-1 font-display text-xs font-bold text-white">
-                  {item.year}
-                </span>
-                <h3 className="mt-4 font-display text-lg font-extrabold text-[#111317]">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-block rounded bg-[#111317] px-2.5 py-1 font-mono text-xs font-bold text-white">
+                    {item.year}
+                  </span>
+                  <span className="font-mono text-[11px] font-bold text-[#9CA3AF]">
+                    0{idx + 1}
+                  </span>
+                </div>
+                <h3 className="mt-4 font-display text-base font-extrabold leading-snug text-[#111317]">
                   {item.title}
                 </h3>
                 <p className="mt-2.5 text-sm leading-relaxed text-[#555B66]">

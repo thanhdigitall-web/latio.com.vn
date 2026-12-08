@@ -9,7 +9,7 @@ export const COMPANY_INFO = {
   email: "latiodigital@gmail.com",
   corporateEmail: "contact@latio.com.vn",
   workingHours: "Thứ 2 – Thứ 7: 08:00 – 17:30",
-  foundedYear: 2021,
+  foundedYear: 2020,
   socials: {
     website: "https://latio.com.vn",
     agency: "https://latio.vn",
@@ -333,28 +333,34 @@ export interface Milestone {
 
 export const MILESTONES: Milestone[] = [
   {
-    year: "2021",
-    title: "Khởi nguồn LATIO tại Đà Nẵng",
+    year: "2020",
+    title: "Khởi nguồn Dịch vụ Tự phát",
     description:
-      "Thành lập Công ty TNHH Truyền thông và Công nghệ LATIO, tập trung cung cấp dịch vụ Digital Marketing và chăm sóc kênh số cho doanh nghiệp miền Trung.",
+      "Bắt đầu hành trình tại Đà Nẵng dưới hình thức nhóm dịch vụ tự phát, trực tiếp triển khai thiết kế, nội dung và hỗ trợ truyền thông số cho những khách hàng đầu tiên.",
   },
   {
     year: "2023",
-    title: "Ra mắt LATIO Academy & Mở rộng quy mô",
+    title: "Thành lập LATIO Agency (latio.vn)",
     description:
-      "Phát triển mũi nhọn dịch vụ tại latio.vn song song với học viện đào tạo thực chiến LATIO Academy (latioacademy.com) về Marketing, Thiết kế và ứng dụng công nghệ.",
+      "Chính thức thành lập LATIO Agency, chuẩn hóa quy trình cung cấp Phòng Marketing Thuê Ngoài, quản trị đa kênh, quảng cáo chuyển đổi và xây dựng thương hiệu số.",
   },
   {
-    year: "2024 – 2025",
-    title: "Hoàn thiện năng lực Event, Media & Tech",
+    year: "2025",
+    title: "Mở rộng LATIO Media & Studio",
     description:
-      "Mở rộng thêm các bộ phận chuyên trách về tổ chức sự kiện, sản xuất hình ảnh/video và phát triển hạ tầng website, tự động hóa quy trình cho khách hàng.",
+      "Ra mắt bộ phận LATIO Media nhằm chủ động năng lực sản xuất hình ảnh thương mại, TVC, phim doanh nghiệp và hệ thống video ngắn chất lượng cao.",
   },
   {
-    year: "2026+",
-    title: "Vận hành Hệ sinh thái Đa dịch vụ LATIO",
+    year: "10/2025",
+    title: "Ra mắt LATIO Event",
     description:
-      "Hợp nhất 6 mảng dịch vụ chuyên sâu dưới cổng thông tin latio.com.vn, hướng đến hệ sinh thái mở rộng sang Thương mại đa kênh và Đồng hành Doanh nghiệp.",
+      "Mở rộng sang mảng tổ chức sự kiện chuyên nghiệp — từ khai trương, lễ ra mắt thương hiệu, hội nghị khách hàng đến các chiến dịch activation trải nghiệm.",
+  },
+  {
+    year: "2026",
+    title: "Ra mắt LATIO Academy & Hệ sinh thái LATIO",
+    description:
+      "Chính thức vận hành học viện đào tạo thực chiến LATIO Academy (latioacademy.com) và hợp nhất toàn bộ các mảng dịch vụ dưới hệ sinh thái Công ty LATIO (latio.com.vn).",
   },
 ];
 
