@@ -107,10 +107,11 @@ export function ChronoGyroscope({
   const rotateX = useTransform(sy, [-0.5, 0.5], [14, -14]);
 
   const onMove = (e: React.PointerEvent) => {
-    if (reduce || !ref.current) return;
+    if (!ref.current) return;
+    const k = reduce ? 0.5 : 1; // giảm chuyển động: nghiêng nhẹ hơn
     const r = ref.current.getBoundingClientRect();
-    mx.set((e.clientX - r.left) / r.width - 0.5);
-    my.set((e.clientY - r.top) / r.height - 0.5);
+    mx.set(((e.clientX - r.left) / r.width - 0.5) * k);
+    my.set(((e.clientY - r.top) / r.height - 0.5) * k);
   };
   const onLeave = () => {
     mx.set(0);
@@ -199,10 +200,10 @@ export function Tilt3D({
     <div className={`[perspective:1100px] ${className}`}>
       <motion.div
         onPointerMove={(e) => {
-          if (reduce) return;
+          const k = reduce ? 0.5 : 1;
           const r = e.currentTarget.getBoundingClientRect();
-          mx.set((e.clientX - r.left) / r.width - 0.5);
-          my.set((e.clientY - r.top) / r.height - 0.5);
+          mx.set(((e.clientX - r.left) / r.width - 0.5) * k);
+          my.set(((e.clientY - r.top) / r.height - 0.5) * k);
         }}
         onPointerLeave={() => {
           mx.set(0);
