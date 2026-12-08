@@ -240,10 +240,11 @@ h1, h2, h3, h4, .font-display {
   box-shadow: 0 0 14px 3px rgba(255, 228, 160, 0.85);
 }
 
-.gyro-ring-a { animation: gyroA 18s linear infinite; }
+.gyro-ring-a { transform: rotateX(72deg); animation: gyroA 18s linear infinite; }
 .gyro-ring-b {
   inset: 7%;
   border-color: rgba(125, 211, 252, 0.45);
+  transform: rotateY(68deg);
   animation: gyroB 24s linear infinite;
 }
 .gyro-ring-b::after { background: #e0f2fe; box-shadow: 0 0 14px 3px rgba(125, 211, 252, 0.85); }
@@ -251,6 +252,7 @@ h1, h2, h3, h4, .font-display {
   inset: 14%;
   border-style: dashed;
   border-color: rgba(255, 255, 255, 0.28);
+  transform: rotateX(-48deg) rotateY(38deg);
   animation: gyroC 30s linear infinite;
 }
 
@@ -267,13 +269,14 @@ h1, h2, h3, h4, .font-display {
   to { transform: rotateX(-48deg) rotateY(38deg) rotateZ(360deg); }
 }
 
+/* Chế độ giảm chuyển động: giữ nguyên dáng 3D, chỉ chuyển động rất chậm & êm */
 @media (prefers-reduced-motion: reduce) {
-  .chrono-floor-plane,
-  .chrono-bezel,
-  .chrono-infinity,
-  .gyro-ring {
-    animation: none !important;
-  }
+  .chrono-floor-plane { animation-duration: 14s; }
+  .chrono-bezel { animation-duration: 360s; }
+  .chrono-infinity { animation-duration: 24s; }
+  .gyro-ring-a { animation-duration: 70s; }
+  .gyro-ring-b { animation-duration: 90s; }
+  .gyro-ring-c { animation-duration: 110s; }
 }
 
 @media (prefers-reduced-motion: reduce) {
