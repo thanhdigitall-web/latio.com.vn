@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { LatioHeroBackground } from "./LatioHeroBackground";
 import { ChronoFloor, ChronoGyroscope } from "./ChronoDepth";
+import { LatioInfinityRibbon } from "./LatioInfinityRibbon";
 
 const ORBIT_UNITS = [
   {
@@ -14,7 +15,7 @@ const ORBIT_UNITS = [
     domain: "latio.vn",
     href: "/he-sinh-thai/latio-agency",
     x: 50,
-    y: 6,
+    y: 4,
   },
   {
     code: "02",
@@ -22,7 +23,7 @@ const ORBIT_UNITS = [
     domain: "latioacademy.com",
     href: "/he-sinh-thai/latio-academy",
     x: 91,
-    y: 28,
+    y: 22,
   },
   {
     code: "03",
@@ -30,7 +31,7 @@ const ORBIT_UNITS = [
     domain: "Sự kiện",
     href: "/he-sinh-thai/latio-event",
     x: 91,
-    y: 72,
+    y: 78,
   },
   {
     code: "04",
@@ -38,7 +39,7 @@ const ORBIT_UNITS = [
     domain: "Công nghệ",
     href: "/he-sinh-thai/latio-tech-ai",
     x: 50,
-    y: 94,
+    y: 96,
   },
   {
     code: "05",
@@ -46,7 +47,7 @@ const ORBIT_UNITS = [
     domain: "Sản xuất",
     href: "/he-sinh-thai/latio-media",
     x: 9,
-    y: 72,
+    y: 78,
   },
   {
     code: "06",
@@ -54,7 +55,7 @@ const ORBIT_UNITS = [
     domain: "Thương hiệu",
     href: "/he-sinh-thai/latio-branding",
     x: 9,
-    y: 28,
+    y: 22,
   },
 ];
 
@@ -69,7 +70,7 @@ export function EditorialHero() {
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 lg:py-20">
         <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-8">
           {/* Left Column — Regal Minimalist Typography */}
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-6">
             <motion.p
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
@@ -88,7 +89,7 @@ export function EditorialHero() {
                 delay: 0.08,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className="mt-6 font-display text-[2.6rem] font-extrabold leading-[1.04] tracking-[-0.035em] text-white [text-shadow:0_18px_60px_rgba(29,109,255,0.35)] sm:text-6xl lg:text-[4rem] xl:text-[4.4rem]"
+              className="mt-6 font-display text-[2.6rem] font-extrabold leading-[1.04] tracking-[-0.035em] text-white [text-shadow:0_18px_60px_rgba(29,109,255,0.35)] sm:text-6xl lg:text-[3.75rem] xl:text-[4.15rem]"
             >
               Hệ sinh thái dịch vụ
               <br />
@@ -109,8 +110,8 @@ export function EditorialHero() {
             >
               Kết nối Marketing tại{" "}
               <span className="font-medium text-white">latio.vn</span>, Đào tạo,
-              Sự kiện, Công nghệ, Media và Thương hiệu trong một tầm nhìn thống
-              nhất.
+              Sự kiện, Công nghệ, Media và Thương hiệu trong một dòng chảy đồng
+              bộ.
             </motion.p>
 
             {/* Luxury Metallic CTAs */}
@@ -141,32 +142,18 @@ export function EditorialHero() {
             </motion.div>
           </div>
 
-          {/* Right Column — Monumental 3D LATIO Monolith + Champagne-Gold & Sapphire Orbit */}
+          {/* Right Column — Deconstructed LATIO 3D Double Silk Infinity Ribbon inside 3D ChronoGyroscope */}
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.85, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-            className="flex items-center justify-center lg:col-span-5"
+            className="flex items-center justify-center lg:col-span-6"
           >
             <ChronoGyroscope
               emblem={
-                <motion.div
-                animate={{ y: [0, -7, 0] }}
-                transition={{
-                  duration: 6,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
-                className="relative z-10 flex h-40 w-40 items-center justify-center rounded-full border border-[#F2D591]/40 bg-gradient-to-b from-white/[0.08] to-[#061436]/80 shadow-2xl shadow-[#1D6DFF]/40 backdrop-blur-xl sm:h-48 sm:w-48"
-              >
-                <img
-                  loading="eager"
-                  decoding="async"
-                  src="/images/latio-logo-mark.png"
-                  alt="Biểu tượng Công ty LATIO"
-                  className="h-26 w-26 object-contain drop-shadow-[0_12px_32px_rgba(65,188,255,0.55)] sm:h-32 sm:w-32"
-                />
-              </motion.div>
+                <div className="relative z-10 h-[220px] w-[320px] sm:h-[280px] sm:w-[410px]">
+                  <LatioInfinityRibbon />
+                </div>
               }
             >
               {/* 6 Luxury Frosted Satellite Nodes with Champagne-Gold Accents */}
@@ -182,7 +169,7 @@ export function EditorialHero() {
                     className={`group absolute z-20 -translate-x-1/2 -translate-y-1/2 rounded-full border px-4 py-2.5 backdrop-blur-xl transition-all duration-300 ${
                       isHover
                         ? "scale-105 border-[#F2D591] bg-gradient-to-r from-[#FFF5DA] to-[#F2D591] text-[#091124] shadow-xl shadow-[#E8C67A]/35"
-                        : "border-[#F2D591]/25 bg-[#06122E]/85 text-white shadow-lg shadow-black/30 hover:border-[#F2D591]/65"
+                        : "border-[#F2D591]/25 bg-[#06122E]/85 text-white shadow-lg shadow-black/35 hover:border-[#F2D591]/65"
                     }`}
                   >
                     <span className="flex items-center gap-2 whitespace-nowrap">
