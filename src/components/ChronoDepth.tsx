@@ -152,11 +152,9 @@ export function ChronoGyroscope({
           <InfinityTrail />
         </div>
 
-        {/* 3 vành con quay hồi chuyển */}
-        <div aria-hidden="true" className="pointer-events-none absolute h-[260px] w-[260px] [transform-style:preserve-3d] sm:h-[340px] sm:w-[340px]">
+        {/* 1 vành quỹ đạo mảnh tinh giản quanh logo */}
+        <div aria-hidden="true" className="pointer-events-none absolute h-[250px] w-[250px] opacity-65 [transform-style:preserve-3d] sm:h-[320px] sm:w-[320px]">
           <div className="gyro-ring gyro-ring-a" />
-          <div className="gyro-ring gyro-ring-b" />
-          <div className="gyro-ring gyro-ring-c" />
         </div>
 
         {/* Biểu tượng trung tâm nổi lên phía trước */}

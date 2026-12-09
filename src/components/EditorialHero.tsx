@@ -151,7 +151,7 @@ export function EditorialHero() {
           >
             <ChronoGyroscope
               emblem={
-                <div className="relative z-10 h-[220px] w-[320px] sm:h-[280px] sm:w-[410px]">
+                <div className="relative z-10 flex h-48 w-48 items-center justify-center sm:h-60 sm:w-60">
                   <LatioInfinityRibbon />
                 </div>
               }
