@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -28,10 +29,14 @@ export async function generateMetadata({
   const project = getCaseStudyBySlug(slug);
   if (!project) return { title: "Không tìm thấy dự án" };
 
-  return {
-    title: `${project.client} — ${project.title}`,
+  return pageMeta({
+    title: `Dự án ${project.client}`,
     description: project.summary,
-  };
+    path: `/du-an/${project.slug}`,
+    image: project.image,
+    imageAlt: project.title,
+    type: "article",
+  });
 }
 
 export default async function ProjectDetailPage({ params }: ProjectDetailProps) {
@@ -66,6 +71,9 @@ export default async function ProjectDetailPage({ params }: ProjectDetailProps) 
               <div className="flex flex-wrap items-center gap-3">
                 {project.clientLogo && (
                   <img
+                  loading="eager"
+                  fetchPriority="high"
+                  decoding="async"
                     src={project.clientLogo}
                     alt={project.client}
                     className="h-11 w-11 rounded-xl border border-[#E2E4E9] bg-white object-contain p-1"
@@ -241,6 +249,8 @@ export default async function ProjectDetailPage({ params }: ProjectDetailProps) 
                 >
                   <div className="border-b border-[#E2E4E9] bg-[#F6F6F3] p-2.5">
                     <img
+                  loading="lazy"
+                  decoding="async"
                       src={item.image}
                       alt={item.title}
                       className="aspect-[16/9] w-full rounded-lg object-cover transition-transform duration-500 group-hover:scale-[1.03]"

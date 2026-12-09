@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://latio.com.vn"),
   title: {
     default: "LATIO | Hệ sinh thái Đa dịch vụ Truyền thông, Công nghệ & AI",
-    template: "%s | Công ty LATIO (latio.com.vn)",
+    template: "%s | LATIO",
   },
   description:
     "Công ty TNHH Truyền thông và Công nghệ LATIO (latio.com.vn) — Hệ sinh thái đa dịch vụ gồm LATIO Agency (latio.vn), LATIO Academy, LATIO Event, LATIO Tech & AI, LATIO Media và LATIO Branding đồng hành tăng trưởng cùng doanh nghiệp.",
@@ -43,19 +43,22 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "vi_VN",
-    url: "https://latio.com.vn",
     siteName: "Công ty LATIO",
     title: "LATIO | Hệ sinh thái Đa dịch vụ Truyền thông, Công nghệ & AI",
     description:
       "Hệ sinh thái 6 đơn vị dịch vụ của Công ty LATIO: LATIO Agency (latio.vn), LATIO Academy, LATIO Event, LATIO Tech & AI, LATIO Media & Studio, LATIO Branding & Design.",
     images: [
       {
-        url: "/images/hero-hq.jpg",
+        url: "/images/og-latio.jpg",
         width: 1200,
-        height: 675,
+        height: 630,
         alt: "Công ty LATIO — Hệ sinh thái Đa dịch vụ",
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: ["/images/og-latio.jpg"],
   },
 };
 

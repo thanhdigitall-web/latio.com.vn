@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { ProjectsGrid } from "@/components/ProjectsGrid";
 import { PageHeroShell } from "@/components/MotionPrimitives";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Dự án Thực hiện",
   description:
     "Tuyển tập các dự án thực tế do Công ty TNHH Truyền thông và Công nghệ LATIO triển khai trong lĩnh vực F&B, Du lịch, Giáo dục, Làm đẹp và Bán lẻ.",
-};
+  path: "/du-an",
+});
 
 export default function ProjectsPage() {
   return (

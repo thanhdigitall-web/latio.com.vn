@@ -14,6 +14,8 @@ export function LatioLogo({
   return (
     <div className={`group inline-flex items-center gap-3 select-none ${className}`}>
       <img
+                  loading="eager"
+                  decoding="async"
         src="/images/latio-logo-mark.png"
         alt="Logo Công ty LATIO"
         className="h-9 w-9 shrink-0 object-contain transition-transform duration-300 group-hover:scale-105"

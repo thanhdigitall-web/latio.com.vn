@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { CareersBoard } from "@/components/CareersBoard";
 import { COMPANY_INFO } from "@/data/corporate";
 import { PageHeroShell } from "@/components/MotionPrimitives";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Tuyển dụng & Cơ hội Nghề nghiệp",
   description:
     "Gia nhập hệ sinh thái đa dịch vụ Công ty LATIO tại Đà Nẵng: Marketing, Công nghệ, Sự kiện, Đào tạo, Media và Thiết kế Thương hiệu.",
-};
+  path: "/tuyen-dung",
+});
 
 export default function CareersPage() {
   return (

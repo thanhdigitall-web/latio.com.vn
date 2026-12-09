@@ -303,7 +303,7 @@ export async function POST(request: Request) {
         ok: false,
         code: "MAIL_NOT_CONFIGURED",
         error:
-          "Hệ thống gửi mail chưa được cấu hình mật khẩu ứng dụng (SMTP_PASS). Vui lòng cấu hình biến môi trường hoặc liên hệ trực tiếp qua email latiogroup@gmail.com.",
+          "Hệ thống nhận yêu cầu trực tuyến đang bảo trì. Anh/chị vui lòng gọi hoặc nhắn Zalo hotline 0868 651 224, hoặc bấm gửi qua email bên dưới - LATIO sẽ phản hồi ngay.",
       },
       { status: 503 }
     );

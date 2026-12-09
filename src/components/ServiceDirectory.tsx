@@ -94,6 +94,8 @@ export function ServiceDirectory() {
             >
               <div className="aspect-[16/10] w-full overflow-hidden bg-[#F6F6F3]">
                 <img
+                  loading="lazy"
+                  decoding="async"
                   src={current.image}
                   alt={current.name}
                   className="h-full w-full object-cover"

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -30,10 +31,12 @@ export async function generateMetadata({
     return { title: "Không tìm thấy mảng dịch vụ" };
   }
 
-  return {
+  return pageMeta({
     title: `${division.name} (${division.domainLabel})`,
     description: division.summary,
-  };
+    path: `/he-sinh-thai/${division.slug}`,
+    image: division.image?.endsWith(".svg") ? undefined : division.image,
+  });
 }
 
 export default async function DivisionDetailPage({ params }: DivisionPageProps) {
@@ -109,6 +112,9 @@ export default async function DivisionDetailPage({ params }: DivisionPageProps) 
           <Reveal delay={0.08} className="lg:col-span-5">
             <div className="overflow-hidden rounded-2xl border border-[#E2E4E9] bg-white p-2.5 shadow-lg shadow-black/[0.04]">
               <img
+                  loading="eager"
+                  fetchPriority="high"
+                  decoding="async"
                 src={division.image}
                 alt={division.name}
                 className="aspect-[16/10] w-full rounded-xl object-cover"
@@ -249,6 +255,8 @@ export default async function DivisionDetailPage({ params }: DivisionPageProps) 
                 >
                   <div className="border-b border-[#E2E4E9] bg-[#F6F6F3] p-2.5">
                     <img
+                  loading="lazy"
+                  decoding="async"
                       src={project.image}
                       alt={project.title}
                       className="aspect-[16/9] w-full rounded-lg object-cover"

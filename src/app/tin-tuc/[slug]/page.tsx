@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Calendar, User } from "lucide-react";
@@ -20,10 +21,13 @@ export async function generateMetadata({
   const article = NEWS_ARTICLES.find((item) => item.slug === slug);
   if (!article) return { title: "Không tìm thấy bài viết" };
 
-  return {
+  return pageMeta({
     title: article.title,
     description: article.excerpt,
-  };
+    path: `/tin-tuc/${article.slug}`,
+    image: article.image,
+    type: "article",
+  });
 }
 
 export default async function NewsDetailPage({ params }: NewsDetailProps) {
@@ -76,6 +80,9 @@ export default async function NewsDetailPage({ params }: NewsDetailProps) {
         <div className="mx-auto max-w-4xl px-4 sm:px-6">
           <div className="overflow-hidden rounded-2xl border border-[#E2E4E9] bg-white p-2.5 shadow-sm">
             <img
+                  loading="eager"
+                  fetchPriority="high"
+                  decoding="async"
               src={article.image}
               alt={article.title}
               className="aspect-[16/9] w-full rounded-xl object-cover"

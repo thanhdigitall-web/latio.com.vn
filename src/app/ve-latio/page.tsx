@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowRight, Compass, Eye, MapPin } from "lucide-react";
 import { COMPANY_INFO, CORE_VALUES, MILESTONES } from "@/data/corporate";
 import { PageHeroShell, Reveal } from "@/components/MotionPrimitives";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Về Công ty LATIO",
   description:
     "Tìm hiểu tầm nhìn, sứ mệnh, giá trị cốt lõi và hành trình phát triển của Công ty TNHH Truyền thông và Công nghệ LATIO (latio.com.vn).",
-};
+  path: "/ve-latio",
+});
 
 export default function AboutPage() {
   return (
@@ -25,6 +27,9 @@ export default function AboutPage() {
         rightSlot={
           <div className="overflow-hidden rounded-2xl border border-[#E2E4E9] bg-white p-2.5 shadow-lg shadow-black/[0.04]">
             <img
+                  loading="eager"
+                  fetchPriority="high"
+                  decoding="async"
               src="/images/hero-hq.jpg"
               alt="Không gian Công ty LATIO"
               className="aspect-[16/11] w-full rounded-xl object-cover"

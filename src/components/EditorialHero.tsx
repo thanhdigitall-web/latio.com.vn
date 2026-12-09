@@ -160,6 +160,8 @@ export function EditorialHero() {
                 className="relative z-10 flex h-40 w-40 items-center justify-center rounded-full border border-[#F2D591]/40 bg-gradient-to-b from-white/[0.08] to-[#061436]/80 shadow-2xl shadow-[#1D6DFF]/40 backdrop-blur-xl sm:h-48 sm:w-48"
               >
                 <img
+                  loading="eager"
+                  decoding="async"
                   src="/images/latio-logo-mark.png"
                   alt="Biểu tượng Công ty LATIO"
                   className="h-26 w-26 object-contain drop-shadow-[0_12px_32px_rgba(65,188,255,0.55)] sm:h-32 sm:w-32"

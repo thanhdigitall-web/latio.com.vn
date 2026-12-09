@@ -23,6 +23,8 @@ export function ProjectLightbox({ src, alt, caption }: ProjectLightboxProps) {
           aria-label="Phóng to hình ảnh dự án"
         >
           <img
+                  loading="eager"
+                  decoding="async"
             src={src}
             alt={alt}
             className="aspect-[16/9] w-full object-cover transition-transform duration-500 group-hover:scale-[1.015]"
@@ -60,6 +62,8 @@ export function ProjectLightbox({ src, alt, caption }: ProjectLightboxProps) {
                 <X className="h-5 w-5" />
               </button>
               <img
+                  loading="lazy"
+                  decoding="async"
                 src={src}
                 alt={alt}
                 className="max-h-[80vh] w-auto rounded-xl object-contain"

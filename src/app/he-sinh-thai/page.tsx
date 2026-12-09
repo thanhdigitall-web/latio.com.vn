@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { DIVISIONS } from "@/data/ecosystem";
 import { FUTURE_INITIATIVES } from "@/data/corporate";
 import { PageHeroShell, Reveal } from "@/components/MotionPrimitives";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Hệ sinh thái Đa dịch vụ",
   description:
     "Khám phá 6 mảng dịch vụ chuyên biệt của Công ty LATIO: LATIO Agency (latio.vn), LATIO Academy, LATIO Event, LATIO Tech & AI, LATIO Media & Studio và LATIO Branding & Design.",
-};
+  path: "/he-sinh-thai",
+});
 
 export default function EcosystemPage() {
   return (
@@ -40,6 +42,8 @@ export default function EcosystemPage() {
                       }`}
                     >
                       <img
+                  loading="lazy"
+                  decoding="async"
                         src={division.image}
                         alt={division.name}
                         className="h-full w-full object-cover"

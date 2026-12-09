@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowRight, Calendar } from "lucide-react";
 import { NEWS_ARTICLES } from "@/data/corporate";
 import { PageHeroShell, Reveal } from "@/components/MotionPrimitives";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Tin tức & Góc nhìn Chuyên môn",
   description:
     "Thông tin mới nhất từ Công ty LATIO cùng các bài viết chuyên môn về Digital Marketing, SEO/GEO, Sự kiện và Xây dựng Thương hiệu.",
-};
+  path: "/tin-tuc",
+});
 
 export default function NewsPage() {
   return (
@@ -35,6 +37,8 @@ export default function NewsPage() {
                 >
                   <div className="border-b border-[#E2E4E9] bg-[#F6F6F3] p-2.5">
                     <img
+                  loading="lazy"
+                  decoding="async"
                       src={article.image}
                       alt={article.title}
                       className="aspect-[16/10] w-full rounded-xl object-cover transition-transform duration-500 group-hover:scale-105"

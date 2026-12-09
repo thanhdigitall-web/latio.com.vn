@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { MapPin, Phone, Mail, Clock, ArrowUpRight } from "lucide-react";
 import { COMPANY_INFO } from "@/data/corporate";
 import { ContactForm } from "@/components/ContactForm";
 import { PageHeroShell } from "@/components/MotionPrimitives";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Liên hệ & Hợp tác Doanh nghiệp",
   description:
     "Kết nối với Công ty TNHH Truyền thông và Công nghệ LATIO (latio.com.vn) tại Đà Nẵng để nhận tư vấn dịch vụ LATIO Agency (latio.vn), LATIO Academy, LATIO Event, Tech, Media và Branding.",
-};
+  path: "/lien-he",
+});
 
 export default function ContactPage() {
   return (

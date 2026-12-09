@@ -1,4 +1,6 @@
 import React from "react";
+import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Phone } from "lucide-react";
 import {
@@ -11,6 +13,14 @@ import { ServiceDirectory } from "@/components/ServiceDirectory";
 import { Reveal } from "@/components/MotionPrimitives";
 import { LatioHeroBackground } from "@/components/LatioHeroBackground";
 import { ChronoFloor, Tilt3D } from "@/components/ChronoDepth";
+
+export const metadata: Metadata = pageMeta({
+  title: "LATIO | Hệ sinh thái Đa dịch vụ Truyền thông, Công nghệ & AI",
+  description:
+    "Công ty TNHH Truyền thông và Công nghệ LATIO tại Đà Nẵng - hệ sinh thái 6 mảng: LATIO Agency (latio.vn), Academy, Event, Tech & AI, Media và Branding đồng hành tăng trưởng cùng doanh nghiệp.",
+  path: "/",
+  absoluteTitle: true,
+});
 
 export default function HomePage() {
   const featuredWorks = CASE_STUDIES.slice(0, 4);
@@ -37,6 +47,8 @@ export default function HomePage() {
                 className="flex shrink-0 items-center gap-3 opacity-75 transition-opacity hover:opacity-100"
               >
                 <img
+                  loading="lazy"
+                  decoding="async"
                   src={client.logo}
                   alt={client.name}
                   className="h-9 w-9 rounded-lg object-contain"
@@ -107,6 +119,8 @@ export default function HomePage() {
                   <div className="overflow-hidden rounded-2xl border border-[#ECEEF2] bg-[#F8F8F6] p-3 transition-all duration-300 group-hover:border-[#0057FF]/40 group-hover:shadow-xl group-hover:shadow-black/[0.04]">
                     <div className="overflow-hidden rounded-xl bg-white">
                       <img
+                  loading="lazy"
+                  decoding="async"
                         src={project.image}
                         alt={project.title}
                         className="aspect-[16/9] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"

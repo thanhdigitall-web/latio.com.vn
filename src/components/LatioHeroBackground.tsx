@@ -22,6 +22,23 @@ interface GalaxyStar {
   inBand: boolean;
 }
 
+interface GalaxyDust {
+  nx: number; // vị trí dọc dải ngân hà (0..1)
+  offset: number; // khoảng lệch khỏi trục dải
+  z: number; // độ sâu 0.25..1 (gần = nhanh, to, sáng)
+  phase: number;
+  isGold: boolean;
+}
+
+interface NebulaCloud {
+  nx: number;
+  offset: number;
+  radius: number;
+  speed: number;
+  phase: number;
+  sprite: HTMLCanvasElement;
+}
+
 interface ShootingStreak {
   x: number;
   y: number;
@@ -58,19 +75,26 @@ export function LatioHeroBackground({
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
+    // Giảm chuyển động: vẫn sống động nhưng chậm & êm hơn, không dừng hẳn
+    const motionScale = prefersReduced ? 0.45 : 1;
     let animId = 0;
+    let running = false;
+    let inView = true;
     let width = 0;
     let height = 0;
     let time = 0;
     const mouse = { x: -1000, y: -1000, tx: -1000, ty: -1000, active: false };
     let stars: GalaxyStar[] = [];
+    let dust: GalaxyDust[] = [];
+    let clouds: NebulaCloud[] = [];
     let streaks: ShootingStreak[] = [];
     let nextStreakAt = 1.4;
 
     const bandYAt = (nx: number) => {
       // Sweeping diagonal Milky Way spine from lower-left (0.78) to upper-right (0.24)
       return (
-        height * (0.78 - nx * 0.54) + Math.sin(nx * Math.PI * 1.4) * (height * 0.08)
+        height * (0.78 - nx * 0.54) +
+        Math.sin(nx * Math.PI * 1.4 + time * 0.06) * (height * 0.08)
       );
     };
 
@@ -85,9 +109,58 @@ export function LatioHeroBackground({
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const bandCount = subtle ? 95 : 210;
-      const fieldCount = subtle ? 40 : 85;
+      const density = width < 768 ? 0.55 : width < 1280 ? 0.8 : 1;
+      const bandCount = Math.round((subtle ? 95 : 210) * density);
+      const fieldCount = Math.round((subtle ? 40 : 85) * density);
+      const dustCount = Math.round((subtle ? 260 : 620) * density);
       stars = [];
+
+      // Bụi ngân hà nhiều tầng sâu, chảy dọc theo dải
+      dust = [];
+      for (let i = 0; i < dustCount; i++) {
+        const g =
+          (Math.random() + Math.random() + Math.random() + Math.random() - 2) / 2;
+        dust.push({
+          nx: Math.random(),
+          offset: g * height * 0.26,
+          z: 0.25 + Math.random() * 0.75,
+          phase: Math.random() * Math.PI * 2,
+          isGold: Math.random() < 0.5,
+        });
+      }
+
+      // Đám tinh vân mềm trôi chậm theo dải (vẽ sẵn thành sprite cho nhẹ máy)
+      const palette = [
+        ["rgba(65,140,255,0.34)", "rgba(29,109,255,0)"],
+        ["rgba(243,213,141,0.26)", "rgba(232,198,122,0)"],
+        ["rgba(125,211,252,0.28)", "rgba(56,189,248,0)"],
+        ["rgba(168,140,255,0.2)", "rgba(120,90,255,0)"],
+        ["rgba(255,236,190,0.22)", "rgba(255,236,190,0)"],
+      ];
+      clouds = [];
+      const cloudCount = subtle ? 4 : 7;
+      for (let i = 0; i < cloudCount; i++) {
+        const radius = (subtle ? 160 : 220) + Math.random() * 200;
+        const sprite = document.createElement("canvas");
+        sprite.width = sprite.height = Math.ceil(radius * 2);
+        const sc = sprite.getContext("2d");
+        if (sc) {
+          const [c0, c1] = palette[i % palette.length];
+          const g = sc.createRadialGradient(radius, radius, 0, radius, radius, radius);
+          g.addColorStop(0, c0);
+          g.addColorStop(1, c1);
+          sc.fillStyle = g;
+          sc.fillRect(0, 0, radius * 2, radius * 2);
+        }
+        clouds.push({
+          nx: i / cloudCount + Math.random() * 0.1,
+          offset: (Math.random() - 0.5) * height * 0.2,
+          radius,
+          speed: 0.006 + Math.random() * 0.008,
+          phase: Math.random() * Math.PI * 2,
+          sprite,
+        });
+      }
 
       // Dense shimmering Milky Way diagonal stardust stream
       for (let i = 0; i < bandCount; i++) {
@@ -287,8 +360,59 @@ export function LatioHeroBackground({
     const render = () => {
       ctx.clearRect(0, 0, width, height);
 
-      if (!prefersReduced) {
-        time += 0.016;
+      time += 0.016 * motionScale;
+
+      // 0. Tinh vân trôi & thở nhẹ theo dải ngân hà
+      ctx.save();
+      ctx.globalCompositeOperation = "lighter";
+      for (const c of clouds) {
+        c.nx += (c.speed * motionScale) / 60;
+        if (c.nx > 1.25) c.nx = -0.25;
+        const cx = c.nx * width;
+        const cy = bandYAt(c.nx) + c.offset + Math.sin(time * 0.4 + c.phase) * 18;
+        const breathe = 1 + Math.sin(time * 0.35 + c.phase) * 0.14;
+        const r = c.radius * breathe;
+        ctx.globalAlpha = 0.75 + Math.sin(time * 0.5 + c.phase) * 0.25;
+        ctx.drawImage(c.sprite, cx - r, cy - r, r * 2, r * 2);
+      }
+      ctx.globalAlpha = 1;
+
+      // 0b. Lõi thiên hà xoay chậm, sáng nhịp thở
+      const coreNx = 0.64 + Math.sin(time * 0.05) * 0.04;
+      const coreX = coreNx * width;
+      const coreY = bandYAt(coreNx);
+      const pulse = 1 + Math.sin(time * 0.6) * 0.08;
+      ctx.translate(coreX, coreY);
+      ctx.rotate(-0.42 + time * 0.03);
+      ctx.scale(1, 0.38);
+      const coreR = Math.min(width, 1400) * 0.22 * pulse;
+      const core = ctx.createRadialGradient(0, 0, 0, 0, 0, coreR);
+      core.addColorStop(0, "rgba(255, 244, 214, 0.30)");
+      core.addColorStop(0.18, "rgba(243, 213, 141, 0.16)");
+      core.addColorStop(0.5, "rgba(65, 140, 255, 0.10)");
+      core.addColorStop(1, "rgba(2, 5, 16, 0)");
+      ctx.fillStyle = core;
+      ctx.beginPath();
+      ctx.arc(0, 0, coreR, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // 0c. Bụi ngân hà nhiều tầng sâu chảy dọc dải (thị sai)
+      for (let i = 0; i < dust.length; i++) {
+        const d = dust[i];
+        d.nx += (0.00018 + d.z * 0.00055) * motionScale;
+        if (d.nx > 1.04) d.nx = -0.04;
+        const x = d.nx * width;
+        const y =
+          bandYAt(d.nx) +
+          d.offset * (1 + Math.sin(time * 0.2 + d.phase) * 0.04);
+        const tw = 0.55 + 0.45 * Math.sin(time * (1.2 + d.z * 2) + d.phase);
+        const a = (0.12 + d.z * 0.5) * tw;
+        ctx.fillStyle = d.isGold
+          ? `rgba(250, 226, 170, ${a.toFixed(3)})`
+          : `rgba(200, 230, 255, ${a.toFixed(3)})`;
+        const sz = 0.35 + d.z * 0.95;
+        ctx.fillRect(x, y, sz, sz);
       }
 
       // Smooth cursor interpolation
@@ -363,9 +487,9 @@ export function LatioHeroBackground({
       // 2. Shimmering Milky Way Stardust & Diamond Glints
       for (let i = 0; i < stars.length; i++) {
         const s = stars[i];
-        if (!prefersReduced) {
-          s.x += s.vx;
-          s.y += s.vy;
+        {
+          s.x += s.vx * motionScale;
+          s.y += s.vy * motionScale;
           if (s.x > width + 24) {
             s.x = -20;
             if (s.inBand) {
@@ -409,17 +533,18 @@ export function LatioHeroBackground({
       }
 
       // 3. Periodic Delicate Metallic Shooting Light Streaks (Vệt sáng ánh kim)
-      if (!prefersReduced && !subtle) {
+      {
         if (time >= nextStreakAt) {
           spawnStreak();
-          nextStreakAt = time + 1.8 + Math.random() * 2.4;
+          nextStreakAt =
+            time + (subtle ? 3.2 : 1.1) + Math.random() * (subtle ? 3.5 : 2.2);
         }
 
         for (let i = streaks.length - 1; i >= 0; i--) {
           const st = streaks[i];
-          st.x += st.vx;
-          st.y += st.vy;
-          st.life += 1;
+          st.x += st.vx * motionScale;
+          st.y += st.vy * motionScale;
+          st.life += motionScale;
 
           const progress = st.life / st.maxLife;
           const fade =
@@ -461,15 +586,40 @@ export function LatioHeroBackground({
         }
       }
 
-      if (!prefersReduced) {
+      if (running) {
         animId = requestAnimationFrame(render);
       }
     };
 
+    // Chỉ chạy khi hero đang trên màn hình & tab đang mở - tiết kiệm pin/CPU
+    const start = () => {
+      if (running || !inView || document.hidden) return;
+      running = true;
+      animId = requestAnimationFrame(render);
+    };
+    const stop = () => {
+      running = false;
+      cancelAnimationFrame(animId);
+    };
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        inView = entry.isIntersecting;
+        if (inView) start();
+        else stop();
+      },
+      { threshold: 0 }
+    );
+    io.observe(canvas);
+    const onVis = () => (document.hidden ? stop() : start());
+    document.addEventListener("visibilitychange", onVis);
+
     render();
+    start();
 
     return () => {
-      cancelAnimationFrame(animId);
+      stop();
+      io.disconnect();
+      document.removeEventListener("visibilitychange", onVis);
       window.removeEventListener("resize", resize);
       window.removeEventListener("mousemove", onMove);
     };

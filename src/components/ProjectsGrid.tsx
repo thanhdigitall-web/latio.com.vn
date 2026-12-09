@@ -92,6 +92,8 @@ export function ProjectsGrid() {
               <div className="group relative overflow-hidden rounded-xl border border-[#E2E4E9] bg-white">
                 <Link href={`/du-an/${featuredProject.slug}`} className="block">
                   <img
+                  loading="lazy"
+                  decoding="async"
                     src={featuredProject.image}
                     alt={featuredProject.title}
                     className="aspect-[16/9] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
@@ -124,6 +126,8 @@ export function ProjectsGrid() {
                 <div className="mt-5 flex items-center gap-3">
                   {featuredProject.clientLogo && (
                     <img
+                  loading="lazy"
+                  decoding="async"
                       src={featuredProject.clientLogo}
                       alt={featuredProject.client}
                       className="h-10 w-10 rounded-lg border border-[#E2E4E9] bg-white object-contain p-1"
@@ -199,6 +203,8 @@ export function ProjectsGrid() {
                 <div className="relative overflow-hidden rounded-xl border border-[#E2E4E9] bg-white">
                   <Link href={`/du-an/${project.slug}`} className="block">
                     <img
+                  loading="lazy"
+                  decoding="async"
                       src={project.image}
                       alt={project.title}
                       className="aspect-[16/9] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
@@ -222,6 +228,8 @@ export function ProjectsGrid() {
                   <div className="flex items-center gap-2.5">
                     {project.clientLogo && (
                       <img
+                  loading="lazy"
+                  decoding="async"
                         src={project.clientLogo}
                         alt={project.client}
                         className="h-7 w-7 rounded-md border border-[#E2E4E9] bg-white object-contain p-0.5"
@@ -302,6 +310,8 @@ export function ProjectsGrid() {
                 <X className="h-5 w-5" />
               </button>
               <img
+                  loading="lazy"
+                  decoding="async"
                 src={previewProject.image}
                 alt={previewProject.title}
                 className="max-h-[78vh] w-full rounded-xl object-contain"

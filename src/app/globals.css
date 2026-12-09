@@ -280,8 +280,11 @@ h1, h2, h3, h4, .font-display {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-silk-a,
-  .animate-silk-b,
+  .animate-silk-a { animation-duration: 48s; }
+  .animate-silk-b { animation-duration: 60s; }
+}
+
+@media (prefers-reduced-motion: reduce) {
   .animate-hex-orbit,
   .animate-draft-x,
   .animate-draft-y,
