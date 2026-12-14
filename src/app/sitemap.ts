@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { DIVISIONS } from "@/data/ecosystem";
 import { CASE_STUDIES, NEWS_ARTICLES } from "@/data/corporate";
+import { getAllPosts } from "@/lib/blog";
+import { BLOG_CATEGORIES } from "@/data/blog-categories";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://latio.com.vn";
@@ -12,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/ve-latio",
     "/du-an",
     "/tin-tuc",
+    "/blog",
     "/tuyen-dung",
     "/lien-he",
   ].map((route) => ({
@@ -42,5 +45,27 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [...staticRoutes, ...divisionRoutes, ...projectRoutes, ...newsRoutes];
+  const posts = getAllPosts();
+  const blogRoutes: MetadataRoute.Sitemap = posts.map((post) => ({
+    url: `${baseUrl}/blog/${post.slug}`,
+    lastModified: new Date(`${post.updated}T08:00:00+07:00`),
+    changeFrequency: "monthly",
+    priority: 0.75,
+  }));
+
+  const blogCategoryRoutes: MetadataRoute.Sitemap = BLOG_CATEGORIES.map((c) => ({
+    url: `${baseUrl}/blog/chuyen-muc/${c.slug}`,
+    lastModified: now,
+    changeFrequency: "weekly",
+    priority: 0.6,
+  }));
+
+  return [
+    ...staticRoutes,
+    ...divisionRoutes,
+    ...projectRoutes,
+    ...newsRoutes,
+    ...blogRoutes,
+    ...blogCategoryRoutes,
+  ];
 }

@@ -148,6 +148,14 @@ export function Footer() {
                   </li>
                   <li>
                     <Link
+                      href="/blog"
+                      className="text-neutral-400 transition-colors hover:text-white"
+                    >
+                      Blog LATIO
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
                       href="/tuyen-dung"
                       className="text-neutral-400 transition-colors hover:text-white"
                     >

@@ -1,0 +1,222 @@
+{
+  "topics": [
+    {
+      "category": "marketing-thuc-chien",
+      "title": "Phòng marketing thuê ngoài cho doanh nghiệp nhỏ: khi nào nên thuê và cách chọn",
+      "keyword": "phòng marketing thuê ngoài",
+      "status": "done",
+      "slug": "phong-marketing-thue-ngoai-cho-doanh-nghiep-nho",
+      "date": "2026-12-14"
+    },
+    {
+      "category": "marketing-thuc-chien",
+      "title": "Chạy quảng cáo Facebook cho cửa hàng địa phương: cấu trúc chiến dịch từ 0",
+      "keyword": "chạy quảng cáo facebook cho cửa hàng",
+      "status": "todo"
+    },
+    {
+      "category": "marketing-thuc-chien",
+      "title": "Fanpage có nhiều like nhưng không ra đơn: 7 nguyên nhân và cách sửa",
+      "keyword": "fanpage không ra đơn",
+      "status": "todo"
+    },
+    {
+      "category": "marketing-thuc-chien",
+      "title": "Đo lường chuyển đổi cho doanh nghiệp nhỏ: chỉ cần theo dõi 5 chỉ số này",
+      "keyword": "đo lường chuyển đổi marketing",
+      "status": "todo"
+    },
+    {
+      "category": "marketing-thuc-chien",
+      "title": "Kế hoạch marketing 90 ngày cho doanh nghiệp mới mở",
+      "keyword": "kế hoạch marketing 90 ngày",
+      "status": "todo"
+    },
+    {
+      "category": "marketing-thuc-chien",
+      "title": "Google Business Profile: cách tối ưu để khách quanh khu vực tìm thấy bạn",
+      "keyword": "tối ưu google business profile",
+      "status": "todo"
+    },
+    {
+      "category": "ai-tu-dong-hoa",
+      "title": "Ứng dụng AI vào marketing cho doanh nghiệp nhỏ: bắt đầu từ 5 việc lặp lại",
+      "keyword": "ứng dụng AI vào marketing",
+      "status": "todo"
+    },
+    {
+      "category": "ai-tu-dong-hoa",
+      "title": "SEO, GEO và AEO khác nhau thế nào và doanh nghiệp nên làm gì trước",
+      "keyword": "GEO là gì",
+      "status": "todo"
+    },
+    {
+      "category": "ai-tu-dong-hoa",
+      "title": "Chatbot AI trả lời tin nhắn fanpage: lợi ích, giới hạn và cách triển khai",
+      "keyword": "chatbot AI fanpage",
+      "status": "todo"
+    },
+    {
+      "category": "ai-tu-dong-hoa",
+      "title": "Tự động hóa quy trình chăm sóc khách hàng sau mua bằng công cụ không cần code",
+      "keyword": "tự động hóa chăm sóc khách hàng",
+      "status": "todo"
+    },
+    {
+      "category": "ai-tu-dong-hoa",
+      "title": "Dùng AI viết nội dung mà không mất giọng thương hiệu",
+      "keyword": "AI viết nội dung",
+      "status": "todo"
+    },
+    {
+      "category": "thuong-hieu-thiet-ke",
+      "title": "Bộ nhận diện thương hiệu cho doanh nghiệp nhỏ: tối thiểu cần những gì",
+      "keyword": "bộ nhận diện thương hiệu",
+      "status": "todo"
+    },
+    {
+      "category": "thuong-hieu-thiet-ke",
+      "title": "Định vị thương hiệu bằng một câu: phương pháp cho chủ doanh nghiệp",
+      "keyword": "định vị thương hiệu",
+      "status": "todo"
+    },
+    {
+      "category": "thuong-hieu-thiet-ke",
+      "title": "Đổi mới thương hiệu (rebrand) khi nào là đúng lúc",
+      "keyword": "rebrand thương hiệu",
+      "status": "todo"
+    },
+    {
+      "category": "thuong-hieu-thiet-ke",
+      "title": "Giữ hình ảnh thương hiệu đồng bộ trên fanpage, TikTok và website",
+      "keyword": "đồng bộ hình ảnh thương hiệu",
+      "status": "todo"
+    },
+    {
+      "category": "thuong-hieu-thiet-ke",
+      "title": "Thiết kế logo: 6 sai lầm khiến thương hiệu khó nhớ",
+      "keyword": "thiết kế logo",
+      "status": "todo"
+    },
+    {
+      "category": "video-media",
+      "title": "Video ngắn cho cửa hàng: 10 ý tưởng quay bằng điện thoại",
+      "keyword": "video ngắn bán hàng",
+      "status": "todo"
+    },
+    {
+      "category": "video-media",
+      "title": "Quy trình sản xuất video số lượng lớn cho doanh nghiệp",
+      "keyword": "sản xuất video số lượng lớn",
+      "status": "todo"
+    },
+    {
+      "category": "video-media",
+      "title": "Kịch bản video TikTok 30 giây: công thức 3 giây đầu giữ chân người xem",
+      "keyword": "kịch bản video tiktok",
+      "status": "todo"
+    },
+    {
+      "category": "video-media",
+      "title": "Chụp ảnh sản phẩm F&B: ánh sáng, bố cục và cách dùng cho quảng cáo",
+      "keyword": "chụp ảnh món ăn quảng cáo",
+      "status": "todo"
+    },
+    {
+      "category": "video-media",
+      "title": "Xây kho nội dung hình ảnh dùng được cả năm cho thương hiệu",
+      "keyword": "kho nội dung hình ảnh",
+      "status": "todo"
+    },
+    {
+      "category": "su-kien-trai-nghiem",
+      "title": "Lên kế hoạch sự kiện khai trương cửa hàng: lịch 30 ngày trước ngày mở",
+      "keyword": "kế hoạch sự kiện khai trương",
+      "status": "todo"
+    },
+    {
+      "category": "su-kien-trai-nghiem",
+      "title": "Biến sự kiện thành nội dung truyền thông dùng được nhiều tháng",
+      "keyword": "truyền thông sự kiện",
+      "status": "todo"
+    },
+    {
+      "category": "su-kien-trai-nghiem",
+      "title": "Tổ chức workshop thương hiệu: định dạng nhỏ, hiệu quả lớn",
+      "keyword": "tổ chức workshop",
+      "status": "todo"
+    },
+    {
+      "category": "su-kien-trai-nghiem",
+      "title": "Ngân sách tổ chức sự kiện doanh nghiệp: các hạng mục cần dự trù",
+      "keyword": "ngân sách tổ chức sự kiện",
+      "status": "todo"
+    },
+    {
+      "category": "su-kien-trai-nghiem",
+      "title": "Brand activation tại điểm bán: cách thu hút khách và đo hiệu quả",
+      "keyword": "brand activation",
+      "status": "todo"
+    },
+    {
+      "category": "kinh-doanh-mien-trung",
+      "title": "Marketing cho nhà hàng ở Đà Nẵng theo mùa du lịch",
+      "keyword": "marketing nhà hàng đà nẵng",
+      "status": "todo"
+    },
+    {
+      "category": "kinh-doanh-mien-trung",
+      "title": "Thu hút khách du lịch cho quán cà phê ở Hội An",
+      "keyword": "marketing quán cà phê hội an",
+      "status": "todo"
+    },
+    {
+      "category": "kinh-doanh-mien-trung",
+      "title": "Kinh doanh homestay ở Huế: kênh nào mang khách đặt phòng trực tiếp",
+      "keyword": "marketing homestay huế",
+      "status": "todo"
+    },
+    {
+      "category": "kinh-doanh-mien-trung",
+      "title": "Khách địa phương và khách du lịch ở Đà Nẵng: hai cách tiếp cận khác nhau",
+      "keyword": "khách hàng đà nẵng",
+      "status": "todo"
+    },
+    {
+      "category": "kinh-doanh-mien-trung",
+      "title": "Spa và thẩm mỹ ở Đà Nẵng: xây niềm tin trên mạng xã hội",
+      "keyword": "marketing spa đà nẵng",
+      "status": "todo"
+    },
+    {
+      "category": "dao-tao-nghe-nghiep",
+      "title": "Lộ trình học marketing cho người mới bắt đầu",
+      "keyword": "lộ trình học marketing",
+      "status": "todo"
+    },
+    {
+      "category": "dao-tao-nghe-nghiep",
+      "title": "Chủ doanh nghiệp nhỏ cần biết gì về marketing để không phụ thuộc agency",
+      "keyword": "chủ doanh nghiệp học marketing",
+      "status": "todo"
+    },
+    {
+      "category": "dao-tao-nghe-nghiep",
+      "title": "Xây đội marketing nội bộ 3 người: phân vai và KPI",
+      "keyword": "đội marketing nội bộ",
+      "status": "todo"
+    },
+    {
+      "category": "dao-tao-nghe-nghiep",
+      "title": "Kỹ năng người làm marketing cần có trong thời AI",
+      "keyword": "kỹ năng marketing thời AI",
+      "status": "todo"
+    },
+    {
+      "category": "dao-tao-nghe-nghiep",
+      "title": "Đào tạo nhân viên bán hàng dùng mạng xã hội để tìm khách",
+      "keyword": "đào tạo bán hàng mạng xã hội",
+      "status": "todo"
+    }
+  ]
+}

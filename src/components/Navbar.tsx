@@ -13,6 +13,7 @@ const NAV_LINKS = [
   { href: "/du-an", label: "Dự án" },
   { href: "/ve-latio", label: "Về Công ty" },
   { href: "/tin-tuc", label: "Tin tức" },
+  { href: "/blog", label: "Blog" },
   { href: "/tuyen-dung", label: "Tuyển dụng" },
 ];
 
