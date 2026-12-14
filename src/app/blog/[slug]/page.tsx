@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
   return {
     ...meta,
-    keywords: [post.keyword, ...post.tags].filter(Boolean),
+    keywords: [...new Set([post.keyword, ...post.tags].filter(Boolean))],
     authors: [{ name: post.author }],
     openGraph: {
       ...meta.openGraph,
@@ -65,7 +65,7 @@ export default async function BlogPostPage({ params }: Props) {
       inLanguage: "vi-VN",
       wordCount: post.wordCount,
       articleSection: post.category.name,
-      keywords: [post.keyword, ...post.tags].filter(Boolean).join(", "),
+      keywords: [...new Set([post.keyword, ...post.tags].filter(Boolean))].join(", "),
       abstract: post.tldr.join(" "),
       author: {
         "@type": "Person",
