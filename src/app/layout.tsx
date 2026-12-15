@@ -22,6 +22,7 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://latio.com.vn"),
+  other: { "facebook-domain-verification": "scncolwp4ofxgmgyfsm45tot4a7ru9" },
   title: {
     default: "LATIO | Hệ sinh thái Đa dịch vụ Truyền thông, Công nghệ & AI",
     template: "%s | LATIO",
