@@ -138,7 +138,9 @@
       "category": "su-kien-trai-nghiem",
       "title": "Lên kế hoạch sự kiện khai trương cửa hàng: lịch 30 ngày trước ngày mở",
       "keyword": "kế hoạch sự kiện khai trương",
-      "status": "todo"
+      "status": "done",
+      "slug": "ke-hoach-su-kien-khai-truong-cua-hang",
+      "date": "2026-12-18"
     },
     {
       "category": "su-kien-trai-nghiem",
