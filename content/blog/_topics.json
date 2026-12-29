@@ -62,7 +62,9 @@
       "category": "ai-tu-dong-hoa",
       "title": "Chatbot AI trả lời tin nhắn fanpage: lợi ích, giới hạn và cách triển khai",
       "keyword": "chatbot AI fanpage",
-      "status": "todo"
+      "status": "done",
+      "slug": "chatbot-ai-fanpage-trien-khai",
+      "date": "2026-12-29"
     },
     {
       "category": "ai-tu-dong-hoa",
@@ -74,6 +76,36 @@
       "category": "ai-tu-dong-hoa",
       "title": "Dùng AI viết nội dung mà không mất giọng thương hiệu",
       "keyword": "AI viết nội dung",
+      "status": "todo"
+    },
+    {
+      "category": "ai-tu-dong-hoa",
+      "title": "Dùng AI phân tích bình luận và đánh giá khách hàng để cải thiện sản phẩm",
+      "keyword": "AI phân tích đánh giá khách hàng",
+      "status": "todo"
+    },
+    {
+      "category": "ai-tu-dong-hoa",
+      "title": "Tạo ảnh sản phẩm bằng AI: khi nào dùng được và khi nào không",
+      "keyword": "tạo ảnh sản phẩm bằng AI",
+      "status": "todo"
+    },
+    {
+      "category": "ai-tu-dong-hoa",
+      "title": "Tự động hóa báo cáo marketing hằng tuần bằng Google Sheets và AI",
+      "keyword": "tự động hóa báo cáo marketing",
+      "status": "todo"
+    },
+    {
+      "category": "ai-tu-dong-hoa",
+      "title": "Trợ lý AI nội bộ cho doanh nghiệp nhỏ: nạp quy trình để nhân viên tự tra cứu",
+      "keyword": "trợ lý AI nội bộ",
+      "status": "todo"
+    },
+    {
+      "category": "ai-tu-dong-hoa",
+      "title": "Bảo mật dữ liệu khách hàng khi dùng công cụ AI trong marketing",
+      "keyword": "bảo mật dữ liệu khi dùng AI",
       "status": "todo"
     },
     {
