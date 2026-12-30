@@ -128,7 +128,9 @@
       "category": "thuong-hieu-thiet-ke",
       "title": "Đổi mới thương hiệu (rebrand) khi nào là đúng lúc",
       "keyword": "rebrand thương hiệu",
-      "status": "todo"
+      "status": "done",
+      "slug": "rebrand-thuong-hieu-khi-nao",
+      "date": "2026-12-30"
     },
     {
       "category": "thuong-hieu-thiet-ke",
@@ -276,6 +278,36 @@
       "category": "dao-tao-nghe-nghiep",
       "title": "Đào tạo nhân viên bán hàng dùng mạng xã hội để tìm khách",
       "keyword": "đào tạo bán hàng mạng xã hội",
+      "status": "todo"
+    },
+    {
+      "category": "thuong-hieu-thiet-ke",
+      "title": "Màu sắc thương hiệu: cách chọn bảng màu phù hợp ngành và khách hàng",
+      "keyword": "màu sắc thương hiệu",
+      "status": "todo"
+    },
+    {
+      "category": "thuong-hieu-thiet-ke",
+      "title": "Thiết kế bao bì sản phẩm đặc sản miền Trung để bán được giá cao hơn",
+      "keyword": "thiết kế bao bì đặc sản",
+      "status": "todo"
+    },
+    {
+      "category": "thuong-hieu-thiet-ke",
+      "title": "Brand guideline là gì: cách viết sổ tay thương hiệu gọn cho doanh nghiệp nhỏ",
+      "keyword": "brand guideline là gì",
+      "status": "todo"
+    },
+    {
+      "category": "thuong-hieu-thiet-ke",
+      "title": "Thiết kế biển hiệu cửa hàng: 7 nguyên tắc để khách nhìn thấy từ xa",
+      "keyword": "thiết kế biển hiệu cửa hàng",
+      "status": "todo"
+    },
+    {
+      "category": "thuong-hieu-thiet-ke",
+      "title": "Giọng nói thương hiệu (brand voice): cách xây dựng để nội dung nhất quán",
+      "keyword": "giọng nói thương hiệu",
       "status": "todo"
     }
   ]
