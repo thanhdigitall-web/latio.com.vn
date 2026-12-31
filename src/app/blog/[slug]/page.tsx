@@ -75,6 +75,7 @@ export default async function BlogPostPage({ params }: Props) {
       },
       publisher: {
         "@type": "Organization",
+        "@id": `${SITE_URL}/#organization`,
         name: COMPANY_INFO.companyName,
         url: SITE_URL,
         logo: { "@type": "ImageObject", url: `${SITE_URL}/images/latio-logo-mark.png` },
@@ -240,7 +241,7 @@ export default async function BlogPostPage({ params }: Props) {
             <div>
               <p className="font-display text-base font-extrabold text-[#111317]">{post.author}</p>
               <p className="mt-1 text-sm leading-relaxed text-[#555B66]">
-                CEO & Giám đốc Marketing Công ty LATIO. Từ 2020 đã đồng hành cùng hơn 300 fanpage và hàng trăm
+                CEO & Giám đốc Marketing Công ty LATIO. Từ 2020 đã đồng hành cùng hơn 300 fanpage và hơn 100
                 doanh nghiệp tại Đà Nẵng, Huế, Hội An trong marketing, thương hiệu, media và ứng dụng AI.
               </p>
             </div>
@@ -250,14 +251,15 @@ export default async function BlogPostPage({ params }: Props) {
             <p className="text-xs font-bold uppercase tracking-wider text-[#60A5FA]">{post.category.division.name}</p>
             <h2 className="mt-2 font-display text-2xl font-extrabold">Muốn áp dụng ngay cho doanh nghiệp của bạn?</h2>
             <p className="mt-2 text-sm text-neutral-300">
-              Trao đổi trực tiếp với đội ngũ LATIO để có lộ trình phù hợp mục tiêu và ngân sách.
+              Trả lời 8 câu hỏi để biết phần đang nghẽn và ba việc nên làm trước. Xem kết quả ngay, không
+              cần để lại số.
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
               <Link
-                href="/lien-he"
+                href="/chan-doan"
                 className="inline-flex items-center gap-2 rounded-lg bg-[#0057FF] px-6 py-3 text-sm font-bold text-white hover:bg-[#1D6BFF]"
               >
-                Đặt lịch trao đổi
+                Chẩn đoán trong 2 phút
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link

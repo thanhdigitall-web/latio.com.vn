@@ -12,18 +12,50 @@ import { DIVISIONS } from "@/data/ecosystem";
 import { COMPANY_INFO } from "@/data/corporate";
 import { LatioLogo } from "./LatioLogo";
 
+const FOOTER_NAV = [
+  {
+    name: "Công ty",
+    links: [
+      { href: "/ve-latio", label: "Về LATIO" },
+      { href: "/ho-so-nang-luc", label: "Hồ sơ năng lực" },
+      { href: "/du-an", label: "Dự án" },
+      { href: "/hop-tac", label: "Hợp tác & Đầu tư" },
+      { href: "/tuyen-dung", label: "Tuyển dụng" },
+      { href: "/tin-tuc", label: "Tin tức" },
+      { href: "/bao-chi", label: "Báo chí & Thương hiệu" },
+    ],
+  },
+  {
+    name: "Khách hàng",
+    links: [
+      { href: "/chan-doan", label: "Chẩn đoán marketing" },
+      { href: "/quy-trinh", label: "Quy trình làm việc" },
+      { href: "/cau-hoi-thuong-gap", label: "Câu hỏi thường gặp" },
+      { href: "/blog", label: "Blog" },
+      { href: "/lien-he", label: "Liên hệ" },
+    ],
+  },
+];
+
+const SOCIALS = [
+  { href: COMPANY_INFO.socials.facebook, label: "Facebook" },
+  { href: COMPANY_INFO.socials.instagram, label: "Instagram" },
+  { href: COMPANY_INFO.socials.youtube, label: "YouTube" },
+  { href: COMPANY_INFO.socials.tiktok, label: "TikTok" },
+];
+
 export function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-[#111317] text-neutral-300">
+    <footer className="no-print border-t border-white/10 bg-[#111317] text-neutral-300">
       <div className="mx-auto max-w-7xl px-4 pb-12 pt-16 sm:px-6 lg:pt-20">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           {/* Column 1: Company Info */}
           <div className="space-y-6 lg:col-span-4">
-            <Link href="/" aria-label="Công ty LATIO">
+            <Link href="/" aria-label="Công ty LATIO" className="block">
               <LatioLogo variant="light" />
             </Link>
             <p className="text-sm leading-relaxed text-neutral-400">
-              {COMPANY_INFO.legalName} — Hệ sinh thái đa dịch vụ tích hợp Truyền
+              {COMPANY_INFO.legalName} - Hệ sinh thái đa dịch vụ tích hợp Truyền
               thông, Digital Marketing, Đào tạo Thực chiến, Tổ chức Sự kiện,
               Công nghệ, Sản xuất Media và Thiết kế Thương hiệu.
             </p>
@@ -64,6 +96,20 @@ export function Footer() {
                 </span>
               </div>
             </div>
+            <ul className="flex flex-wrap gap-x-5 gap-y-1 text-sm">
+              {SOCIALS.map((item) => (
+                <li key={item.href}>
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-block py-1.5 font-semibold text-neutral-300 transition-colors hover:text-white"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
 
           {/* Column 2: Ecosystem */}
@@ -97,7 +143,7 @@ export function Footer() {
                       <ArrowUpRight className="h-3 w-3" />
                     </a>
                   ) : (
-                    <span className="text-[0.8125rem] text-neutral-500">
+                    <span className="text-[0.8125rem] text-neutral-400">
                       {division.domainLabel}
                     </span>
                   )}
@@ -109,107 +155,25 @@ export function Footer() {
           {/* Column 3: Company Navigation & Contact Box */}
           <div className="flex flex-col justify-between gap-8 lg:col-span-4">
             <div className="grid grid-cols-2 gap-6">
-              <div>
-                <h3 className="font-display text-xs font-bold uppercase tracking-[0.18em] text-white">
-                  Về Công ty
-                </h3>
-                <ul className="mt-5 space-y-3 text-sm">
-                  <li>
-                    <Link
-                      href="/ve-latio"
-                      className="text-neutral-400 transition-colors hover:text-white"
-                    >
-                      Giới thiệu Công ty LATIO
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href="/he-sinh-thai"
-                      className="text-neutral-400 transition-colors hover:text-white"
-                    >
-                      Hệ sinh thái Dịch vụ
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href="/du-an"
-                      className="text-neutral-400 transition-colors hover:text-white"
-                    >
-                      Dự án Thực hiện
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href="/tin-tuc"
-                      className="text-neutral-400 transition-colors hover:text-white"
-                    >
-                      Tin tức & Góc nhìn
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href="/blog"
-                      className="text-neutral-400 transition-colors hover:text-white"
-                    >
-                      Blog LATIO
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href="/tuyen-dung"
-                      className="text-neutral-400 transition-colors hover:text-white"
-                    >
-                      Tuyển dụng
-                    </Link>
-                  </li>
-                </ul>
-              </div>
-
-              <div>
-                <h3 className="font-display text-xs font-bold uppercase tracking-[0.18em] text-white">
-                  Kết nối Nhanh
-                </h3>
-                <ul className="mt-5 space-y-3 text-sm">
-                  <li>
-                    <a
-                      href="https://latio.vn"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-neutral-400 transition-colors hover:text-white"
-                    >
-                      latio.vn
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </a>
-                  </li>
-                  <li>
-                    <a
-                      href="https://latioacademy.com"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-neutral-400 transition-colors hover:text-white"
-                    >
-                      latioacademy.com
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </a>
-                  </li>
-                  <li>
-                    <Link
-                      href="/he-sinh-thai/latio-event"
-                      className="text-neutral-400 transition-colors hover:text-white"
-                    >
-                      LATIO Event
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href="/lien-he"
-                      className="text-neutral-400 transition-colors hover:text-white"
-                    >
-                      Liên hệ Hợp tác
-                    </Link>
-                  </li>
-                </ul>
-              </div>
+              {FOOTER_NAV.map((group) => (
+                <div key={group.name}>
+                  <h3 className="font-display text-xs font-bold uppercase tracking-[0.18em] text-white">
+                    {group.name}
+                  </h3>
+                  <ul className="mt-4 text-sm">
+                    {group.links.map((link) => (
+                      <li key={link.href}>
+                        <Link
+                          href={link.href}
+                          className="inline-block py-1.5 text-neutral-400 transition-colors hover:text-white"
+                        >
+                          {link.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
             </div>
 
             <div className="rounded-xl border border-white/15 bg-white/[0.03] p-5">
@@ -231,18 +195,17 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-xs text-neutral-500 sm:flex-row">
+        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-xs text-neutral-400 sm:flex-row">
           <p>
             © {new Date().getFullYear()} {COMPANY_INFO.legalName} (
-            {COMPANY_INFO.domain}).
+            {COMPANY_INFO.domain}). Mã số thuế: {COMPANY_INFO.taxId}.
           </p>
           <div className="flex items-center gap-6">
-            <span>Đà Nẵng, Việt Nam</span>
-            <Link href="/lien-he" className="hover:text-neutral-300">
-              Liên hệ
+            <Link href="/chinh-sach-bao-mat" className="py-2 hover:text-neutral-300">
+              Chính sách bảo mật
             </Link>
-            <Link href="/sitemap.xml" className="hover:text-neutral-300">
-              Sitemap
+            <Link href="/dieu-khoan-su-dung" className="py-2 hover:text-neutral-300">
+              Điều khoản
             </Link>
           </div>
         </div>

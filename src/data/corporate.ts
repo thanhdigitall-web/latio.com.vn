@@ -1,21 +1,52 @@
+/**
+ * NGUỒN DUY NHẤT cho thông tin công ty. Mọi trang, schema, email, llms.txt đều lấy từ đây.
+ * Đổi một chỗ là đổi toàn site. Khớp với latio.vn/gioi-thieu.
+ */
 export const COMPANY_INFO = {
   brandName: "LATIO",
   legalName: "Công ty TNHH Truyền thông và Công nghệ LATIO",
   companyName: "Công ty LATIO",
   domain: "latio.com.vn",
+  taxId: "0402199339",
+  founder: "Lê Văn Thạnh",
+  founderTitle: "CEO & Founder",
   tagline: "Hệ sinh thái Đa dịch vụ Truyền thông, Công nghệ & Trải nghiệm Thương hiệu",
   headquarters: "86 Đoàn Văn Cừ, Phường Hòa Khánh, Thành phố Đà Nẵng, Việt Nam",
   hotlines: ["0868 651 224", "0899 180 086"],
-  email: "latiogroup@gmail.com",
-  corporateEmail: "contact@latio.com.vn",
-  workingHours: "Thứ 2 – Thứ 7: 08:00 – 17:30",
+  zaloUrl: "https://zalo.me/0868651224",
+  email: "latiodigital@gmail.com",
+  careersEmail: "tuyendung.latio@gmail.com",
+  workingHours: "Thứ 2 - Thứ 7: 08:30 - 12:00, 14:00 - 18:00",
+  responseTime: "24 giờ làm việc",
+  serviceArea: "Đà Nẵng, Huế, Hội An và toàn quốc",
   foundedYear: 2020,
   socials: {
     website: "https://latio.com.vn",
     agency: "https://latio.vn",
     academy: "https://latioacademy.com",
+    facebook: "https://www.facebook.com/latio.vn",
+    instagram: "https://www.instagram.com/latio.vn/",
+    youtube: "https://www.youtube.com/@latiovn",
+    tiktok: "https://www.tiktok.com/@latioagency",
   },
 };
+
+export interface CompanyFact {
+  value: string;
+  label: string;
+}
+
+/**
+ * Chỉ ghi con số đã công bố trên latio.vn và có thể chứng minh.
+ * Không thêm số ước lượng: đối tác, báo chí và AI sẽ trích dẫn từ đây.
+ */
+export const COMPANY_FACTS: CompanyFact[] = [
+  { value: "2020", label: "Năm thành lập tại Đà Nẵng" },
+  { value: "100+", label: "Doanh nghiệp đã đồng hành" },
+  { value: "20+", label: "Ngành nghề đã triển khai" },
+  { value: "300+", label: "Fanpage đã xây dựng, vận hành" },
+  { value: "~300", label: "Video ngắn sản xuất mỗi tháng" },
+];
 
 export interface ClientLogo {
   name: string;
@@ -31,7 +62,7 @@ export const CLIENT_LOGOS: ClientLogo[] = [
   { name: "Khu sinh thái Nam An", logo: "/images/clients/nam-an.jpg", industry: "Du lịch" },
   { name: "Như Nguyên Travel", logo: "/images/clients/nhu-nguyen.jpg", industry: "Lữ hành" },
   { name: "Anh ngữ Made", logo: "/images/clients/anh-ngu-made.jpg", industry: "Giáo dục" },
-  { name: "BossDoor", logo: "/images/clients/bossdoor.jpg", industry: "Nội thất & Xây dựng" },
+  { name: "BOSS Đà Nẵng", logo: "/images/clients/bossdoor.jpg", industry: "Nội thất & Xây dựng" },
 ];
 
 export interface CaseStudy {
@@ -47,6 +78,13 @@ export interface CaseStudy {
   clientLogo?: string;
   year: string;
   scopeLabel: string;
+  /** Kết quả đo được. Bắt buộc kèm resultSource. */
+  results?: { value: string; label: string }[];
+  resultPeriod?: string;
+  resultSource?: string;
+  /** Trang case study đầy đủ trên latio.vn */
+  caseUrl?: string;
+  gallery?: { src: string; caption: string }[];
   summary: string;
   challenge: string;
   solution: string;
@@ -54,6 +92,156 @@ export interface CaseStudy {
 }
 
 export const CASE_STUDIES: CaseStudy[] = [
+  {
+    id: "case-boss-da-nang",
+    slug: "boss-da-nang",
+    title: "Phòng marketing đa kênh cho thương hiệu cửa cuốn BOSS Đà Nẵng",
+    client: "BOSS Đà Nẵng",
+    location: "Đà Nẵng",
+    industry: "Nội thất & Xây dựng",
+    divisionSlugs: ["latio-agency", "latio-media", "latio-tech-ai"],
+    divisionNames: ["LATIO Agency", "LATIO Media", "LATIO Tech & AI"],
+    image: "https://latio.vn/wp-content/uploads/2026/11/latio-fanpage-cua-cuon-bossdoor.jpg",
+    clientLogo: "/images/clients/bossdoor.jpg",
+    year: "2026",
+    scopeLabel: "Phòng marketing trọn gói • Website • CRM",
+    results: [
+      { value: "611", label: "cuộc trò chuyện với khách hàng" },
+      { value: "369,2K", label: "lượt xem nội dung" },
+      { value: "~32.200đ", label: "chi phí quảng cáo mỗi cuộc trò chuyện" },
+      { value: "159", label: "bài đăng trên fanpage" },
+    ],
+    resultPeriod: "8 tháng, 04 - 11/2026",
+    resultSource: "Meta Business Suite",
+    caseUrl: "https://latio.vn/du-an-boss-da-nang/",
+    gallery: [
+      { src: "https://latio.vn/wp-content/uploads/2026/12/latio-boss-video-cong-trinh-dong-bo.jpg", caption: "Video công trình đồng bộ nhận diện xanh - vàng" },
+      { src: "https://latio.vn/wp-content/uploads/2026/12/latio-boss-tab-reels-fanpage.jpg", caption: "Một bộ khung hình bìa cho mọi thước phim" },
+      { src: "https://latio.vn/wp-content/uploads/2026/12/latio-boss-website-bossdoordanang.jpg", caption: "Website bossdoordanang.com.vn nối với CRM" },
+    ],
+    summary:
+      "LATIO vận hành cùng lúc fanpage, YouTube, TikTok, quảng cáo tin nhắn, website và CRM cho thương hiệu cửa cuốn, cửa cổng tự động tại Đà Nẵng.",
+    challenge:
+      "Khách mua cửa cuốn cân nhắc lâu, so sánh nhiều nơi và cần thấy công trình thật trước khi hỏi giá. Trong khi đó fanpage gần như đứng yên, chưa có video, chưa có website và chưa có nơi lưu thông tin khách đã liên hệ.",
+    solution:
+      "LATIO thay bài quảng cáo bằng video tư vấn quay ngay tại showroom và công trình, đo quảng cáo bằng số cuộc trò chuyện, rồi nối các kênh thành một vòng: mạng xã hội kéo khách, tin nhắn và Zalo tư vấn, website giữ niềm tin, CRM giữ khách.",
+    deliverables: [
+      "Vận hành fanpage, YouTube và TikTok đồng bộ nhận diện",
+      "Video tư vấn sản phẩm tại showroom và công trình",
+      "Quảng cáo tin nhắn, đo theo từng cuộc trò chuyện",
+      "Website giới thiệu sản phẩm, dự án và hệ thống CRM",
+    ],
+  },
+  {
+    id: "case-pk-door",
+    slug: "pk-door",
+    title: "Marketing đa kênh và website bán hàng cho Cửa Nhựa Gỗ PK Door",
+    client: "PK Door - Cửa Nhựa Gỗ Đà Nẵng",
+    location: "Đà Nẵng",
+    industry: "Nội thất & Xây dựng",
+    divisionSlugs: ["latio-agency", "latio-media", "latio-tech-ai"],
+    divisionNames: ["LATIO Agency", "LATIO Media", "LATIO Tech & AI"],
+    image: "https://latio.vn/wp-content/uploads/2026/11/latio-fanpage-cua-nhua-go-pk-door.jpg",
+    year: "2026",
+    scopeLabel: "Phòng marketing trọn gói • Website",
+    results: [
+      { value: "1.301", label: "cuộc trò chuyện với khách hàng" },
+      { value: "~17.700đ", label: "chi phí quảng cáo mỗi cuộc trò chuyện" },
+      { value: "278,2K", label: "lượt xem nội dung" },
+      { value: "89,9%", label: "tỷ lệ phản hồi tin nhắn" },
+    ],
+    resultPeriod: "6 tháng, 05 - 10/2026",
+    resultSource: "Meta Business Suite",
+    caseUrl: "https://latio.vn/du-an-pk-door/",
+    gallery: [
+      { src: "https://latio.vn/wp-content/uploads/2026/12/latio-pkdoor-bo-nhan-dien-do-trang.jpg", caption: "Bộ nhận diện đỏ - trắng trên từng bài đăng" },
+      { src: "https://latio.vn/wp-content/uploads/2026/12/latio-pkdoor-cong-trinh-doi-ngu-dip-le.jpg", caption: "Công trình và đội ngũ kể bằng hình thật" },
+      { src: "https://latio.vn/wp-content/uploads/2026/12/latio-pkdoor-website-cuanhuagodanangpkdoor.jpg", caption: "Website bán hàng và tuyển đại lý" },
+    ],
+    summary:
+      "Một đội marketing đầy đủ cho doanh nghiệp sản xuất cửa nhựa gỗ, kèm website bán hàng và tuyển đại lý do LATIO xây dựng.",
+    challenge:
+      "PK Door cần đủ nội dung, thiết kế, video và quảng cáo nhưng không muốn xây phòng marketing nội bộ. Doanh nghiệp cũng chưa có website để khách và chủ thầu tìm hiểu trước khi liên hệ.",
+    solution:
+      "LATIO lấy xưởng sản xuất, đội thi công và công trình bàn giao làm chất liệu chính, tối ưu từng mẫu quảng cáo theo cuộc trò chuyện và dựng website nối với fanpage, Zalo, hotline.",
+    deliverables: [
+      "Kế hoạch nội dung và thiết kế đồng bộ trên fanpage",
+      "Video ngắn cho Reels, YouTube Shorts và TikTok",
+      "Quảng cáo tin nhắn, theo dõi chi phí mỗi cuộc trò chuyện",
+      "Website bán hàng, catalogue và trang tuyển đại lý",
+    ],
+  },
+  {
+    id: "case-made-meihui",
+    slug: "made-meihui",
+    title: "Một đội vận hành sáu fanpage cho Anh ngữ MADE và Meihui",
+    client: "Anh ngữ MADE & Meihui",
+    location: "Đà Nẵng",
+    industry: "Giáo dục & Đào tạo",
+    divisionSlugs: ["latio-agency", "latio-media"],
+    divisionNames: ["LATIO Agency", "LATIO Media"],
+    image: "https://latio.vn/wp-content/uploads/2026/11/latio-fanpage-anh-ngu-made.jpg",
+    clientLogo: "/images/clients/anh-ngu-made.jpg",
+    year: "2026",
+    scopeLabel: "Vận hành 6 fanpage • Video • Quảng cáo",
+    results: [
+      { value: "1,43 triệu", label: "lượt xem nội dung" },
+      { value: "65,8K", label: "lượt theo dõi mới" },
+      { value: "712", label: "cuộc trò chuyện tuyển sinh" },
+      { value: "481", label: "bài đăng trên 6 fanpage" },
+    ],
+    resultPeriod: "4 tháng, 07 - 10/2026",
+    resultSource: "Meta Business Suite, cộng 6 fanpage",
+    caseUrl: "https://latio.vn/du-an-made-meihui/",
+    gallery: [
+      { src: "https://latio.vn/wp-content/uploads/2026/12/latio-made-meihui-bo-cuc-hinh-anh-dong-bo.jpg", caption: "Bố cục hình ảnh thống nhất giữa các trang" },
+      { src: "https://latio.vn/wp-content/uploads/2026/12/latio-made-meihui-tab-reels-made.jpg", caption: "Chuỗi video lớp học và sự kiện" },
+      { src: "https://latio.vn/wp-content/uploads/2026/12/latio-made-meihui-tuyen-sinh-su-kien-dip-le.jpg", caption: "Lịch tuyển sinh, sự kiện và dịp lễ" },
+    ],
+    summary:
+      "LATIO giữ một nhịp nội dung chung cho trang chính và các trang chi nhánh của hai thương hiệu giáo dục tại Đà Nẵng.",
+    challenge:
+      "Hai thương hiệu, sáu fanpage, nhiều cơ sở. Phụ huynh và học viên cần thấy lớp học thật, giáo viên thật, và lịch khai giảng phải đến đúng người để ra đăng ký.",
+    solution:
+      "LATIO kể câu chuyện học viên thật, tăng nhịp đăng đều qua từng tháng và xây nền người theo dõi cho trang chi nhánh trước khi đẩy nội dung tại chỗ.",
+    deliverables: [
+      "Lịch nội dung chung cho 6 fanpage",
+      "Video lớp học, câu chuyện học viên và recap sự kiện",
+      "Thiết kế ấn phẩm tuyển sinh theo từng đợt khai giảng",
+      "Quảng cáo tuyển sinh và theo dõi tin nhắn",
+    ],
+  },
+  {
+    id: "case-ghe-cong",
+    slug: "ghe-cong",
+    title: "Hợp tác truyền thông và công nghệ cùng nội thất Ghế Cộng",
+    client: "Ghế Cộng",
+    location: "Toàn quốc",
+    industry: "Nội thất & Xây dựng",
+    divisionSlugs: ["latio-agency", "latio-branding", "latio-tech-ai"],
+    divisionNames: ["LATIO Agency", "LATIO Branding", "LATIO Tech & AI"],
+    image: "https://latio.vn/wp-content/uploads/2026/11/du-an-ghecong-xanh-v2.jpg",
+    year: "2023",
+    scopeLabel: "Truyền thông • Thiết kế • Quảng cáo • Công nghệ",
+    results: [
+      { value: "500+", label: "đơn hàng khắp cả nước" },
+      { value: "1+ năm", label: "đồng hành liên tục" },
+    ],
+    resultPeriod: "Hơn 1 năm hợp tác",
+    resultSource: "Dữ liệu dự án LATIO x Ghế Cộng",
+    caseUrl: "https://latio.vn/du-an-ghe-cong/",
+    summary:
+      "Hợp tác toàn diện với thương hiệu bàn ghế cho gia đình, quán cà phê, nhà hàng và khách sạn: từ hình ảnh, quảng cáo đến nền tảng đặt hàng.",
+    challenge:
+      "Ghế Cộng cần tăng nhận diện, đồng thời cải thiện quy trình đặt hàng, chăm sóc khách và quản lý đơn khi khách ở nhiều tỉnh thành.",
+    solution:
+      "Hai bên cùng lập kế hoạch, triển khai song song truyền thông và công nghệ, theo dõi từng hoạt động rồi điều chỉnh theo kết quả thực tế.",
+    deliverables: [
+      "Thiết kế, quảng cáo và nội dung mạng xã hội",
+      "Nền tảng trực tuyến và quy trình đặt hàng",
+      "Theo dõi, đánh giá và báo cáo theo giai đoạn",
+    ],
+  },
   {
     id: "case-mayy-rooftop",
     slug: "mayy-rooftop-da-nang",
@@ -84,7 +272,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     id: "case-viettown-hoian",
     slug: "viettown-restaurant-hoi-an",
     title: "Truyền thông Bản sắc Văn hóa & Ẩm thực Phố cổ Viettown Hội An",
-    client: "Viettown Restaurant – Hội An",
+    client: "Viettown Restaurant - Hội An",
     location: "Hội An",
     industry: "Ẩm thực & Văn hóa Du lịch",
     divisionSlugs: ["latio-agency", "latio-branding", "latio-media"],
@@ -160,8 +348,8 @@ export const CASE_STUDIES: CaseStudy[] = [
     id: "case-truong-du-lich-hue",
     slug: "truong-du-lich-hue",
     title: "Truyền thông Giáo dục & Đồng hành Hoạt động Sinh viên Trường Du lịch Huế",
-    client: "Trường Du lịch – Đại học Huế",
-    location: "Thừa Thiên Huế",
+    client: "Trường Du lịch - Đại học Huế",
+    location: "Huế",
     industry: "Giáo dục & Đào tạo",
     divisionSlugs: ["latio-agency", "latio-academy", "latio-event"],
     divisionNames: ["LATIO Agency", "LATIO Academy", "LATIO Event"],
@@ -169,7 +357,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     year: "2025",
     scopeLabel: "Truyền thông Tuyển sinh • Đào tạo • Sự kiện",
     summary:
-      "Phát triển hệ thống ấn phẩm truyền thông học thuật hiện đại, trẻ trung phục vụ công tác tư vấn tuyển sinh và lan tỏa đời sống sinh viên ngành du lịch – khách sạn.",
+      "Phát triển hệ thống ấn phẩm truyền thông học thuật hiện đại, trẻ trung phục vụ công tác tư vấn tuyển sinh và lan tỏa đời sống sinh viên ngành du lịch - khách sạn.",
     challenge:
       "Thông tin đào tạo và tuyển sinh cần được trình bày mạch lạc, tin cậy với phụ huynh nhưng vẫn đủ gần gũi, năng động để thu hút học sinh THPT thế hệ Gen Z.",
     solution:
@@ -196,7 +384,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     summary:
       "Xây dựng niềm tin chuyên môn cho thương hiệu làm đẹp thông qua tuyến nội dung giáo dục khách hàng, hình ảnh dịch vụ tinh tế và phễu tư vấn đặt lịch hiệu quả.",
     challenge:
-      "Ngành làm đẹp đòi hỏi sự chỉn chu cao về mặt hình ảnh, thông điệp an toàn – minh bạch và quy trình phản hồi tư vấn nhanh để chuyển đổi khách hàng đặt lịch trực tiếp.",
+      "Ngành làm đẹp đòi hỏi sự chỉn chu cao về mặt hình ảnh, thông điệp an toàn - minh bạch và quy trình phản hồi tư vấn nhanh để chuyển đổi khách hàng đặt lịch trực tiếp.",
     solution:
       "LATIO Agency và LATIO Media tập trung sản xuất nội dung xoay quanh quy trình chăm sóc thực tế, phản hồi khách hàng và bộ ấn phẩm sang trọng, thanh lịch phù hợp định vị spa hiện đại.",
     deliverables: [
@@ -223,7 +411,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     challenge:
       "Danh mục sản phẩm thể thao đa dạng mẫu mã cần cách trình bày sinh động, bắt mắt và quy trình tiếp nhận nhu cầu nhanh gọn để không bỏ lỡ khách mua hàng.",
     solution:
-      "LATIO thiết kế bộ khung hình ảnh năng động theo từng bộ môn thể thao, xây dựng lịch đăng bài đều đặn và chuẩn hóa luồng tiếp nhận – phân loại tin nhắn khách hàng.",
+      "LATIO thiết kế bộ khung hình ảnh năng động theo từng bộ môn thể thao, xây dựng lịch đăng bài đều đặn và chuẩn hóa luồng tiếp nhận - phân loại tin nhắn khách hàng.",
     deliverables: [
       "Hệ thống ấn phẩm giới thiệu sản phẩm, bộ sưu tập mới và ưu đãi theo mùa",
       "Quản trị nội dung Fanpage và tối ưu hiển thị danh mục sản phẩm",
@@ -285,9 +473,9 @@ export const NEWS_ARTICLES: NewsArticle[] = [
     excerpt:
       "Từ nền tảng triển khai thực tế tại latio.vn và LATIO Academy, Công ty LATIO mở rộng cấu trúc thành 6 mảng dịch vụ chuyên biệt nhằm mang đến giải pháp đồng bộ cho doanh nghiệp.",
     content: [
-      "Sau hành trình phát triển mạnh mẽ với mũi nhọn Digital Marketing tại latio.vn, Công ty TNHH Truyền thông và Công nghệ LATIO chính thức giới thiệu cổng thông tin hệ sinh thái đa dịch vụ tại latio.com.vn — quy tụ 6 mảng chuyên sâu gồm: LATIO Agency (latio.vn), LATIO Academy, LATIO Event, LATIO Tech & AI, LATIO Media & Studio và LATIO Branding & Design.",
-      "Trong thực tế vận hành, nhiều doanh nghiệp gặp trở ngại khi phải làm việc cùng lúc với 4–5 nhà cung cấp tách biệt: một bên thiết kế nhận diện, một bên làm website, một bên quay chụp media, một bên tổ chức sự kiện và một đơn vị khác chạy quảng cáo. Sự rời rạc này dễ làm đứt gãy hình ảnh thương hiệu và tốn nhiều thời gian điều phối.",
-      "Mô hình hệ sinh thái tích hợp tại Công ty LATIO giúp giải quyết bài toán đó: mỗi bộ phận vẫn chuyên sâu theo đúng nghề, nhưng dùng chung tiêu chuẩn thẩm mỹ, dữ liệu khách hàng và quy trình quản trị dự án — để khách hàng có thể chọn dịch vụ lẻ hoặc kết hợp trọn gói chỉ qua một đầu mối.",
+      "Sau hành trình phát triển mạnh mẽ với mũi nhọn Digital Marketing tại latio.vn, Công ty TNHH Truyền thông và Công nghệ LATIO chính thức giới thiệu cổng thông tin hệ sinh thái đa dịch vụ tại latio.com.vn - quy tụ 6 mảng chuyên sâu gồm: LATIO Agency (latio.vn), LATIO Academy, LATIO Event, LATIO Tech & AI, LATIO Media & Studio và LATIO Branding & Design.",
+      "Trong thực tế vận hành, nhiều doanh nghiệp gặp trở ngại khi phải làm việc cùng lúc với 4-5 nhà cung cấp tách biệt: một bên thiết kế nhận diện, một bên làm website, một bên quay chụp media, một bên tổ chức sự kiện và một đơn vị khác chạy quảng cáo. Sự rời rạc này dễ làm đứt gãy hình ảnh thương hiệu và tốn nhiều thời gian điều phối.",
+      "Mô hình hệ sinh thái tích hợp tại Công ty LATIO giúp giải quyết bài toán đó: mỗi bộ phận vẫn chuyên sâu theo đúng nghề, nhưng dùng chung tiêu chuẩn thẩm mỹ, dữ liệu khách hàng và quy trình quản trị dự án - để khách hàng có thể chọn dịch vụ lẻ hoặc kết hợp trọn gói chỉ qua một đầu mối.",
       "Trong giai đoạn tiếp theo, LATIO tiếp tục đầu tư nâng cao chất lượng triển khai thực tế, mở rộng đào tạo ứng dụng tại LATIO Academy và nghiên cứu thêm các mảng dịch vụ bổ trợ theo nhu cầu doanh nghiệp.",
     ],
   },
@@ -316,7 +504,7 @@ export const NEWS_ARTICLES: NewsArticle[] = [
     author: "Bộ phận LATIO Event & Media",
     image: "/images/unit-academy.jpg",
     excerpt:
-      "Một sự kiện khai trương hay hội nghị khách hàng sẽ mang lại giá trị gấp nhiều lần nếu được chuẩn bị bài bản kịch bản ghi hình và kế hoạch lan tỏa trước – trong – sau chương trình.",
+      "Một sự kiện khai trương hay hội nghị khách hàng sẽ mang lại giá trị gấp nhiều lần nếu được chuẩn bị bài bản kịch bản ghi hình và kế hoạch lan tỏa trước - trong - sau chương trình.",
     content: [
       "Nhiều doanh nghiệp đầu tư rất kỹ cho sân khấu và khâu đón tiếp trong ngày diễn ra sự kiện, nhưng lại bỏ quên giai đoạn truyền thông trước sự kiện và khai thác tư liệu sau sự kiện.",
       "Khi LATIO Event phối hợp cùng LATIO Media và LATIO Agency ngay từ khâu lên ý tưởng, mọi hạng mục từ Key Visual, góc check-in, kịch bản quay phỏng vấn khách mời đến lịch đăng bài recap đều được tính toán đồng bộ.",
@@ -354,7 +542,7 @@ export const MILESTONES: Milestone[] = [
     year: "10/2025",
     title: "Ra mắt LATIO Event",
     description:
-      "Mở rộng sang mảng tổ chức sự kiện chuyên nghiệp — từ khai trương, lễ ra mắt thương hiệu, hội nghị khách hàng đến các chiến dịch activation trải nghiệm.",
+      "Mở rộng sang mảng tổ chức sự kiện chuyên nghiệp - từ khai trương, lễ ra mắt thương hiệu, hội nghị khách hàng đến các chiến dịch activation trải nghiệm.",
   },
   {
     year: "2026",
@@ -416,76 +604,64 @@ export interface JobOpening {
 
 export const JOB_OPENINGS: JobOpening[] = [
   {
-    id: "job-1",
-    title: "Performance Marketing Executive",
-    division: "LATIO Agency (latio.vn)",
+    id: "account-executive",
+    title: "Account Executive",
+    division: "LATIO Agency",
     divisionSlug: "latio-agency",
     location: "Đà Nẵng",
     type: "Toàn thời gian",
-    level: "Mid – Senior",
-    salary: "Thỏa thuận theo năng lực",
+    level: "Nhân viên",
+    salary: "Thỏa thuận",
     summary:
-      "Lập kế hoạch và tối ưu chiến dịch quảng cáo chuyển đổi đa kênh (Meta, TikTok, Google) cho danh mục khách hàng đa ngành của công ty.",
+      "Đầu mối làm việc với khách hàng: làm rõ yêu cầu, chuyển brief cho Content, Design, Media, theo dõi tiến độ và báo cáo kết quả định kỳ.",
   },
   {
-    id: "job-2",
-    title: "Fullstack Web & Automation Developer",
-    division: "LATIO Tech & AI",
-    divisionSlug: "latio-tech-ai",
-    location: "Đà Nẵng / Linh hoạt",
-    type: "Toàn thời gian",
-    level: "Mid – Senior",
-    salary: "Thỏa thuận theo năng lực",
-    summary:
-      "Phát triển website doanh nghiệp chuẩn SEO, xây dựng giải pháp tích hợp dữ liệu và luồng tự động hóa vận hành.",
-  },
-  {
-    id: "job-3",
-    title: "Event Executive / Project Coordinator",
-    division: "LATIO Event",
-    divisionSlug: "latio-event",
-    location: "Đà Nẵng & Công tác",
-    type: "Toàn thời gian",
-    level: "Mid – Senior",
-    salary: "Thỏa thuận theo năng lực",
-    summary:
-      "Lập kế hoạch, điều phối nhà cung cấp và quản lý hiện trường cho các sự kiện khai trương, hội nghị và activation thương hiệu.",
-  },
-  {
-    id: "job-4",
-    title: "Giảng viên Thực chiến Marketing & Thiết kế",
-    division: "LATIO Academy",
-    divisionSlug: "latio-academy",
-    location: "Đà Nẵng / Online",
-    type: "Toàn thời gian / Cộng tác",
-    level: "Chuyên gia",
-    salary: "Thỏa thuận hấp dẫn",
-    summary:
-      "Tham gia xây dựng giáo trình cập nhật, trực tiếp hướng dẫn học viên và các khóa đào tạo nội bộ cho doanh nghiệp.",
-  },
-  {
-    id: "job-5",
-    title: "Video Editor & Quay dựng",
-    division: "LATIO Media & Studio",
-    divisionSlug: "latio-media",
+    id: "sales-executive",
+    title: "Sales Executive",
+    division: "LATIO Agency",
+    divisionSlug: "latio-agency",
     location: "Đà Nẵng",
     type: "Toàn thời gian",
-    level: "Mid – Senior",
-    salary: "Thỏa thuận theo năng lực",
+    level: "Nhân viên",
+    salary: "Lương cứng + hoa hồng",
     summary:
-      "Quay dựng video doanh nghiệp, TVC giới thiệu sản phẩm và chuỗi video ngắn phục vụ truyền thông thương hiệu.",
+      "Tìm kiếm và tư vấn doanh nghiệp tại Đà Nẵng, Huế, Hội An, đề xuất gói dịch vụ phù hợp, chốt hợp đồng và bàn giao cho đội Account.",
   },
   {
-    id: "job-6",
-    title: "Brand & Graphic Designer",
-    division: "LATIO Branding & Design",
-    divisionSlug: "latio-branding",
+    id: "social-media-executive",
+    title: "Social Media Executive",
+    division: "LATIO Agency",
+    divisionSlug: "latio-agency",
     location: "Đà Nẵng",
     type: "Toàn thời gian",
-    level: "Mid – Senior",
-    salary: "Thỏa thuận theo năng lực",
+    level: "Nhân viên",
+    salary: "Thỏa thuận",
     summary:
-      "Thiết kế bộ nhận diện thương hiệu, bao bì, ấn phẩm truyền thông social và key visual sự kiện cho các dự án của công ty.",
+      "Lên kế hoạch nội dung tháng cho fanpage, TikTok của khách hàng, viết bài và kịch bản video ngắn, đọc số liệu và đề xuất bài nên chạy quảng cáo.",
+  },
+  {
+    id: "sales-intern",
+    title: "Sales Intern",
+    division: "LATIO Agency",
+    divisionSlug: "latio-agency",
+    location: "Đà Nẵng",
+    type: "Thực tập",
+    level: "Sinh viên năm 3, năm 4",
+    salary: "Trao đổi khi phỏng vấn",
+    summary:
+      "Hỗ trợ đội Sales tìm và lọc khách tiềm năng, giới thiệu dịch vụ theo kịch bản và đi gặp khách cùng người có kinh nghiệm.",
+  },
+  {
+    id: "social-media-intern",
+    title: "Social Media Intern",
+    division: "LATIO Agency",
+    divisionSlug: "latio-agency",
+    location: "Đà Nẵng",
+    type: "Thực tập",
+    level: "Sinh viên năm 3, năm 4",
+    salary: "Trao đổi khi phỏng vấn",
+    summary:
+      "Hỗ trợ viết bài, lên ý tưởng nội dung, theo đội Media đi quay và tổng hợp xu hướng, số liệu bài đăng hằng tuần.",
   },
 ];
 

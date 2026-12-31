@@ -1,10 +1,37 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 import { DIVISIONS } from "@/data/ecosystem";
+import { COMPANY_INFO } from "@/data/corporate";
 
 export const runtime = "nodejs";
 
-const DEFAULT_RECIPIENT = "latiogroup@gmail.com";
+const DEFAULT_RECIPIENT = COMPANY_INFO.email;
+
+/** Cắt độ dài để không ai nhồi nội dung rác vào email hay webhook. */
+const clip = (value: unknown, max: number) =>
+  (typeof value === "string" ? value : "").trim().slice(0, max);
+
+/** Chặn gửi dồn dập: tối đa 5 yêu cầu trong 10 phút cho mỗi địa chỉ, trên mỗi máy chủ. */
+const WINDOW_MS = 10 * 60 * 1000;
+const MAX_PER_WINDOW = 5;
+const hits = new Map<string, number[]>();
+
+function tooMany(ip: string): boolean {
+  const now = Date.now();
+  if (hits.size > 5000) hits.clear();
+  const recent = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
+  recent.push(now);
+  hits.set(ip, recent);
+  return recent.length > MAX_PER_WINDOW;
+}
+
+/** Chấp nhận số Việt Nam (0..., +84...) và số quốc tế có dấu +. */
+function validPhone(raw: string): boolean {
+  if (!/^[+\d\s().-]+$/.test(raw)) return false;
+  const digits = raw.replace(/\D/g, "");
+  if (raw.trim().startsWith("+")) return digits.length >= 8 && digits.length <= 15;
+  return /^(0\d{9,10}|84\d{9,10})$/.test(digits);
+}
 
 interface ContactPayload {
   fullName?: string;
@@ -15,6 +42,7 @@ interface ContactPayload {
   message?: string;
   divisions?: string[];
   sourceUrl?: string;
+  source?: { landing?: string; referrer?: string; utm?: string } | null;
   website?: string; // Honeypot anti-spam field
 }
 
@@ -28,6 +56,7 @@ function escapeHtml(value: string): string {
 }
 
 function resolveDivisionLabel(slug: string): string {
+  if (slug === "partner") return "Hợp tác & Đầu tư";
   if (slug === "integrated") return "Gói Phối hợp Đa dịch vụ";
   const found = DIVISIONS.find((d) => d.slug === slug);
   if (!found) return slug;
@@ -45,15 +74,37 @@ export async function POST(request: Request) {
       return NextResponse.json({ ok: true });
     }
 
-    const fullName = (body.fullName ?? "").trim();
-    const phone = (body.phone ?? "").trim();
-    const email = (body.email ?? "").trim();
-    const company = (body.company ?? "").trim();
-    const budget = (body.budget ?? "").trim();
-    const message = (body.message ?? "").trim();
-    const sourceUrl = (body.sourceUrl ?? "").trim();
+    const ip = (request.headers.get("x-forwarded-for") ?? "").split(",")[0].trim();
+    if (ip && tooMany(ip)) {
+      return NextResponse.json(
+        {
+          ok: false,
+          error:
+            "Yêu cầu của bạn đã gửi nhiều lần trong thời gian ngắn. Vui lòng gọi hoặc nhắn Zalo để được hỗ trợ ngay.",
+        },
+        { status: 429 }
+      );
+    }
+
+    const fullName = clip(body.fullName, 120).replace(/[\r\n]+/g, " ");
+    const phone = clip(body.phone, 30);
+    const email = clip(body.email, 160);
+    const company = clip(body.company, 160).replace(/[\r\n]+/g, " ");
+    const budget = clip(body.budget, 80);
+    const message = clip(body.message, 4000);
+    const sourceUrl = clip(body.sourceUrl, 400);
+    const visit = [
+      clip(body.source?.landing, 200) && `vào web từ trang ${clip(body.source?.landing, 200)}`,
+      clip(body.source?.referrer, 120) && `đến từ ${clip(body.source?.referrer, 120)}`,
+      clip(body.source?.utm, 300) && `chiến dịch: ${clip(body.source?.utm, 300)}`,
+    ]
+      .filter(Boolean)
+      .join("; ");
     const divisions = Array.isArray(body.divisions)
-      ? body.divisions.filter((s): s is string => typeof s === "string" && s.length > 0)
+      ? body.divisions
+          .filter((s): s is string => typeof s === "string" && s.length > 0)
+          .slice(0, 8)
+          .map((s) => s.slice(0, 60))
       : [];
 
     if (!fullName || !phone) {
@@ -66,10 +117,22 @@ export async function POST(request: Request) {
       );
     }
 
+    if (!validPhone(phone)) {
+      return NextResponse.json(
+        {
+          ok: false,
+          field: "phone",
+          error: "Số điện thoại chưa đúng. Ví dụ: 0868 651 224 hoặc +84 868 651 224.",
+        },
+        { status: 400 }
+      );
+    }
+
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return NextResponse.json(
         {
           ok: false,
+          field: "email",
           error: "Địa chỉ email không đúng định dạng.",
         },
         { status: 400 }
@@ -102,6 +165,7 @@ export async function POST(request: Request) {
       `Mảng dịch vụ quan tâm: ${divisionLabels.join(", ")}`,
       `Ngân sách dự kiến: ${budget || "(Chưa chọn)"}`,
       `Trang gửi: ${sourceUrl || "latio.com.vn"}`,
+      `Hành trình: ${visit || "(không rõ)"}`,
       `Thời gian gửi: ${submittedAt} (GMT+7)`,
       "",
       "Nội dung chi tiết:",
@@ -191,7 +255,7 @@ export async function POST(request: Request) {
                 <td style="padding:10px 0;color:#64748b;">Nguồn trang</td>
                 <td style="padding:10px 0;color:#475569;font-size:12px;">${escapeHtml(
                   sourceUrl || "https://latio.com.vn"
-                )}</td>
+                )}${visit ? `<br/>${escapeHtml(visit)}` : ""}</td>
               </tr>
             </table>
 
@@ -214,96 +278,119 @@ export async function POST(request: Request) {
       </div>
     `;
 
-    // Option 1: Gmail / Custom SMTP via Nodemailer (recommended)
+    // Gửi qua mọi kênh đã cấu hình. Chỉ cần một kênh nhận được là lead an toàn.
+    const channels: { name: string; run: () => Promise<void> }[] = [];
+
     const smtpPass = process.env.SMTP_PASS;
-    const smtpUser = process.env.SMTP_USER || toEmail;
-
     if (smtpPass) {
-      const smtpHost = process.env.SMTP_HOST || "smtp.gmail.com";
-      const smtpPort = Number(process.env.SMTP_PORT || 465);
-      const smtpSecure =
-        process.env.SMTP_SECURE !== undefined
-          ? process.env.SMTP_SECURE === "true"
-          : smtpPort === 465;
-
-      const transporter = nodemailer.createTransport({
-        host: smtpHost,
-        port: smtpPort,
-        secure: smtpSecure,
-        auth: {
-          user: smtpUser,
-          pass: smtpPass,
+      channels.push({
+        name: "smtp",
+        run: async () => {
+          const user = process.env.SMTP_USER || toEmail;
+          const port = Number(process.env.SMTP_PORT || 465);
+          const transporter = nodemailer.createTransport({
+            host: process.env.SMTP_HOST || "smtp.gmail.com",
+            port,
+            secure:
+              process.env.SMTP_SECURE !== undefined
+                ? process.env.SMTP_SECURE === "true"
+                : port === 465,
+            auth: { user, pass: smtpPass },
+          });
+          await transporter.sendMail({
+            from: `"Website LATIO (latio.com.vn)" <${user}>`,
+            to: toEmail,
+            replyTo: email || undefined,
+            subject,
+            text: plainText,
+            html,
+          });
         },
-      });
-
-      await transporter.sendMail({
-        from: `"Website LATIO (latio.com.vn)" <${smtpUser}>`,
-        to: toEmail,
-        replyTo: email || undefined,
-        subject,
-        text: plainText,
-        html,
-      });
-
-      return NextResponse.json({
-        ok: true,
-        provider: "smtp",
-        recipient: toEmail,
       });
     }
 
-    // Option 2: Resend HTTP API (if RESEND_API_KEY is configured)
     const resendKey = process.env.RESEND_API_KEY;
     if (resendKey) {
-      const resendFrom =
-        process.env.RESEND_FROM || "LATIO Website <onboarding@resend.dev>";
-      const resendRes = await fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${resendKey}`,
-          "Content-Type": "application/json",
+      channels.push({
+        name: "resend",
+        run: async () => {
+          const res = await fetch("https://api.resend.com/emails", {
+            method: "POST",
+            headers: {
+              Authorization: `Bearer ${resendKey}`,
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              from: process.env.RESEND_FROM || "LATIO Website <onboarding@resend.dev>",
+              to: [toEmail],
+              reply_to: email || undefined,
+              subject,
+              text: plainText,
+              html,
+            }),
+            signal: AbortSignal.timeout(10000),
+          });
+          if (!res.ok) throw new Error(`Resend ${res.status}`);
         },
-        body: JSON.stringify({
-          from: resendFrom,
-          to: [toEmail],
-          reply_to: email || undefined,
-          subject,
-          text: plainText,
-          html,
-        }),
-      });
-
-      if (!resendRes.ok) {
-        const errBody = await resendRes.text();
-        console.error("[/api/contact] Resend error:", errBody);
-        return NextResponse.json(
-          {
-            ok: false,
-            error: "Không thể gửi email qua dịch vụ Resend. Vui lòng thử lại.",
-          },
-          { status: 502 }
-        );
-      }
-
-      return NextResponse.json({
-        ok: true,
-        provider: "resend",
-        recipient: toEmail,
       });
     }
 
-    // Neither SMTP_PASS nor RESEND_API_KEY configured yet
-    console.warn(
-      "[/api/contact] Mail credentials missing (SMTP_PASS or RESEND_API_KEY). Lead payload logged on server:",
-      { fullName, phone, email, company, divisionLabels, budget }
-    );
+    // Webhook tùy chọn: Make, n8n, Lark hoặc Google Apps Script ghi lead vào bảng cho đội Sale.
+    const webhookUrl = process.env.LEAD_WEBHOOK_URL;
+    if (webhookUrl) {
+      channels.push({
+        name: "webhook",
+        run: async () => {
+          const res = await fetch(webhookUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              submittedAt,
+              fullName,
+              phone,
+              email,
+              company,
+              budget,
+              services: divisionLabels.join(", "),
+              message,
+              sourceUrl,
+              visit,
+            }),
+            signal: AbortSignal.timeout(10000),
+          });
+          if (!res.ok) throw new Error(`Webhook ${res.status}`);
+        },
+      });
+    }
+
+    if (channels.length > 0) {
+      const results = await Promise.allSettled(channels.map((c) => c.run()));
+      results.forEach((r, i) => {
+        if (r.status === "rejected") {
+          console.error(`[/api/contact] Kênh ${channels[i].name} lỗi:`, r.reason);
+        }
+      });
+      if (results.some((r) => r.status === "fulfilled")) {
+        return NextResponse.json({ ok: true });
+      }
+      return NextResponse.json(
+        {
+          ok: false,
+          code: "DELIVERY_FAILED",
+          error: "Yêu cầu chưa đến được LATIO.",
+        },
+        { status: 502 }
+      );
+    }
+
+    // Chưa cấu hình kênh nào. Không ghi thông tin khách vào log máy chủ.
+    console.warn("[/api/contact] Chưa cấu hình SMTP_PASS, RESEND_API_KEY hoặc LEAD_WEBHOOK_URL.");
 
     return NextResponse.json(
       {
         ok: false,
         code: "MAIL_NOT_CONFIGURED",
-        error:
-          "Hệ thống nhận yêu cầu trực tuyến đang bảo trì. Anh/chị vui lòng gọi hoặc nhắn Zalo hotline 0868 651 224, hoặc bấm gửi qua email bên dưới - LATIO sẽ phản hồi ngay.",
+        error: "Yêu cầu chưa đến được LATIO.",
       },
       { status: 503 }
     );

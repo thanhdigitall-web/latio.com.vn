@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { pageMeta } from "@/lib/seo";
+import { pageMeta, SITE_URL } from "@/lib/seo";
+import { breadcrumb, JsonLd, ORG_ID } from "@/lib/schema";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Calendar, User } from "lucide-react";
@@ -42,6 +43,26 @@ export default async function NewsDetailPage({ params }: NewsDetailProps) {
 
   return (
     <article>
+      <JsonLd
+        data={[
+          breadcrumb([
+            { name: "Tin tức", path: "/tin-tuc" },
+            { name: article.title, path: `/tin-tuc/${article.slug}` },
+          ]),
+          {
+            "@context": "https://schema.org",
+            "@type": "NewsArticle",
+            headline: article.title,
+            description: article.excerpt,
+            image: `${SITE_URL}${article.image}`,
+            datePublished: `${article.date.split("/").reverse().join("-")}T08:00:00+07:00`,
+            author: { "@id": ORG_ID },
+            publisher: { "@id": ORG_ID },
+            mainEntityOfPage: `${SITE_URL}/tin-tuc/${article.slug}`,
+            inLanguage: "vi-VN",
+          },
+        ]}
+      />
       <PageHeroShell title={article.title}>
         <div className="mx-auto max-w-4xl">
           <Link

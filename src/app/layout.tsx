@@ -4,7 +4,8 @@ import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { ScrollProgress } from "@/components/MotionPrimitives";
-import { COMPANY_INFO } from "@/data/corporate";
+import { MobileContactBar, SiteRuntime } from "@/components/SiteRuntime";
+import { JsonLd, organizationGraph } from "@/lib/schema";
 
 const beVietnamPro = Be_Vietnam_Pro({
   subsets: ["vietnamese", "latin"],
@@ -28,7 +29,7 @@ export const metadata: Metadata = {
     template: "%s | LATIO",
   },
   description:
-    "Công ty TNHH Truyền thông và Công nghệ LATIO (latio.com.vn) — Hệ sinh thái đa dịch vụ gồm LATIO Agency (latio.vn), LATIO Academy, LATIO Event, LATIO Tech & AI, LATIO Media và LATIO Branding đồng hành tăng trưởng cùng doanh nghiệp.",
+    "Công ty TNHH Truyền thông và Công nghệ LATIO (latio.com.vn) - Hệ sinh thái đa dịch vụ gồm LATIO Agency (latio.vn), LATIO Academy, LATIO Event, LATIO Tech & AI, LATIO Media và LATIO Branding đồng hành tăng trưởng cùng doanh nghiệp.",
   keywords: [
     "LATIO",
     "Công ty LATIO",
@@ -53,7 +54,7 @@ export const metadata: Metadata = {
         url: "/images/og-latio.jpg",
         width: 1200,
         height: 630,
-        alt: "Công ty LATIO — Hệ sinh thái Đa dịch vụ",
+        alt: "Công ty LATIO - Hệ sinh thái Đa dịch vụ",
       },
     ],
   },
@@ -68,70 +69,27 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const organizationJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: COMPANY_INFO.companyName,
-    legalName: COMPANY_INFO.legalName,
-    url: "https://latio.com.vn",
-    email: COMPANY_INFO.email,
-    telephone: "+84-868-651-224",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "86 Đoàn Văn Cừ, Phường Hòa Khánh",
-      addressLocality: "Đà Nẵng",
-      addressCountry: "VN",
-    },
-    subOrganization: [
-      {
-        "@type": "Organization",
-        name: "LATIO Agency",
-        url: "https://latio.vn",
-      },
-      {
-        "@type": "EducationalOrganization",
-        name: "LATIO Academy",
-        url: "https://latioacademy.com",
-      },
-      {
-        "@type": "Organization",
-        name: "LATIO Event",
-        url: "https://latio.com.vn/he-sinh-thai/latio-event",
-      },
-      {
-        "@type": "Organization",
-        name: "LATIO Tech & AI",
-        url: "https://latio.com.vn/he-sinh-thai/latio-tech-ai",
-      },
-      {
-        "@type": "Organization",
-        name: "LATIO Media & Studio",
-        url: "https://latio.com.vn/he-sinh-thai/latio-media",
-      },
-      {
-        "@type": "Organization",
-        name: "LATIO Branding & Design",
-        url: "https://latio.com.vn/he-sinh-thai/latio-branding",
-      },
-    ],
-  };
-
   return (
     <html
       lang="vi"
       className={`${beVietnamPro.variable} ${plusJakartaSans.variable}`}
     >
       <body className="flex min-h-screen flex-col bg-[#F6F6F3] text-[#111317] antialiased selection:bg-[#0057FF] selection:text-white">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(organizationJsonLd),
-          }}
-        />
+        <JsonLd data={organizationGraph()} />
+        <a
+          href="#noi-dung"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:rounded-lg focus:bg-[#0057FF] focus:px-4 focus:py-3 focus:font-bold focus:text-white"
+        >
+          Đến nội dung chính
+        </a>
+        <SiteRuntime />
         <ScrollProgress />
         <Navbar />
-        <main className="flex-1">{children}</main>
+        <main id="noi-dung" className="flex-1">
+          {children}
+        </main>
         <Footer />
+        <MobileContactBar />
       </body>
     </html>
   );

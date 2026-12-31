@@ -3,9 +3,12 @@ import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Phone } from "lucide-react";
+import { BlogCard } from "@/components/BlogCard";
+import { getAllPosts } from "@/lib/blog";
 import {
   CASE_STUDIES,
   CLIENT_LOGOS,
+  COMPANY_FACTS,
   COMPANY_INFO,
 } from "@/data/corporate";
 import { EditorialHero } from "@/components/EditorialHero";
@@ -17,13 +20,14 @@ import { ChronoFloor, Tilt3D } from "@/components/ChronoDepth";
 export const metadata: Metadata = pageMeta({
   title: "LATIO | Hệ sinh thái Đa dịch vụ Truyền thông, Công nghệ & AI",
   description:
-    "Công ty TNHH Truyền thông và Công nghệ LATIO tại Đà Nẵng - hệ sinh thái 6 mảng: LATIO Agency (latio.vn), Academy, Event, Tech & AI, Media và Branding đồng hành tăng trưởng cùng doanh nghiệp.",
+    "Công ty LATIO tại Đà Nẵng, thành lập 2020: hệ sinh thái 6 mảng marketing, đào tạo, sự kiện, công nghệ & AI, media và thương hiệu cho doanh nghiệp.",
   path: "/",
   absoluteTitle: true,
 });
 
 export default function HomePage() {
   const featuredWorks = CASE_STUDIES.slice(0, 4);
+  const latestPosts = getAllPosts().slice(0, 3);
 
   return (
     <div className="overflow-x-clip bg-white">
@@ -60,6 +64,20 @@ export default function HomePage() {
             ))}
           </div>
         </div>
+      </section>
+
+      {/* Con số đã công bố */}
+      <section aria-label="LATIO qua con số" className="bg-white">
+        <dl className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-8 px-4 py-14 sm:px-6 md:grid-cols-5 lg:py-16">
+          {COMPANY_FACTS.map((f) => (
+            <div key={f.label} className="flex flex-col-reverse justify-end">
+              <dt className="mt-1.5 text-sm leading-snug text-[#555B66]">{f.label}</dt>
+              <dd className="font-display text-3xl font-extrabold tracking-[-0.03em] text-[#111317] sm:text-4xl">
+                {f.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
       {/* 3. SPACIOUS SWISS EDITORIAL ECOSYSTEM INDEX */}
@@ -129,6 +147,11 @@ export default function HomePage() {
                   </div>
                   <div className="mt-4 flex items-start justify-between gap-4 px-1">
                     <div>
+                      {project.results && (
+                        <p className="mb-1.5 text-base font-bold text-[#0057FF]">
+                          {project.results[0].value} {project.results[0].label}
+                        </p>
+                      )}
                       <p className="text-xs font-semibold text-[#6B7280]">
                         {project.client} · {project.industry}
                       </p>
@@ -147,6 +170,85 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Ba lối vào theo nhu cầu */}
+      <section className="border-t border-[#ECEEF2] bg-[#F8F8F6] py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <h2 className="max-w-3xl font-display text-4xl font-extrabold tracking-[-0.03em] text-[#111317] sm:text-5xl">
+            Bạn đến LATIO vì điều gì?
+          </h2>
+          <div className="mt-12 grid gap-5 lg:grid-cols-12">
+            <Link
+              href="/chan-doan"
+              className="group flex min-h-64 flex-col justify-between rounded-2xl bg-[#0057FF] p-7 text-white transition-colors hover:bg-[#0044CC] sm:p-9 lg:col-span-6"
+            >
+              <div>
+                <h3 className="font-display text-2xl font-extrabold sm:text-3xl">
+                  Marketing chưa ra khách, chưa biết sửa từ đâu
+                </h3>
+                <p className="mt-3 max-w-md text-base leading-relaxed text-white/85">
+                  Trả lời 8 câu hỏi, xem ngay phần đang nghẽn và ba việc tự làm được trong tuần này.
+                </p>
+              </div>
+              <span className="mt-8 inline-flex items-center gap-2 text-base font-bold">
+                Làm bài chẩn đoán
+                <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+              </span>
+            </Link>
+            {[
+              {
+                href: "/ho-so-nang-luc",
+                title: "Cần xem năng lực trước khi gặp",
+                text: "Pháp lý, dịch vụ và dự án có số liệu trong một trang.",
+                cta: "Mở hồ sơ năng lực",
+              },
+              {
+                href: "/hop-tac",
+                title: "Muốn hợp tác hoặc đầu tư",
+                text: "Năm hình thức, ghi rõ mỗi bên góp gì và nhận gì.",
+                cta: "Xem cách hợp tác",
+              },
+            ].map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="group flex flex-col justify-between rounded-2xl border border-[#E2E4E9] bg-white p-7 transition-colors hover:border-[#0057FF] lg:col-span-3"
+              >
+                <div>
+                  <h3 className="font-display text-xl font-extrabold text-[#111317]">{item.title}</h3>
+                  <p className="mt-2.5 text-base leading-relaxed text-[#555B66]">{item.text}</p>
+                </div>
+                <span className="mt-8 inline-flex items-center gap-2 text-sm font-bold text-[#0057FF]">
+                  {item.cta}
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Bài mới từ blog */}
+      {latestPosts.length > 0 && (
+        <section className="bg-white py-20 sm:py-28">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6">
+            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <h2 className="font-display text-4xl font-extrabold tracking-[-0.03em] text-[#111317] sm:text-5xl">
+                Mỗi ngày một bài thực chiến
+              </h2>
+              <Link href="/blog" className="inline-flex items-center gap-1.5 text-sm font-bold text-[#111317] hover:text-[#0057FF]">
+                Xem tất cả bài viết
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+            <div className="mt-10 grid gap-6 md:grid-cols-3">
+              {latestPosts.map((post) => (
+                <BlogCard key={post.slug} post={post} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* 5. MINIMALIST PRESTIGE CLOSING CTA */}
       <section className="relative overflow-hidden bg-[#020510] py-24 text-white sm:py-28">
