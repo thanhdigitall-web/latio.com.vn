@@ -164,7 +164,9 @@
       "category": "video-media",
       "title": "Kịch bản video TikTok 30 giây: công thức 3 giây đầu giữ chân người xem",
       "keyword": "kịch bản video tiktok",
-      "status": "todo"
+      "status": "done",
+      "slug": "kich-ban-video-tiktok-30-giay",
+      "date": "2026-12-31"
     },
     {
       "category": "video-media",
@@ -308,6 +310,36 @@
       "category": "thuong-hieu-thiet-ke",
       "title": "Giọng nói thương hiệu (brand voice): cách xây dựng để nội dung nhất quán",
       "keyword": "giọng nói thương hiệu",
+      "status": "todo"
+    },
+    {
+      "category": "video-media",
+      "title": "Quay video giới thiệu doanh nghiệp: chuẩn bị gì trước ngày quay",
+      "keyword": "video giới thiệu doanh nghiệp",
+      "status": "todo"
+    },
+    {
+      "category": "video-media",
+      "title": "Dựng video ngắn bằng CapCut: quy trình hậu kỳ 30 phút cho cửa hàng",
+      "keyword": "dựng video bằng capcut",
+      "status": "todo"
+    },
+    {
+      "category": "video-media",
+      "title": "Video review khách sạn và resort: cách quay để khách đặt phòng trực tiếp",
+      "keyword": "video review khách sạn",
+      "status": "todo"
+    },
+    {
+      "category": "video-media",
+      "title": "Livestream bán hàng cho doanh nghiệp nhỏ: kịch bản 60 phút và đội 3 người",
+      "keyword": "kịch bản livestream bán hàng",
+      "status": "todo"
+    },
+    {
+      "category": "video-media",
+      "title": "Đo hiệu quả video ngắn: đọc chỉ số giữ chân và tỷ lệ xem hết",
+      "keyword": "đo hiệu quả video ngắn",
       "status": "todo"
     }
   ]
