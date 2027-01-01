@@ -200,7 +200,9 @@
       "category": "su-kien-trai-nghiem",
       "title": "Tổ chức workshop thương hiệu: định dạng nhỏ, hiệu quả lớn",
       "keyword": "tổ chức workshop",
-      "status": "todo"
+      "status": "done",
+      "slug": "to-chuc-workshop-thuong-hieu",
+      "date": "2027-01-01"
     },
     {
       "category": "su-kien-trai-nghiem",
@@ -212,6 +214,36 @@
       "category": "su-kien-trai-nghiem",
       "title": "Brand activation tại điểm bán: cách thu hút khách và đo hiệu quả",
       "keyword": "brand activation",
+      "status": "todo"
+    },
+    {
+      "category": "su-kien-trai-nghiem",
+      "title": "Sự kiện tri ân khách hàng cuối năm: kịch bản gọn cho doanh nghiệp nhỏ",
+      "keyword": "sự kiện tri ân khách hàng",
+      "status": "todo"
+    },
+    {
+      "category": "su-kien-trai-nghiem",
+      "title": "Hội nghị khách hàng B2B: cách mời đúng người và chốt hợp đồng sau sự kiện",
+      "keyword": "hội nghị khách hàng",
+      "status": "todo"
+    },
+    {
+      "category": "su-kien-trai-nghiem",
+      "title": "Sự kiện cộng đồng cho thương hiệu địa phương: gắn kết thay vì quảng cáo",
+      "keyword": "sự kiện cộng đồng",
+      "status": "todo"
+    },
+    {
+      "category": "su-kien-trai-nghiem",
+      "title": "Booth hội chợ triển lãm: thiết kế gian hàng thu hút và thu lead hiệu quả",
+      "keyword": "booth hội chợ triển lãm",
+      "status": "todo"
+    },
+    {
+      "category": "su-kien-trai-nghiem",
+      "title": "Đo lường hiệu quả sự kiện: các chỉ số ROI doanh nghiệp nên theo dõi",
+      "keyword": "đo lường hiệu quả sự kiện",
       "status": "todo"
     },
     {
