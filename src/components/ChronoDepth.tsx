@@ -160,7 +160,7 @@ export function ChronoGyroscope({
         {/* Biểu tượng trung tâm nổi lên phía trước */}
         <div style={{ transform: "translateZ(70px)" }} className="relative z-10 flex flex-col items-center">
           {emblem}
-          <p className="mt-4 font-mono text-xs font-semibold uppercase tracking-[0.32em] text-[#F2D591]/85">
+          <p className="max-sm:hidden mt-4 font-mono text-xs font-semibold uppercase tracking-[0.32em] text-[#F2D591]/85">
             Est. 2020 · ∞
           </p>
         </div>

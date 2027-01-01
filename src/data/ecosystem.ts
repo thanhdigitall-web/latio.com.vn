@@ -1,8 +1,3 @@
-export interface DivisionMetric {
-  value: string;
-  label: string;
-}
-
 export interface DivisionService {
   title: string;
   description: string;
@@ -26,7 +21,6 @@ export interface Division {
   accentTo: string;
   badgeColor: string;
   featured: boolean;
-  metrics: DivisionMetric[];
   highlights: string[];
   services: DivisionService[];
   idealFor: string[];
@@ -53,11 +47,6 @@ export const DIVISIONS: Division[] = [
     accentTo: "#4F46E5",
     badgeColor: "bg-blue-50 text-blue-700 border-blue-200",
     featured: true,
-    metrics: [
-      { value: "300+", label: "Doanh nghiệp đồng hành" },
-      { value: "3.8x", label: "ROAS trung bình chiến dịch" },
-      { value: "45%", label: "Tối ưu chi phí vận hành nhờ AI" },
-    ],
     highlights: [
       "Phòng Marketing Thuê Ngoài trọn gói",
       "Performance Ads (Facebook, TikTok, Google)",
@@ -72,7 +61,7 @@ export const DIVISIONS: Division[] = [
         deliverables: [
           "Chiến lược tăng trưởng tổng thể theo quý",
           "Đội ngũ chuyên trách: Strategy, Content, Design, Ads",
-          "Dashboard báo cáo hiệu quả thời gian thực",
+          "Báo cáo kết quả định kỳ, minh bạch",
         ],
       },
       {
@@ -133,11 +122,6 @@ export const DIVISIONS: Division[] = [
     accentTo: "#7C3AED",
     badgeColor: "bg-indigo-50 text-indigo-700 border-indigo-200",
     featured: true,
-    metrics: [
-      { value: "5.000+", label: "Học viên & nhân sự đã đào tạo" },
-      { value: "40+", label: "Chương trình In-house doanh nghiệp" },
-      { value: "96%", label: "Tỷ lệ ứng dụng thực tế sau khóa học" },
-    ],
     highlights: [
       "Đào tạo AI ứng dụng cho Doanh nghiệp",
       "Thực chiến Facebook & TikTok Ads",
@@ -148,7 +132,7 @@ export const DIVISIONS: Division[] = [
       {
         title: "Đào tạo In-house AI & Digital cho Doanh nghiệp",
         description:
-          "Thiết kế giáo trình may đo riêng theo ngành hàng và quy trình vận hành thực tế của từng công ty, giúp đội ngũ tăng gấp 2-3 lần hiệu suất.",
+          "Thiết kế giáo trình may đo riêng theo ngành hàng và quy trình vận hành thực tế của từng công ty, giúp đội ngũ áp dụng được ngay vào việc hằng ngày.",
         deliverables: [
           "Khảo sát năng lực nhân sự & thiết kế khung đào tạo",
           "Workshop thực hành trực tiếp trên case của doanh nghiệp",
@@ -162,7 +146,7 @@ export const DIVISIONS: Division[] = [
         deliverables: [
           "Tư duy xây dựng quy trình AI Workflow chuẩn",
           "Thực hành 100% dự án thật có mentor sửa bài",
-          "Cập nhật công nghệ & cộng đồng hỗ trợ trọn đời",
+          "Cập nhật công cụ mới & cộng đồng học viên hỗ trợ",
         ],
       },
       {
@@ -200,23 +184,18 @@ export const DIVISIONS: Division[] = [
     slug: "latio-event",
     name: "LATIO Event",
     shortName: "Event",
-    domainLabel: "event.latio.com.vn",
+    domainLabel: "Sự kiện",
     category: "Sự kiện & Trải nghiệm Thương hiệu",
     tagline: "Tổ chức Sự kiện, Activation & Trải nghiệm Thương hiệu Đẳng cấp",
     summary:
       "Kiến tạo không gian sự kiện sáng tạo, hội nghị doanh nghiệp, lễ ra mắt sản phẩm và chiến dịch activation kết hợp công nghệ trình chiếu hiện đại và truyền thông đa kênh.",
     heroDescription:
-      "LATIO Event kiến tạo những điểm chạm thực tế đầy cảm xúc — nơi câu chuyện thương hiệu bước ra khỏi màn hình để kết nối trực tiếp với khách hàng, đối tác và truyền thông với độ chỉn chu tuyệt đối.",
+      "LATIO Event kiến tạo những điểm chạm thực tế đầy cảm xúc - nơi câu chuyện thương hiệu bước ra khỏi màn hình để kết nối trực tiếp với khách hàng, đối tác và truyền thông với độ chỉn chu tuyệt đối.",
     image: "/images/unit-event.svg",
     accentFrom: "#0284C7",
     accentTo: "#2563EB",
     badgeColor: "bg-sky-50 text-sky-700 border-sky-200",
     featured: true,
-    metrics: [
-      { value: "120+", label: "Sự kiện & Activation quy mô lớn" },
-      { value: "50K+", label: "Khách tham dự trực tiếp" },
-      { value: "100%", label: "Chuẩn tiến độ & an toàn vận hành" },
-    ],
     highlights: [
       "Hội nghị, Hội thảo & Gala Doanh nghiệp",
       "Lễ Ra mắt Thương hiệu & Sản phẩm",
@@ -259,8 +238,8 @@ export const DIVISIONS: Division[] = [
         description:
           "Kết hợp sự kiện offline cùng livestream đa nền tảng và chiến dịch digital trước - trong - sau sự kiện để nhân rộng sức lan tỏa.",
         deliverables: [
-          "Hệ thống livestream đa góc máy chuẩn truyền hình",
-          "Sản xuất Recap Film nhanh trong 24 giờ",
+          "Livestream đa góc máy trên các nền tảng",
+          "Sản xuất Recap Film sau sự kiện",
           "Chiến dịch PR & Social Ads khuếch đại độ phủ",
         ],
       },
@@ -279,23 +258,18 @@ export const DIVISIONS: Division[] = [
     slug: "latio-tech-ai",
     name: "LATIO Tech & AI",
     shortName: "Tech & AI",
-    domainLabel: "tech.latio.com.vn",
+    domainLabel: "Công nghệ",
     category: "Công nghệ & AI Automation",
     tagline: "Hạ tầng Công nghệ, AI Automation & Nền tảng Số Doanh nghiệp",
     summary:
       "Thiết kế hệ thống tự động hóa AI, phát triển Website/WebApp hiệu năng cao, trợ lý AI chăm sóc khách hàng và giải pháp dữ liệu CRM giúp doanh nghiệp vận hành tinh gọn.",
     heroDescription:
-      "LATIO Tech & AI là động cơ công nghệ đứng sau toàn bộ hệ sinh thái LATIO. Chúng tôi xây dựng những nền tảng số bền vững và hệ thống tự động hóa thông minh giúp doanh nghiệp tiết kiệm hàng nghìn giờ vận hành mỗi năm.",
+      "LATIO Tech & AI là động cơ công nghệ đứng sau toàn bộ hệ sinh thái LATIO. Chúng tôi xây dựng những nền tảng số bền vững và hệ thống tự động hóa thông minh giúp doanh nghiệp bớt việc thủ công và vận hành gọn hơn.",
     image: "/images/unit-tech-ai.svg",
     accentFrom: "#6366F1",
     accentTo: "#9333EA",
     badgeColor: "bg-violet-50 text-violet-700 border-violet-200",
     featured: true,
-    metrics: [
-      { value: "80+", label: "Hệ thống Web & AI triển khai" },
-      { value: "99.9%", label: "Uptime nền tảng doanh nghiệp" },
-      { value: "24/7", label: "AI Agent chăm sóc khách hàng" },
-    ],
     highlights: [
       "AI Agent & Tự động hóa Quy trình (n8n, Make, API)",
       "Phát triển Website tập đoàn & WebApp cao cấp",
@@ -310,7 +284,7 @@ export const DIVISIONS: Division[] = [
         deliverables: [
           "Huấn luyện AI theo kho tri thức độc quyền doanh nghiệp",
           "Luồng tự động hóa đồng bộ lead, báo giá & nhắc lịch",
-          "Giảm 60-70% tải công việc lặp lại cho đội CSKH/Sales",
+          "Giảm việc lặp lại cho đội CSKH và Sales",
         ],
       },
       {
@@ -319,7 +293,7 @@ export const DIVISIONS: Division[] = [
           "Xây dựng website hiện đại trên nền tảng Next.js/React đạt chuẩn Core Web Vitals, bảo mật cao, tối ưu SEO kỹ thuật và dễ dàng mở rộng.",
         deliverables: [
           "Thiết kế UI/UX độc bản theo nhận diện thương hiệu",
-          "Tốc độ tải siêu nhanh, tương thích hoàn hảo mọi thiết bị",
+          "Tốc độ tải nhanh, hiển thị tốt trên mọi thiết bị",
           "Hệ thống quản trị nội dung (CMS) linh hoạt, thân thiện",
         ],
       },
@@ -348,7 +322,7 @@ export const DIVISIONS: Division[] = [
     slug: "latio-media",
     name: "LATIO Media & Studio",
     shortName: "Media",
-    domainLabel: "media.latio.com.vn",
+    domainLabel: "Sản xuất",
     category: "Sản xuất Hình ảnh & Phim Ảnh",
     tagline: "Sản xuất TVC, Phim Doanh nghiệp & Hệ thống Video Đa nền tảng",
     summary:
@@ -360,16 +334,11 @@ export const DIVISIONS: Division[] = [
     accentTo: "#6366F1",
     badgeColor: "bg-cyan-50 text-cyan-700 border-cyan-200",
     featured: false,
-    metrics: [
-      { value: "1.200+", label: "Video thương mại & TVC đã xuất xưởng" },
-      { value: "85M+", label: "Lượt xem tự nhiên trên nền tảng số" },
-      { value: "4K/6K", label: "Chuẩn sản xuất thiết bị điện ảnh" },
-    ],
     highlights: [
       "TVC Quảng cáo & Viral Campaign Film",
       "Phim Doanh nghiệp (Corporate Profile Film)",
       "Dây chuyền Video ngắn TikTok / Reels / Shorts",
-      "Nhiếp ảnh Thương mại & Studio Livestream",
+      "Nhiếp ảnh Thương mại & Livestream",
     ],
     services: [
       {
@@ -378,7 +347,7 @@ export const DIVISIONS: Division[] = [
           "Xây dựng kịch bản sáng tạo, tiền kỳ, bấm máy với thiết bị chuẩn điện ảnh và hậu kỳ màu sắc/âm thanh sắc sảo nâng tầm vị thế thương hiệu.",
         deliverables: [
           "Ý tưởng sáng tạo, Storyboard & Shooting Board chi tiết",
-          "Đội ngũ đạo diễn, DOP, ánh sáng & thiết bị 4K/6K",
+          "Đội ngũ quay, ánh sáng & thiết bị phù hợp quy mô dự án",
           "Hậu kỳ dựng phim, VFX, Color Grading & Sound Design",
         ],
       },
@@ -393,13 +362,13 @@ export const DIVISIONS: Division[] = [
         ],
       },
       {
-        title: "Nhiếp ảnh Thương mại, Lookbook & Livestream Studio",
+        title: "Nhiếp ảnh Thương mại, Lookbook & Livestream",
         description:
           "Chụp ảnh sản phẩm, không gian kiến trúc, chân dung ban lãnh đạo và thiết lập vận hành phiên livestream thương mại chuyên nghiệp.",
         deliverables: [
           "Concept Art Direction & Styling đạo cụ",
           "Chỉnh sửa hậu kỳ chuẩn in ấn & thương mại điện tử",
-          "Phòng thu Livestream ánh sáng chuẩn studio",
+          "Thiết lập phiên livestream tại điểm bán hoặc sự kiện",
         ],
       },
     ],
@@ -417,23 +386,18 @@ export const DIVISIONS: Division[] = [
     slug: "latio-branding",
     name: "LATIO Branding & Design",
     shortName: "Branding",
-    domainLabel: "branding.latio.com.vn",
+    domainLabel: "Thương hiệu",
     category: "Chiến lược & Thiết kế Thương hiệu",
     tagline: "Chiến lược Thương hiệu, Bộ Nhận diện & Hệ thống Thiết kế Độc bản",
     summary:
       "Định hình bản sắc thương hiệu khác biệt và trường tồn thông qua tư vấn định vị, thiết kế hệ thống nhận diện đồng bộ, bao bì sản phẩm và Brand Guideline chuẩn quốc tế.",
     heroDescription:
-      "LATIO Branding & Design xây dựng nền móng bản sắc vững chắc trước khi doanh nghiệp tăng tốc truyền thông — giúp thương hiệu được nhận diện tức thì, ghi nhớ sâu sắc và nâng cao biên lợi nhuận.",
+      "LATIO Branding & Design xây dựng nền móng bản sắc vững chắc trước khi doanh nghiệp tăng tốc truyền thông - giúp thương hiệu được nhận diện tức thì, ghi nhớ sâu sắc và nâng cao biên lợi nhuận.",
     image: "/images/unit-branding.svg",
     accentFrom: "#1E40AF",
     accentTo: "#4338CA",
     badgeColor: "bg-slate-100 text-slate-800 border-slate-300",
     featured: false,
-    metrics: [
-      { value: "150+", label: "Bộ nhận diện thương hiệu hoàn thiện" },
-      { value: "18+", label: "Lĩnh vực & ngành hàng chuyên sâu" },
-      { value: "100%", label: "Bàn giao chuẩn đăng ký bảo hộ" },
-    ],
     highlights: [
       "Chiến lược Định vị & Tái định vị Thương hiệu",
       "Thiết kế Logo & Hệ thống Nhận diện Đồng bộ",

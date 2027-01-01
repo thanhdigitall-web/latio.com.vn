@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "typecheck": "tsc --noEmit",
+    "check": "node scripts/check-content.mjs",
+    "check:site": "node scripts/check-site.mjs"
   },
   "dependencies": {
     "framer-motion": "^15.0.1",

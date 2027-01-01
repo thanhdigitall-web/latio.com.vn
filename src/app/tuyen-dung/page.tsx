@@ -44,12 +44,12 @@ export default function CareersPage() {
                 </p>
               </div>
               <a
-                href={`mailto:${COMPANY_INFO.email}?subject=${encodeURIComponent(
+                href={`mailto:${COMPANY_INFO.careersEmail}?subject=${encodeURIComponent(
                   "[Open Application] Ứng tuyển Công ty LATIO"
                 )}`}
                 className="inline-flex shrink-0 items-center justify-center rounded-lg bg-[#0057FF] px-6 py-3.5 text-sm font-bold text-white transition-colors hover:bg-[#1D6BFF]"
               >
-                Gửi CV: {COMPANY_INFO.email}
+                Gửi CV: {COMPANY_INFO.careersEmail}
               </a>
             </div>
           </div>

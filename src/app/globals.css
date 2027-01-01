@@ -44,6 +44,9 @@ h1, h2, h3, h4, .font-display {
   font-family: var(--font-display);
 }
 
+/* Chia dòng tiêu đề cân, không rớt một chữ lẻ xuống cuối */
+h1, h2, h3 { text-wrap: balance; }
+
 /* Living daylight & architectural drafting animations */
 @keyframes silkDriftA {
   0%, 100% {
@@ -340,3 +343,15 @@ h1, h2, h3, h4, .font-display {
 .blog-prose th, .blog-prose td { padding: 0.75em 1em; border-bottom: 1px solid #E2E4E9; vertical-align: top; }
 .blog-prose tr:last-child td { border-bottom: 0; }
 .blog-prose summary::-webkit-details-marker { display: none; }
+
+/* ===== In / lưu PDF hồ sơ năng lực ===== */
+@media print {
+  @page { size: A4; margin: 16mm 15mm; }
+  html { font-size: 10.5pt; background: #fff; }
+  body { background: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .no-print { display: none !important; }
+  .avoid-break { break-inside: avoid; }
+  main section { padding-block: 5.5mm !important; }
+  main header { padding-bottom: 6mm !important; }
+  h2, h3 { break-after: avoid; }
+}

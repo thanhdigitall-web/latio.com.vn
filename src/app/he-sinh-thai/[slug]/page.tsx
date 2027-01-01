@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
-import { pageMeta } from "@/lib/seo";
+import { pageMeta, SITE_URL } from "@/lib/seo";
+import { breadcrumb, JsonLd, ORG_ID } from "@/lib/schema";
+import { getAllPosts } from "@/lib/blog";
+import { BlogCard } from "@/components/BlogCard";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -52,8 +55,31 @@ export default async function DivisionDetailPage({ params }: DivisionPageProps) 
   );
   const otherDivisions = DIVISIONS.filter((d) => d.slug !== division.slug);
 
+  const path = `/he-sinh-thai/${division.slug}`;
+  const posts = getAllPosts()
+    .filter((post) => post.category.division.href === path)
+    .slice(0, 3);
+
   return (
     <div>
+      <JsonLd
+        data={[
+          breadcrumb([
+            { name: "Hệ sinh thái", path: "/he-sinh-thai" },
+            { name: division.name, path },
+          ]),
+          ...division.services.map((service) => ({
+            "@context": "https://schema.org",
+            "@type": "Service",
+            name: service.title,
+            description: service.description,
+            serviceType: division.category,
+            provider: { "@id": ORG_ID },
+            areaServed: ["Đà Nẵng", "Huế", "Hội An", "Việt Nam"],
+            url: `${SITE_URL}${path}`,
+          })),
+        ]}
+      />
       <PageHeroShell title={division.name}>
         <Link
           href="/he-sinh-thai"
@@ -230,6 +256,21 @@ export default async function DivisionDetailPage({ params }: DivisionPageProps) 
           </div>
         </div>
       </section>
+
+      {posts.length > 0 && (
+        <section className="border-b border-[#E2E4E9] bg-white py-18">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6">
+            <h2 className="font-display text-2xl font-extrabold text-[#111317] sm:text-3xl">
+              Kiến thức từ {division.name}
+            </h2>
+            <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {posts.map((post) => (
+                <BlogCard key={post.slug} post={post} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Related Real Projects */}
       {relatedProjects.length > 0 && (

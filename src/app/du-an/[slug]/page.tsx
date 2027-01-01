@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { pageMeta } from "@/lib/seo";
+import { pageMeta, SITE_URL } from "@/lib/seo";
+import { breadcrumb, JsonLd, ORG_ID } from "@/lib/schema";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -30,7 +31,7 @@ export async function generateMetadata({
   if (!project) return { title: "Không tìm thấy dự án" };
 
   return pageMeta({
-    title: `Dự án ${project.client}`,
+    title: `${project.client}: ${project.scopeLabel.split(" • ")[0]}`,
     description: project.summary,
     path: `/du-an/${project.slug}`,
     image: project.image,
@@ -47,13 +48,33 @@ export default async function ProjectDetailPage({ params }: ProjectDetailProps) 
     notFound();
   }
 
-  const otherProjects = CASE_STUDIES.filter((p) => p.slug !== project.slug).slice(
-    0,
-    3
-  );
+  // Ưu tiên dự án cùng ngành, rồi mới đến dự án khác
+  const otherProjects = CASE_STUDIES.filter((p) => p.slug !== project.slug)
+    .sort((a, b) => Number(b.industry === project.industry) - Number(a.industry === project.industry))
+    .slice(0, 3);
 
   return (
     <div className="bg-[#F6F6F3]">
+      <JsonLd
+        data={[
+          breadcrumb([
+            { name: "Dự án", path: "/du-an" },
+            { name: project.client, path: `/du-an/${project.slug}` },
+          ]),
+          {
+            "@context": "https://schema.org",
+            "@type": "CreativeWork",
+            name: project.title,
+            description: project.summary,
+            url: `${SITE_URL}/du-an/${project.slug}`,
+            image: new URL(project.image, SITE_URL).href,
+            creator: { "@id": ORG_ID },
+            about: { "@type": "Organization", name: project.client },
+            locationCreated: project.location,
+            inLanguage: "vi-VN",
+          },
+        ]}
+      />
       {/* Header */}
       <section className="relative overflow-hidden border-b border-[#E2E4E9] bg-studio-canvas py-12 sm:py-16">
         <StudioBackground variant="light" interactive />
@@ -122,9 +143,34 @@ export default async function ProjectDetailPage({ params }: ProjectDetailProps) 
             <ProjectLightbox
               src={project.image}
               alt={project.title}
-              caption={`${project.client} — ${project.scopeLabel}`}
+              caption={`${project.client} - ${project.scopeLabel}`}
             />
           </Reveal>
+
+          {project.results && (
+            <section aria-labelledby="ket-qua" className="mt-8 rounded-2xl bg-[#0057FF] p-6 text-white sm:p-9">
+              <h2 id="ket-qua" className="font-display text-xl font-extrabold">
+                Kết quả {project.resultPeriod && <span className="font-semibold text-white/85">({project.resultPeriod})</span>}
+              </h2>
+              <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-7 lg:grid-cols-4">
+                {project.results.map((r) => (
+                  <div key={r.label} className="flex flex-col-reverse justify-end">
+                    <dt className="mt-1.5 text-sm leading-snug text-white/85">{r.label}</dt>
+                    <dd className="font-display text-3xl font-extrabold tracking-[-0.02em] sm:text-4xl">{r.value}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-white/25 pt-4 text-sm text-white/85">
+                <span>Nguồn: {project.resultSource}</span>
+                {project.caseUrl && (
+                  <a href={project.caseUrl} target="_blank" rel="noopener" className="inline-flex items-center gap-1 font-bold text-white underline underline-offset-4">
+                    Số liệu chi tiết trên latio.vn
+                    <ArrowUpRight className="h-4 w-4" />
+                  </a>
+                )}
+              </p>
+            </section>
+          )}
 
           {/* Editorial Breakdown */}
           <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12">
@@ -166,6 +212,22 @@ export default async function ProjectDetailPage({ params }: ProjectDetailProps) 
                   ))}
                 </ul>
               </Reveal>
+
+              {project.gallery && (
+                <section aria-labelledby="hinh-anh">
+                  <h2 id="hinh-anh" className="font-display text-2xl font-extrabold text-[#111317]">
+                    Hình ảnh thực tế
+                  </h2>
+                  <div className="mt-5 space-y-6">
+                    {project.gallery.map((g) => (
+                      <figure key={g.src} className="overflow-hidden rounded-2xl border border-[#E2E4E9] bg-white">
+                        <img src={g.src} alt={`${g.caption} - ${project.client}`} loading="lazy" decoding="async" className="w-full" />
+                        <figcaption className="px-5 py-3.5 text-sm font-medium text-[#555B66]">{g.caption}</figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                </section>
+              )}
             </div>
 
             {/* Sidebar Meta & CTA */}

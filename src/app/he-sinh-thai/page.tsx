@@ -23,7 +23,7 @@ export default function EcosystemPage() {
             6 Mảng Dịch vụ <span className="text-[#0057FF]">Chuyên biệt</span>
           </>
         }
-        description="Mỗi mảng dịch vụ được vận hành chuyên sâu trong lĩnh vực riêng — từ latio.vn (Digital Agency), LATIO Academy, LATIO Event đến Tech, Media và Branding — cùng chia sẻ chuẩn mực thẩm mỹ và quy trình quản trị thống nhất."
+        description="Mỗi mảng dịch vụ được vận hành chuyên sâu trong lĩnh vực riêng - từ latio.vn (Digital Agency), LATIO Academy, LATIO Event đến Tech, Media và Branding - cùng chia sẻ chuẩn mực thẩm mỹ và quy trình quản trị thống nhất."
       />
 
       <section className="bg-[#F6F6F3] py-16 sm:py-22">
@@ -136,7 +136,7 @@ export default function EcosystemPage() {
               Các mảng dịch vụ mới đang được phát triển
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-neutral-400">
-              Công ty LATIO định hướng phát triển hệ sinh thái mở — sẵn sàng
+              Công ty LATIO định hướng phát triển hệ sinh thái mở - sẵn sàng
               tích hợp thêm các mảng dịch vụ bổ trợ nhằm phục vụ trọn vẹn nhu
               cầu kinh doanh của khách hàng.
             </p>

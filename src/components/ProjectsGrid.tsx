@@ -198,7 +198,7 @@ export function ProjectsGrid() {
               transition={{ duration: 0.35, delay: idx * 0.04 }}
               className="group flex flex-col overflow-hidden rounded-2xl border border-[#E2E4E9] bg-white transition-all duration-300 hover:-translate-y-1 hover:border-[#0057FF]/50 hover:shadow-xl hover:shadow-black/[0.05]"
             >
-              {/* Crisp Framed 16:9 Portfolio Image — Zero Overlays Obscuring Work */}
+              {/* Crisp Framed 16:9 Portfolio Image - Zero Overlays Obscuring Work */}
               <div className="relative border-b border-[#E2E4E9] bg-[#F6F6F3] p-3.5 sm:p-4">
                 <div className="relative overflow-hidden rounded-xl border border-[#E2E4E9] bg-white">
                   <Link href={`/du-an/${project.slug}`} className="block">
@@ -319,7 +319,7 @@ export function ProjectsGrid() {
               <div className="flex flex-wrap items-center justify-between gap-4 px-2 pt-3">
                 <div>
                   <p className="font-display text-sm font-bold text-[#111317]">
-                    {previewProject.client} — {previewProject.scopeLabel}
+                    {previewProject.client} - {previewProject.scopeLabel}
                   </p>
                   <p className="text-xs text-[#6B7280]">
                     {previewProject.industry} • {previewProject.location}

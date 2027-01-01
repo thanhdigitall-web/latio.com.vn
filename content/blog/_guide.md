@@ -50,7 +50,7 @@ sources:                 # bắt buộc khi bài có số liệu bên ngoài
 3. Ít nhất **1 bảng so sánh** hoặc **1 danh sách bước có đánh số**.
 4. Ít nhất **1 ví dụ thực tế** gắn với doanh nghiệp/ngành ở Đà Nẵng - Huế - Hội An (có thể ẩn tên khách hàng). Không bịa tên khách hàng, không bịa kết quả.
 5. **Mục "Checklist áp dụng ngay"** hoặc "Bắt đầu từ đâu" trước phần kết.
-6. **2-4 liên kết nội bộ**: tới trang đơn vị liên quan (`/he-sinh-thai/...`), `/du-an`, `/lien-he` hoặc bài blog cũ cùng chủ đề (`/blog/<slug>`). Có thể dẫn sang https://latio.vn khi nói về dịch vụ marketing.
+6. **2-4 liên kết nội bộ**: tới trang đơn vị liên quan (`/he-sinh-thai/...`), `/du-an`, `/lien-he` hoặc bài blog cũ cùng chủ đề (`/blog/<slug>`). Bài về vấn đề marketing của chủ doanh nghiệp nên dẫn tới `/chan-doan` (bài tự chẩn đoán 8 câu). Có thể dẫn sang https://latio.vn khi nói về dịch vụ marketing.
 7. Không viết H1 trong thân bài (tiêu đề đã là H1). Không lặp lại khối FAQ trong thân bài - FAQ nằm ở frontmatter.
 
 ## 4. Chuẩn SEO
@@ -66,7 +66,7 @@ sources:                 # bắt buộc khi bài có số liệu bên ngoài
 - Số liệu bên ngoài phải lấy từ nguồn tra cứu được (báo cáo, trang chính thức), ghi năm, và đưa vào `sources`. Không có nguồn thì không dùng số.
 - Định nghĩa thuật ngữ ngay lần đầu xuất hiện bằng một câu "X là...".
 - Nêu rõ thực thể: "Công ty LATIO", "LATIO Agency", "Đà Nẵng" - giúp AI gắn kiến thức với thương hiệu.
-- Kinh nghiệm thật của LATIO được dùng: hoạt động từ 2020, hơn 300 fanpage đã triển khai, năng lực khoảng 300 video/tháng, quản lý ngân sách quảng cáo đến 35 tỷ/tháng, khách hàng tại Đà Nẵng - Huế - Hội An.
+- Kinh nghiệm thật của LATIO được dùng: hoạt động từ 2020, hơn 100 doanh nghiệp thuộc hơn 20 ngành nghề, hơn 300 fanpage đã triển khai, năng lực khoảng 300 video/tháng, quản lý ngân sách quảng cáo đến 35 tỷ/tháng, khách hàng tại Đà Nẵng - Huế - Hội An. Kết quả dự án BOSS Đà Nẵng, PK Door, MADE & Meihui, Ghế Cộng được dùng đúng con số trong `src/data/corporate.ts`, kèm giai đoạn và liên kết `/du-an/<slug>`.
 
 ## 6. Giọng văn
 
@@ -83,4 +83,5 @@ sources:                 # bắt buộc khi bài có số liệu bên ngoài
 - [ ] 2-4 liên kết nội bộ hoạt động.
 - [ ] Mọi số liệu ngoài có nguồn trong `sources`.
 - [ ] Không có ký tự "—".
+- [ ] `npm run check` không có lỗi ✗.
 - [ ] `npm run build` chạy thành công.

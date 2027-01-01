@@ -51,7 +51,7 @@ export default function AboutPage() {
               </h2>
               <p className="mt-4 text-base leading-relaxed text-neutral-300">
                 Trở thành hệ sinh thái dịch vụ Truyền thông, Công nghệ và Trải
-                nghiệm Thương hiệu uy tín hàng đầu — nơi doanh nghiệp có thể tìm
+                nghiệm Thương hiệu uy tín hàng đầu - nơi doanh nghiệp có thể tìm
                 thấy giải pháp tăng trưởng thực chất, đồng bộ và dài hạn.
               </p>
             </Reveal>
@@ -69,7 +69,7 @@ export default function AboutPage() {
               <p className="mt-4 text-base leading-relaxed text-[#555B66]">
                 Kết hợp tư duy sáng tạo bài bản cùng ứng dụng công nghệ thực tế
                 vào hoạt động marketing, sự kiện, thương hiệu và đào tạo nhân sự
-                — giúp doanh nghiệp tối ưu chi phí vận hành và nâng cao năng lực
+                - giúp doanh nghiệp tối ưu chi phí vận hành và nâng cao năng lực
                 cạnh tranh bền vững.
               </p>
             </Reveal>

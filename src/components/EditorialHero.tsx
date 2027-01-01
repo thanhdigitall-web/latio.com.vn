@@ -69,7 +69,7 @@ export function EditorialHero() {
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 lg:py-20">
         <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-8">
-          {/* Left Column — Regal Minimalist Typography */}
+          {/* Left Column - Regal Minimalist Typography */}
           <div className="lg:col-span-6">
             <motion.p
               initial={{ opacity: 0, y: 10 }}
@@ -89,7 +89,7 @@ export function EditorialHero() {
                 delay: 0.08,
                 ease: [0.16, 1, 0.3, 1],
               }}
-              className="mt-6 font-display text-[2.6rem] font-extrabold leading-[1.04] tracking-[-0.035em] text-white [text-shadow:0_18px_60px_rgba(29,109,255,0.35)] sm:text-6xl lg:text-[3.75rem] xl:text-[4.15rem]"
+              className="mt-6 font-display text-[2.6rem] font-extrabold leading-[1.04] tracking-[-0.035em] text-white [text-shadow:0_18px_60px_rgba(29,109,255,0.35)] sm:text-6xl lg:text-[2.7rem] xl:text-[3.5rem]"
             >
               Hệ sinh thái dịch vụ
               <br />
@@ -142,7 +142,7 @@ export function EditorialHero() {
             </motion.div>
           </div>
 
-          {/* Right Column — Deconstructed LATIO 3D Double Silk Infinity Ribbon inside 3D ChronoGyroscope */}
+          {/* Right Column - Deconstructed LATIO 3D Double Silk Infinity Ribbon inside 3D ChronoGyroscope */}
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -165,8 +165,8 @@ export function EditorialHero() {
                     href={unit.href}
                     onMouseEnter={() => setHoveredSlug(unit.href)}
                     onMouseLeave={() => setHoveredSlug(null)}
-                    style={{ left: `${unit.x}%`, top: `${unit.y}%` }}
-                    className={`group absolute z-20 -translate-x-1/2 -translate-y-1/2 rounded-full border px-4 py-2.5 backdrop-blur-xl transition-all duration-300 ${
+                    style={{ left: `clamp(94px, ${unit.x}%, calc(100% - 94px))`, top: `${unit.y}%` }}
+                    className={`group absolute z-20 -translate-x-1/2 -translate-y-1/2 rounded-full border px-3 py-2 backdrop-blur-xl sm:px-4 sm:py-2.5 transition-all duration-300 ${
                       isHover
                         ? "scale-105 border-[#F2D591] bg-gradient-to-r from-[#FFF5DA] to-[#F2D591] text-[#091124] shadow-xl shadow-[#E8C67A]/35"
                         : "border-[#F2D591]/25 bg-[#06122E]/85 text-white shadow-lg shadow-black/35 hover:border-[#F2D591]/65"

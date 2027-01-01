@@ -12,9 +12,18 @@ import { LatioLogo } from "./LatioLogo";
 const NAV_LINKS = [
   { href: "/du-an", label: "Dự án" },
   { href: "/ve-latio", label: "Về Công ty" },
-  { href: "/tin-tuc", label: "Tin tức" },
+  { href: "/hop-tac", label: "Hợp tác" },
   { href: "/blog", label: "Blog" },
   { href: "/tuyen-dung", label: "Tuyển dụng" },
+];
+
+/** Chỉ hiện trong menu điện thoại và chân trang, để thanh menu chính gọn. */
+const MORE_LINKS = [
+  { href: "/quy-trinh", label: "Quy trình làm việc" },
+  { href: "/ho-so-nang-luc", label: "Hồ sơ năng lực" },
+  { href: "/chan-doan", label: "Chẩn đoán marketing" },
+  { href: "/tin-tuc", label: "Tin tức" },
+  { href: "/cau-hoi-thuong-gap", label: "Câu hỏi thường gặp" },
 ];
 
 export function Navbar() {
@@ -50,7 +59,7 @@ export function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 w-full transition-all duration-300 ${
+      className={`no-print sticky top-0 z-50 w-full transition-all duration-300 ${
         scrolled
           ? "border-b border-[#E5E7EB] bg-white/95 shadow-xs backdrop-blur-xl"
           : "border-b border-[#ECEEF2] bg-white"
@@ -150,7 +159,7 @@ export function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
+                className={`whitespace-nowrap rounded-full px-3 py-2 text-sm font-semibold transition-colors xl:px-4 ${
                   active
                     ? "text-[#0057FF]"
                     : "text-[#111317] hover:bg-black/[0.04]"
@@ -168,7 +177,7 @@ export function Navbar() {
             href="https://latio.vn"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 px-2.5 py-2 text-xs font-bold text-[#555B66] transition-colors hover:text-[#0057FF]"
+            className="hidden items-center gap-1 px-2.5 py-2 text-xs font-bold text-[#555B66] transition-colors hover:text-[#0057FF] xl:inline-flex"
           >
             latio.vn
             <ArrowUpRight className="h-3.5 w-3.5" />
@@ -187,7 +196,8 @@ export function Navbar() {
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
           className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#E2E4E9] text-[#111317] lg:hidden"
-          aria-label="Mở menu điều hướng"
+          aria-expanded={mobileOpen}
+          aria-label={mobileOpen ? "Đóng menu" : "Mở menu"}
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -224,8 +234,8 @@ export function Navbar() {
                 ))}
               </div>
 
-              <div className="flex flex-col gap-1 border-t border-[#ECEEF2] pt-3">
-                {NAV_LINKS.map((item) => (
+              <div className="grid grid-cols-2 gap-1 border-t border-[#ECEEF2] pt-3">
+                {[...NAV_LINKS, ...MORE_LINKS].map((item) => (
                   <Link
                     key={item.href}
                     href={item.href}
@@ -240,7 +250,7 @@ export function Navbar() {
                 href="/lien-he"
                 className="flex w-full items-center justify-center gap-2 rounded-full bg-[#111317] px-4 py-3 text-sm font-bold text-white"
               >
-                Liên hệ hợp tác — {COMPANY_INFO.hotlines[0]}
+                Liên hệ hợp tác - {COMPANY_INFO.hotlines[0]}
               </Link>
             </div>
           </motion.div>

@@ -6,7 +6,10 @@ import { BLOG_CATEGORIES } from "@/data/blog-categories";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://latio.com.vn";
-  const now = new Date();
+  // Ngày cập nhật thật của nội dung tĩnh. Đổi khi sửa nội dung trang, để Google tin lastmod.
+  const now = new Date("2027-01-01T08:00:00+07:00");
+  const posts = getAllPosts();
+  const latest = posts[0] ? new Date(`${posts[0].updated}T08:00:00+07:00`) : now;
 
   const staticRoutes: MetadataRoute.Sitemap = [
     "",
@@ -17,10 +20,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/blog",
     "/tuyen-dung",
     "/lien-he",
+    "/hop-tac",
+    "/quy-trinh",
+    "/ho-so-nang-luc",
+    "/chan-doan",
+    "/cau-hoi-thuong-gap",
+    "/bao-chi",
+    "/chinh-sach-bao-mat",
+    "/dieu-khoan-su-dung",
   ].map((route) => ({
     url: `${baseUrl}${route}`,
-    lastModified: now,
-    changeFrequency: route === "" ? "weekly" : "monthly",
+    lastModified: route === "" || route === "/blog" ? latest : now,
+    changeFrequency: route === "" || route === "/blog" ? "daily" : "monthly",
     priority: route === "" ? 1 : 0.85,
   }));
 
@@ -45,7 +56,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  const posts = getAllPosts();
   const blogRoutes: MetadataRoute.Sitemap = posts.map((post) => ({
     url: `${baseUrl}/blog/${post.slug}`,
     lastModified: new Date(`${post.updated}T08:00:00+07:00`),
@@ -55,7 +65,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const blogCategoryRoutes: MetadataRoute.Sitemap = BLOG_CATEGORIES.map((c) => ({
     url: `${baseUrl}/blog/chuyen-muc/${c.slug}`,
-    lastModified: now,
+    lastModified: latest,
     changeFrequency: "weekly",
     priority: 0.6,
   }));
