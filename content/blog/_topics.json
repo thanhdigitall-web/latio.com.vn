@@ -266,7 +266,9 @@
       "category": "kinh-doanh-mien-trung",
       "title": "Kinh doanh homestay ở Huế: kênh nào mang khách đặt phòng trực tiếp",
       "keyword": "marketing homestay huế",
-      "status": "todo"
+      "status": "done",
+      "slug": "marketing-homestay-hue-dat-phong-truc-tiep",
+      "date": "2027-01-02"
     },
     {
       "category": "kinh-doanh-mien-trung",
@@ -372,6 +374,36 @@
       "category": "video-media",
       "title": "Đo hiệu quả video ngắn: đọc chỉ số giữ chân và tỷ lệ xem hết",
       "keyword": "đo hiệu quả video ngắn",
+      "status": "todo"
+    },
+    {
+      "category": "kinh-doanh-mien-trung",
+      "title": "Marketing khách sạn nhỏ ở Đà Nẵng: giảm phụ thuộc OTA trong mùa thấp điểm",
+      "keyword": "marketing khách sạn đà nẵng",
+      "status": "todo"
+    },
+    {
+      "category": "kinh-doanh-mien-trung",
+      "title": "Đặc sản miền Trung bán online: chọn kênh và cách kể chuyện sản phẩm",
+      "keyword": "bán đặc sản miền trung online",
+      "status": "todo"
+    },
+    {
+      "category": "kinh-doanh-mien-trung",
+      "title": "Tour trải nghiệm ở Hội An: cách đóng gói và bán trực tiếp cho du khách",
+      "keyword": "bán tour trải nghiệm hội an",
+      "status": "todo"
+    },
+    {
+      "category": "kinh-doanh-mien-trung",
+      "title": "Mùa mưa ở miền Trung: kế hoạch kinh doanh và marketing để không mất doanh thu",
+      "keyword": "marketing mùa mưa miền trung",
+      "status": "todo"
+    },
+    {
+      "category": "kinh-doanh-mien-trung",
+      "title": "Phòng khám nha khoa ở Đà Nẵng: thu hút khách Hàn Quốc và khách quốc tế",
+      "keyword": "marketing nha khoa đà nẵng",
       "status": "todo"
     }
   ]
